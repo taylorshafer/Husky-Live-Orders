@@ -108,7 +108,6 @@ body:not(.lab) .lab-only,body.cust .lab-only,body.tv .lab-only{display:none!impo
 .ship-t .ok{color:#1f9d55;font-weight:600} .ship-t .bad{color:var(--late);font-weight:600} .ship-t .mut{color:var(--muted)}
 @media print{.labwrap{border:0;overflow:visible}}
 body.labview #printBtn{display:none}
-body.lab:not(.tv) .search,body.lab:not(.tv) .search input{min-width:0;width:200px;flex:0 1 200px}
 body.labview .strip,body.labview .locstrip{display:none}
 .mach-row{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin-bottom:12px}
 .mach-card{display:flex;flex-direction:column;gap:2px;text-align:left;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink);padding:8px;font:inherit;cursor:pointer;min-width:0}
@@ -137,9 +136,13 @@ html[data-ui="new"] .modal-card.lab-pop{width:min(1040px,100%);height:auto;max-h
 .mh-stats{display:flex;flex-direction:column;gap:12px;margin-left:auto} .mach-head .mh-stats .ship-stats{margin:0;align-items:flex-end}
 .ship-stats .grp{width:118px;font-size:11px;font-weight:650;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);align-self:center}
 body.labview:not([data-view="ship"]) #csvBtn{display:none}
-body.lab:not(.tv) .search,body.lab:not(.tv) .search input{width:150px;flex-basis:150px}
-body.lab #viewAsWrap{font-size:0;gap:0} body.lab #viewAsWrap select{font-size:13.5px}
-html[data-ui="new"] body.lab .seg#viewSeg button{padding:6px 10px}
+.lab-break{flex-basis:100%;height:0} body:not(.lab) .lab-break,body.cust .lab-break,body.tv .lab-break{display:none}
+.cal-ready{border:1px solid color-mix(in srgb,#1f9d55 45%,var(--line));background:color-mix(in srgb,#1f9d55 6%,transparent);border-radius:10px;padding:8px 10px;margin-bottom:10px;display:flex;gap:6px;flex-wrap:wrap;align-items:center;max-height:92px;overflow:auto}
+.cal-ready>b{color:#167a41;margin-right:4px} .cal-ready .cal-chip{width:auto;max-width:230px}
+.mat-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:12px;align-items:start}
+.hb-btn{border:0;background:none;color:inherit;font:inherit;font-size:12.5px;text-align:left;padding:3px 6px;margin:0 -6px;border-radius:7px;cursor:pointer;width:calc(100% + 12px)} .hb-btn:hover{background:color-mix(in srgb,var(--accent) 8%,transparent)}
+.mat-grid .hb{grid-template-columns:minmax(90px,190px) 1fr auto} .mat-grid .rep-card{overflow:auto} .mat-grid .ship-t td{max-width:190px;padding:7px 6px} .mat-grid .ship-t th{padding:7px 6px} .mat-grid .pill{white-space:nowrap} .mat-grid .ship-t th{top:-14px}
+@media (max-width:1100px){.mat-grid{grid-template-columns:1fr}}
 /* LAB-END */
 .custbar{display:flex;align-items:center;gap:10px;margin:0 0 10px;padding:8px 14px;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;background:var(--panel);font-size:13px}
 .custbar[hidden]{display:none} .custbar .spacer{flex:1} .custbar .btn{padding:4px 12px}
@@ -659,6 +662,7 @@ html[data-ui="new"].modal-open body{overflow:hidden}
     <button type="button" data-view="tv" aria-pressed="false">TV mode</button>
     <button type="button" class="lab-only" data-view="cal" aria-pressed="false">Calendar</button>
     <button type="button" class="lab-only" data-view="mach" aria-pressed="false">Machines</button>
+    <button type="button" class="lab-only" data-view="mat" aria-pressed="false">Materials</button>
     <button type="button" class="lab-only" data-view="ship" aria-pressed="false">Shipping</button>
     <button type="button" class="lab-only" data-view="rep" aria-pressed="false">Reports</button>
   </div>
@@ -1220,9 +1224,9 @@ html[data-ui="new"].modal-open body{overflow:hidden}
   function setView(v) {
     if (v === "tv") { enterTV(); return; }
     view = v; openJob = null;
-    { const isLab = v === "cal" || v === "ship" || v === "mach" || v === "rep"; $("#wrap").hidden = isLab; $("#labWrap").hidden = !isLab; document.body.classList.toggle("labview", isLab); document.body.dataset.view = v; }
+    { const isLab = v === "cal" || v === "ship" || v === "mach" || v === "rep" || v === "mat"; $("#wrap").hidden = isLab; $("#labWrap").hidden = !isLab; document.body.classList.toggle("labview", isLab); document.body.dataset.view = v; }
     for (const b of document.querySelectorAll("#viewSeg button")) b.setAttribute("aria-pressed", String(b.dataset.view === v));
-    $("#ownerFilterWrap").hidden = v !== "mine"; $("#allBar").hidden = v !== "all" && v !== "held" && v !== "ready"; $("#soonWrap").hidden = v === "all" || v === "held" || v === "ready" || v === "recent" || v === "cal" || v === "ship" || v === "mach" || v === "rep";
+    $("#ownerFilterWrap").hidden = v !== "mine"; $("#allBar").hidden = v !== "all" && v !== "held" && v !== "ready"; $("#soonWrap").hidden = v === "all" || v === "held" || v === "ready" || v === "recent" || v === "cal" || v === "ship" || v === "mach" || v === "rep" || v === "mat";
     $("#recentWrap").hidden = v !== "recent";
     if (v === "mine" && !ownerFilter) { ownerFilter = PEOPLE.includes(me) ? me : PEOPLE[0]; of.value = ownerFilter; }
     if (v === "recent") { if (sortKey !== "closedAt") { sortKey = "closedAt"; sortDir = -1; } }
@@ -1491,7 +1495,7 @@ html[data-ui="new"].modal-open body{overflow:hidden}
       let want = AS_Q; try { want = want || sessionStorage.getItem("hl.as"); } catch {}
       const c = custList.find(x => x.key === want); if (c) cust = { key: c.key, name: c.name, preview: true };
     }
-    document.body.classList.toggle("lab", lab); applyCust(); if (cust) setView("all");
+    document.body.classList.toggle("lab", lab); if (lab && !document.querySelector(".lab-break")) $("#viewSeg").insertAdjacentHTML("afterend", `<span class="lab-break"></span>`); applyCust(); if (cust) setView("all");
     await loadAll(false); subscribe();
     if (TV_AUTO && !cust && !document.body.classList.contains("tv")) enterTV();
   }
@@ -1543,7 +1547,7 @@ html[data-ui="new"].modal-open body{overflow:hidden}
   let machSel = "ON EPSON 1", machStats = null;
   // Jobs at a machine now, plus (for the two presses) jobs waiting in READY FOR PRESS that are headed to it.
   const machJobs = m => jobs.filter(j => j.stage !== "shipped" && (j.location === m.loc || (m.cls && j.location === "READY FOR PRESS" && j.details?.cls === m.cls)));
-  function calHtml(list, title0, hint) {
+  function calHtml(list, title0, hint, extra) {
     const today = todayISO(), week = calMode === "week"; let start, rows, title;
     if (week) { start = isoAdd(calAnchor, -mon0(calAnchor)); rows = 1; title = `Week of ${longDate(start).replace(/^\w+, /, "")}`; }
     else { const first = calAnchor.slice(0, 8) + "01", last = isoAdd(isoAdd(first, 32).slice(0, 8) + "01", -1);
@@ -1564,10 +1568,14 @@ html[data-ui="new"].modal-open body{overflow:hidden}
         <button type="button" class="btn" data-cal-nav="-1" aria-label="Previous">‹</button><button type="button" class="btn" data-cal-nav="0">Today</button><button type="button" class="btn" data-cal-nav="1" aria-label="Next">›</button>
         <div class="seg"><button type="button" data-cal-mode="month" aria-pressed="${!week}">Month</button><button type="button" data-cal-mode="week" aria-pressed="${week}">Week</button></div>
         <span class="spacer"></span><span class="hint">${hint || "Drag an order to the day you plan to finish it. The due date in SOS does not change."}</span></div>
-      ${before.length ? `<div class="cal-over"><b>Overdue, not rescheduled (${before.length})</b>${before.sort((x, y) => x.dueDate < y.dueDate ? -1 : 1).map(j => calChip(j, false)).join("")}</div>` : ""}
+      ${extra || ""}${before.length ? `<div class="cal-over"><b>Overdue, not rescheduled (${before.length})</b>${before.sort((x, y) => x.dueDate < y.dueDate ? -1 : 1).map(j => calChip(j, false)).join("")}</div>` : ""}
       <div class="cal-grid${week ? " week" : ""}">${cells}</div>`;
   }
-  function renderCal() { labEl.innerHTML = calHtml(jobs.filter(j => j.stage !== "shipped")); }
+  function renderCal() { // production only: holds and order entry can't be run, and ready-to-ship is already made
+    const ready = jobs.filter(j => j.stage === "ready" && matchesSearch(j)).sort((x, y) => x.dueDate < y.dueDate ? -1 : 1);
+    const strip = ready.length ? `<div class="cal-ready"><b>Made, waiting to ship (${ready.length} · ${money0(ready.reduce((t, j) => t + (+j.amount || 0), 0))})</b>${ready.map(j => calChip(j, false)).join("")}</div>` : "";
+    labEl.innerHTML = calHtml(jobs.filter(j => j.stage === "production"), "", "Orders in production only. Drag one to the day you plan to finish it. The SOS due date does not change.", strip);
+  }
   // The slice of a machine's jobs planned inside the week or month the schedule is showing
   function machPeriod(m) {
     const week = calMode === "week", today = todayISO(), ws = isoAdd(calAnchor, -mon0(calAnchor)), mo = calAnchor.slice(0, 7);
@@ -1690,18 +1698,53 @@ html[data-ui="new"].modal-open body{overflow:hidden}
         ${card("Late shipments by customer", "First shipments that left after the due date, in this date range", lateItems.length ? hbars(lateItems, v => String(v)) : `<p class="mut">None in this range.</p>`)}
       </div>`;
   }
-  function renderLab() { if (!lab || cust) return; if (view === "cal") renderCal(); else if (view === "mach") renderMach(); else if (view === "ship") renderShip(); else if (view === "rep") renderRep(); }
+  // ---------- Lab: materials (needs from open orders + SOS inventory) ----------
+  let mats = null, matCat = "PAPER";
+  const matState = m => (m.onhand || 0) <= 0 ? ((m.on_po || 0) > 0 ? ["On order", "today"] : ["Out", "late"]) : m.reorder_point > 0 && m.onhand <= m.reorder_point ? ["Low", "late"] : (m.on_po || 0) > 0 ? ["In stock · more on order", "ready"] : ["In stock", "ready"];
+  const qty = n => n == null ? "—" : Math.abs(n) >= 100 ? Math.round(n).toLocaleString("en-US") : (+n.toFixed(2)).toLocaleString("en-US");
+  const needJobs = () => jobs.filter(j => j.stage === "production" || j.stage === "order_entry" || j.stage === "hold" || j.stage === "other");
+  function renderMat() {
+    if (!mats) { labEl.innerHTML = `<div class="lab-bar"><h3>Materials<span class="lab-tag">Lab</span></h3><span class="hint">Loading inventory…</span></div>`;
+      sb.from("hotlist_materials").select("*").then(({ data }) => { mats = data || []; if (view === "mat") renderMat(); }); return; }
+    const q = search.toLowerCase(), cats = [...new Set(mats.map(m => m.category || "Uncategorized"))].sort();
+    const inCat = mats.filter(m => matCat === "*" || (m.category || "Uncategorized") === matCat), list = inCat.filter(m => !q || `${m.name} ${m.description || ""} ${m.vendor || ""}`.toLowerCase().includes(q));
+    const rank = m => { const s = matState(m)[0]; return s === "Out" ? 0 : s === "Low" ? 1 : s === "On order" ? 2 : 3; };
+    list.sort((x, y) => rank(x) - rank(y) || (y.onhand || 0) * (y.cost || 0) - (x.onhand || 0) * (x.cost || 0));
+    const stocked = inCat.filter(m => (m.onhand || 0) > 0), value = stocked.reduce((t, m) => t + m.onhand * (m.cost || 0), 0), out = inCat.filter(m => matState(m)[0] === "Out").length, low = inCat.filter(m => matState(m)[0] === "Low").length, onpo = inCat.filter(m => (m.on_po || 0) > 0).length;
+    const g = new Map(); for (const j of needJobs()) { const k = stockOf(j).toLowerCase(), e = g.get(k) || { label: stockOf(j), value: 0, n: 0, key: k }; e.value += feetOf(j); e.n++; g.set(k, e); }
+    const needs = [...g.values()].filter(e => !q || e.label.toLowerCase().includes(q)).sort((x, y) => y.value - x.value || y.n - x.n), nmax = Math.max(1, ...needs.map(e => e.value));
+    const synced = mats.length ? mats.reduce((t, m) => m.synced_at > t ? m.synced_at : t, "") : "";
+    labEl.innerHTML = `<div class="lab-bar"><h3>Materials<span class="lab-tag">Lab</span></h3>
+        <label class="ctl">Category <select data-mat-cat><option value="*"${matCat === "*" ? " selected" : ""}>All inventory</option>${cats.map(c => `<option${c === matCat ? " selected" : ""}>${esc(c)}</option>`).join("")}</select></label>
+        <span class="spacer"></span><span class="hint">Inventory from SOS${synced ? `, updated ${stamp(new Date(synced).getTime())}` : ""}. Search filters both lists.</span></div>
+      <div class="ship-stats rep-kpi"><div><b>${stocked.length}</b><span>items in stock</span></div><div><b>${money0(value)}</b><span>inventory value at cost</span></div><div><b>${onpo}</b><span>items on order</span></div><div><b class="${out ? "bad" : ""}">${out}</b><span>items at zero</span></div><div><b class="${low ? "bad" : ""}">${low}</b><span>below reorder point</span></div></div>
+      <div class="mat-grid">
+        <section class="rep-card"><h4>Needed for open orders</h4><p class="mut">Feet by stock for every order not yet made (in production, order entry and on hold). Click a row for the orders.</p>
+          ${needs.length ? `<div class="hbars">${needs.map(e => `<button type="button" class="hb hb-btn" data-need="${esc(e.key)}" title="${esc(e.label)}"><span class="hb-l">${esc(e.label)}</span><span class="hb-t"><i style="width:${Math.max(1.5, e.value / nmax * 100).toFixed(1)}%"></i></span><span class="hb-v">${e.value ? Math.round(e.value).toLocaleString("en-US") + " ft" : "no feet"} · ${e.n} job${e.n === 1 ? "" : "s"}</span></button>`).join("")}</div>` : `<p class="mut">Nothing matches.</p>`}</section>
+        <section class="rep-card"><h4>On hand in SOS${matCat === "*" ? "" : ` · ${esc(matCat)}`} (${list.length})</h4><p class="mut">Out and low items first, then by value.</p>
+          <table class="ship-t"><thead><tr><th>Item</th><th>Description</th><th class="r">On hand</th><th class="r">On order</th><th class="r">Reorder at</th><th class="r">Value</th><th>Status</th></tr></thead><tbody>${list.slice(0, 400).map(m => { const [t, c] = matState(m);
+            return `<tr><td><b>${esc(m.name)}</b></td><td class="mut" title="${esc(m.description || "")}">${esc(m.description || "")}</td><td class="r">${qty(m.onhand)}${m.uom ? ` <span class="mut">${esc(m.uom)}</span>` : ""}</td><td class="r">${m.on_po ? qty(m.on_po) : ""}</td><td class="r">${m.reorder_point ? qty(m.reorder_point) : `<span class="mut">not set</span>`}</td><td class="r">${m.onhand > 0 && m.cost ? money0(m.onhand * m.cost) : ""}</td><td><span class="pill ${c}">${t}</span></td></tr>`; }).join("") || `<tr><td colspan="7" class="mut">Nothing matches.</td></tr>`}</tbody></table></section>
+      </div>`;
+  }
+  function openNeed(key) {
+    const list = needJobs().filter(j => stockOf(j).toLowerCase() === key).sort((x, y) => x.dueDate < y.dueDate ? -1 : 1); if (!list.length) return;
+    const feet = list.reduce((t, j) => t + feetOf(j), 0);
+    pop.innerHTML = `<div class="modal-card lab-pop" role="dialog" aria-modal="true"><div class="modal-head"><div><h2>${esc(stockOf(list[0]))}: ${Math.round(feet).toLocaleString("en-US")} ft across ${list.length} order${list.length === 1 ? "" : "s"}</h2><div class="mut">Soonest due date first · click a job to open it</div></div><button type="button" class="modal-x" data-pop-close aria-label="Close">✕</button></div><div class="modal-body">${jobTable(list, true)}</div></div>`;
+    pop.hidden = false;
+  }
+  function renderLab() { if (!lab || cust) return; if (view === "cal") renderCal(); else if (view === "mach") renderMach(); else if (view === "ship") renderShip(); else if (view === "rep") renderRep(); else if (view === "mat") renderMat(); }
   labEl.addEventListener("click", e => {
     const nav = e.target.closest("[data-cal-nav]"), mode = e.target.closest("[data-cal-mode]"), more = e.target.closest("[data-week]"), chip = e.target.closest("[data-cal]");
     if (nav) { const n = +nav.dataset.calNav; calAnchor = !n ? todayISO() : calMode === "week" ? isoAdd(calAnchor, 7 * n) : isoAdd(calAnchor.slice(0, 8) + "15", 30 * n); renderLab(); }
     else if (mode) { calMode = mode.dataset.calMode; renderLab(); }
     else if (more) { calMode = "week"; calAnchor = more.dataset.week; renderLab(); }
+    else if (e.target.closest("[data-need]")) openNeed(e.target.closest("[data-need]").dataset.need);
     else if (e.target.closest("[data-drill]")) openDrill(e.target.closest("[data-drill]").dataset.drill);
     else if (e.target.closest("[data-mach]")) { machSel = e.target.closest("[data-mach]").dataset.mach; renderLab(); }
     else if (chip) { openJob = chip.dataset.cal; renderRows(); }
     else if (e.target.closest("[data-ship-order]")) { const id = e.target.closest("[data-ship-order]").dataset.shipOrder; if ([...jobs, ...closedJobs].some(x => x.orderNum === id)) { openJob = id; renderRows(); } else toast(`Order ${id} is older than the board's saved history`); }
   });
-  labEl.addEventListener("change", e => { const s = e.target.closest("[data-ship-days]"); if (s) { shipDays = +s.value || 90; ships = null; renderLab(); } });
+  labEl.addEventListener("change", e => { const mc = e.target.closest("[data-mat-cat]"); if (mc) { matCat = mc.value; renderMat(); return; } const s = e.target.closest("[data-ship-days]"); if (s) { shipDays = +s.value || 90; ships = null; renderLab(); } });
   labEl.addEventListener("dragstart", e => { const c = e.target.closest("[data-cal]"); if (!c) return; e.dataTransfer.setData("text/plain", c.dataset.cal); e.dataTransfer.effectAllowed = "move"; });
   labEl.addEventListener("dragover", e => { const d = e.target.closest("[data-day]"); if (!d) return; e.preventDefault(); for (const x of labEl.querySelectorAll(".cal-day.drop")) if (x !== d) x.classList.remove("drop"); d.classList.add("drop"); });
   labEl.addEventListener("dragleave", e => { if (!labEl.contains(e.relatedTarget)) for (const x of labEl.querySelectorAll(".cal-day.drop")) x.classList.remove("drop"); });
