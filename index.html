@@ -146,6 +146,26 @@ body.labview:not([data-view="ship"]) #csvBtn{display:none}
 .rep-sec{grid-column:1/-1;margin:10px 2px 0;font-size:12px;font-weight:650;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 .ship-h{margin:14px 0 6px;font-size:14px;font-weight:650} .ship-h .mut{font-weight:400;margin-left:6px} .ship-ready{margin-bottom:6px}
 .rep-card .ship-t th{position:static}
+.kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-bottom:14px}
+.kpis>div{background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 7%,var(--panel)),var(--panel));border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:4px}
+.kpis b{font-size:28px;font-weight:650;letter-spacing:-.02em;line-height:1.1} .kpis span{color:var(--muted);font-size:12.5px}
+.rep-card{box-shadow:0 1px 2px rgba(16,24,40,.04);padding:16px 18px;border-radius:14px} .rep-card h4{font-size:14.5px} .rep-grid{gap:14px}
+.rep-sec{display:flex;align-items:center;gap:12px;margin-top:16px} .rep-sec::after{content:"";flex:1;height:1px;background:var(--line)}
+.hbars{gap:9px} .hb{grid-template-columns:minmax(90px,190px) 1fr auto;font-size:13px}
+.hb-t{height:10px;background:color-mix(in srgb,var(--ink) 6%,transparent);border-radius:999px;overflow:hidden} .hb-t i{border-radius:999px;background:linear-gradient(90deg,color-mix(in srgb,var(--accent) 72%,var(--panel)),var(--accent))}
+.hb-l{color:var(--ink)} .hb-v{min-width:64px;text-align:right}
+.ch-grid{stroke:color-mix(in srgb,var(--ink) 9%,transparent);stroke-dasharray:3 4} .ch-grid.base{stroke:var(--line-strong);stroke-dasharray:none}
+.ch-line{stroke-width:2.5} .ch-g0{stop-color:var(--accent);stop-opacity:.22} .ch-g1{stop-color:var(--accent);stop-opacity:0}
+.ch-pt circle{opacity:0;transition:opacity .1s} .ch-pt:hover circle{opacity:1;r:5} .ch-cross{stroke:var(--line-strong);stroke-width:1;opacity:0} .ch-pt:hover .ch-cross{opacity:1}
+.ch-last{fill:var(--accent);stroke:var(--panel);stroke-width:2} .ch-val{fill:var(--ink);font-size:12px;font-weight:650;font-family:inherit}
+.ch-avg{stroke:var(--muted);stroke-width:1;stroke-dasharray:5 4;opacity:.7} .ch-avgl{fill:var(--muted);font-size:10.5px;font-family:inherit}
+.ch-bar path{fill:var(--accent);opacity:.88;transition:opacity .1s} .ch-bar:hover path{opacity:1}
+.lab-tip{position:fixed;z-index:90;pointer-events:none;background:#14171c;color:#fff;border-radius:10px;padding:8px 11px;font-size:12.5px;line-height:1.4;box-shadow:0 8px 24px rgba(0,0,0,.25);max-width:300px}
+.lab-tip[hidden]{display:none} .lab-tip b{display:block;font-weight:650;margin-bottom:1px} .lab-tip i{display:block;font-style:normal;opacity:.7;font-size:11.5px;margin-top:2px}
+.rep-card .ship-t td,.rep-card .ship-t th{padding:8px 8px} .rep-card .ship-t tbody tr:last-child td{border-bottom:0}
+@media (max-width:1000px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kpis b.bad{color:var(--late)}
+.ch-bar rect.ch-hit,.ch-pt rect.ch-hit{fill:transparent;filter:none}
 /* LAB-END */
 .custbar{display:flex;align-items:center;gap:10px;margin:0 0 10px;padding:8px 14px;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;background:var(--panel);font-size:13px}
 .custbar[hidden]{display:none} .custbar .spacer{flex:1} .custbar .btn{padding:4px 12px}
@@ -1634,7 +1654,7 @@ html[data-ui="new"].modal-open body{overflow:hidden}
   }
   // ---------- Lab: drill-down popups for the machine numbers ----------
   const stockOf = j => { const f = (j.details?.fields || []).find(x => /^stock$/i.test(String(x.name || "").trim())); return (f && String(f.value || "").trim()) || "No stock listed"; };
-  const hbars = (items, fmt) => { const max = Math.max(1, ...items.map(i => i.value)); return `<div class="hbars">${items.map(i => `<div class="hb" title="${esc(i.label)}: ${esc(fmt(i.value))}${i.note ? " · " + esc(i.note) : ""}"><span class="hb-l">${esc(i.label)}</span><span class="hb-t"><i style="width:${Math.max(1.5, i.value / max * 100).toFixed(1)}%"></i></span><span class="hb-v">${esc(fmt(i.value))}</span></div>`).join("")}</div>`; };
+  const hbars = (items, fmt) => { const max = Math.max(1e-9, ...items.map(i => i.value)); return `<div class="hbars">${items.map(i => `<div class="hb" data-tip="${esc(`<b>${esc(i.label)}</b>${esc(fmt(i.value))}${i.note ? `<i>${esc(i.note)}</i>` : ""}`)}"><span class="hb-l">${esc(i.label)}</span><span class="hb-t"><i style="width:${Math.max(1.5, i.value / max * 100).toFixed(1)}%"></i></span><span class="hb-v">${esc(fmt(i.value))}</span></div>`).join("")}</div>`; };
   const pop = document.createElement("div"); pop.className = "modal"; pop.id = "labPop"; pop.hidden = true; document.body.appendChild(pop);
   const closePop = () => { pop.hidden = true; pop.innerHTML = ""; };
   function jobTable(list, showFeet) {
@@ -1664,18 +1684,26 @@ html[data-ui="new"].modal-open body{overflow:hidden}
   // ---------- Lab: reports ----------
   const dayDiff = (a, b) => Math.round((new Date(a + "T12:00:00Z") - new Date(b + "T12:00:00Z")) / 864e5);
   const avg = a => a.length ? a.reduce((t, n) => t + n, 0) / a.length : null;
-  function svgChart(pts, o) { // one series, one axis; pts: [{x label, v value|null, tip}]
-    const W = 640, H = 230, L = 40, R = 10, T = 12, B = 26, vals = pts.map(p => p.v).filter(v => v != null); if (!vals.length) return `<p class="mut">Not enough data yet.</p>`;
-    const max = o.max || Math.max(...vals) * 1.12 || 1, step = (W - L - R) / pts.length, y = v => T + (H - T - B) * (1 - v / max), cx = i => L + step * (i + .5), every = Math.ceil(pts.length / 8);
-    const grid = [0, .5, 1].map(f => `<line x1="${L}" x2="${W - R}" y1="${y(max * f)}" y2="${y(max * f)}" class="ch-grid"/><text x="${L - 6}" y="${y(max * f) + 4}" class="ch-ax" text-anchor="end">${esc(o.fmt(max * f))}</text>`).join("");
-    const xl = pts.map((p, i) => i % every ? "" : `<text x="${cx(i)}" y="${H - 8}" class="ch-ax" text-anchor="middle">${esc(p.x)}</text>`).join("");
+  let chartN = 0;
+  function svgChart(pts, o) { // one series, one axis; pts: [{x label, v value|null, tip html}]
+    const W = 640, H = 240, L = 44, R = 62, T = 16, B = 28, vals = pts.map(p => p.v).filter(v => v != null); if (!vals.length) return `<p class="mut">Not enough data in this range.</p>`;
+    const max = o.max || Math.max(...vals) * 1.15 || 1, step = (W - L - R) / pts.length, y = v => T + (H - T - B) * (1 - v / max), cx = i => L + step * (i + .5), every = Math.ceil(pts.length / 8), id = "cg" + (++chartN), mean = avg(vals);
+    const grid = [0, .25, .5, .75, 1].map((f, i) => `<line x1="${L}" x2="${W - R}" y1="${y(max * f).toFixed(1)}" y2="${y(max * f).toFixed(1)}" class="ch-grid${i ? "" : " base"}"/>${i % 2 ? "" : `<text x="${L - 8}" y="${(y(max * f) + 4).toFixed(1)}" class="ch-ax" text-anchor="end">${esc(o.fmt(max * f))}</text>`}`).join("");
+    const xl = pts.map((p, i) => i % every ? "" : `<text x="${cx(i).toFixed(1)}" y="${H - 8}" class="ch-ax" text-anchor="middle">${esc(p.x)}</text>`).join("");
+    const avgLine = vals.length > 2 ? `<line x1="${L}" x2="${W - R}" y1="${y(mean).toFixed(1)}" y2="${y(mean).toFixed(1)}" class="ch-avg"/><text x="${W - R + 6}" y="${(y(mean) + 4).toFixed(1)}" class="ch-avgl">avg ${esc(o.fmt(mean))}</text>` : "";
     let marks;
-    if (o.line) { const live = pts.map((p, i) => ({ ...p, i })).filter(p => p.v != null);
-      marks = `<polyline class="ch-line" points="${live.map(p => `${cx(p.i).toFixed(1)},${y(p.v).toFixed(1)}`).join(" ")}"/>` + live.map(p => `<g class="ch-pt"><circle cx="${cx(p.i).toFixed(1)}" cy="${y(p.v).toFixed(1)}" r="4"/><rect x="${(cx(p.i) - step / 2).toFixed(1)}" y="${T}" width="${step.toFixed(1)}" height="${H - T - B}" class="ch-hit"/><title>${esc(p.tip)}</title></g>`).join("");
-    } else marks = pts.map((p, i) => p.v == null ? "" : `<g class="ch-bar"><rect x="${(cx(i) - Math.min(22, step / 2 - 1)).toFixed(1)}" y="${y(p.v).toFixed(1)}" width="${(Math.min(44, step - 2)).toFixed(1)}" height="${Math.max(1, H - B - y(p.v)).toFixed(1)}" rx="3"/><title>${esc(p.tip)}</title></g>`).join("");
-    return `<svg viewBox="0 0 ${W} ${H}" class="chart" role="img" aria-label="${esc(o.label)}">${grid}${marks}${xl}</svg>`;
+    if (o.line) { const live = pts.map((p, i) => ({ ...p, i })).filter(p => p.v != null), xy = live.map(p => `${cx(p.i).toFixed(1)},${y(p.v).toFixed(1)}`), last = live[live.length - 1];
+      marks = `<defs><linearGradient id="${id}" x1="0" x2="0" y1="0" y2="1"><stop offset="0" class="ch-g0"/><stop offset="1" class="ch-g1"/></linearGradient></defs>
+        <polygon fill="url(#${id})" points="${cx(live[0].i).toFixed(1)},${y(0)} ${xy.join(" ")} ${cx(last.i).toFixed(1)},${y(0)}"/><polyline class="ch-line" points="${xy.join(" ")}"/>` +
+        live.map(p => `<g class="ch-pt" data-tip="${esc(p.tip)}"><rect x="${(cx(p.i) - step / 2).toFixed(1)}" y="${T}" width="${step.toFixed(1)}" height="${H - T - B}" class="ch-hit"/><line x1="${cx(p.i).toFixed(1)}" x2="${cx(p.i).toFixed(1)}" y1="${T}" y2="${H - B}" class="ch-cross"/><circle cx="${cx(p.i).toFixed(1)}" cy="${y(p.v).toFixed(1)}" r="4"/></g>`).join("") +
+        `<circle class="ch-last" cx="${cx(last.i).toFixed(1)}" cy="${y(last.v).toFixed(1)}" r="4"/><text x="${(cx(last.i) + 8).toFixed(1)}" y="${(y(last.v) - 8).toFixed(1)}" class="ch-val">${esc(o.fmt(last.v))}</text>`;
+    } else { const bw = Math.min(40, step - 4), top = Math.max(...vals);
+      marks = pts.map((p, i) => { if (p.v == null) return ""; const x = cx(i) - bw / 2, yy = y(p.v), h = Math.max(1, H - B - yy), r = Math.min(4, h, bw / 2);
+        return `<g class="ch-bar" data-tip="${esc(p.tip)}"><rect x="${(cx(i) - step / 2).toFixed(1)}" y="${T}" width="${step.toFixed(1)}" height="${H - T - B}" class="ch-hit"/><path d="M${x.toFixed(1)},${(H - B).toFixed(1)}v${(-h + r).toFixed(1)}q0,${-r} ${r},${-r}h${(bw - 2 * r).toFixed(1)}q${r},0 ${r},${r}v${(h - r).toFixed(1)}z"/>${p.v === top ? `<text x="${cx(i).toFixed(1)}" y="${(yy - 6).toFixed(1)}" class="ch-val" text-anchor="middle">${esc(o.fmt(p.v))}</text>` : ""}</g>`; }).join(""); }
+    return `<svg viewBox="0 0 ${W} ${H}" class="chart" role="img" aria-label="${esc(o.label)}">${grid}${avgLine}${marks}${xl}</svg>`;
   }
-  let dueCh = null, dueAsked = false;
+  let dueCh = null, dueAsked = false, flow = null, recs = null;
+  async function loadRecs() { const all = []; for (let from = 0; from < 20000; from += 1000) { const { data, error } = await sb.from("hotlist_receipts").select("date,vendor,total").order("date", { ascending: false }).range(from, from + 999); if (error || !data) break; all.push(...data); if (data.length < 1000) break; } recs = all; if (view === "rep") renderRep(); }
   function renderRep() {
     if (!ships) { labEl.innerHTML = `<div class="lab-bar"><h3>Reports<span class="lab-tag">Lab</span></h3><span class="hint">Loading…</span></div>`; loadShips(); return; }
     if (!machStats) { machStats = {}; sb.rpc("hotlist_machine_stats").then(({ data }) => { machStats = data || {}; if (view === "rep") renderRep(); }); }
@@ -1691,6 +1719,14 @@ html[data-ui="new"].modal-open body{overflow:hidden}
     const lc = new Map(); for (const s of lateS) lc.set(s.customer || "Unknown", (lc.get(s.customer || "Unknown") || 0) + 1);
     const lateItems = [...lc].map(([l, v]) => ({ label: l, value: v })).sort((x, y) => y.value - x.value).slice(0, 8);
     if (dueCh == null && !dueAsked) { dueAsked = true; sb.from("hotlist_due_changes").select("order_num,old_due,new_due,changed_by,at,ok,field").eq("ok", true).eq("field", "due").order("at", { ascending: false }).then(({ data }) => { dueCh = (data || []).filter(c => c.old_due && c.new_due && c.old_due !== c.new_due); if (view === "rep") renderRep(); }); }
+    if (!flow) { flow = {}; sb.rpc("hotlist_report_flow").then(({ data }) => { flow = data || {}; if (view === "rep") renderRep(); }); }
+    if (!recs) { recs = []; loadRecs(); }
+    const lost = (flow.lost || []).filter(r => r.location !== "CLOSED").map(r => ({ label: r.location.replace(/^ON /, ""), value: (r.late_h - r.on_h) / 24, note: `late orders ${(r.late_h / 24).toFixed(1)} days, on-time orders ${(r.on_h / 24).toFixed(1)} days · ${r.n_late} late, ${r.n_on} on time` })).filter(r => r.value > 0.04).sort((x, y) => y.value - x.value).slice(0, 10);
+    const pw = (flow.press_weeks || []).slice(-16), pby = (flow.press_by || []).map(p => `${p.press.replace(/^ON /, "").replace(/ 1$/, "")} ${p.avg} days (${p.n} orders)`).join(" · ");
+    const cutoff = isoAdd(todayISO(), -shipDays), rin = recs.filter(r => r.date && r.date >= cutoff), vm = new Map(); for (const r of rin) { const k = r.vendor || "Unknown", e = vm.get(k) || { label: k, value: 0, n: 0 }; e.value += +r.total || 0; e.n++; vm.set(k, e); }
+    const vend = [...vm.values()].sort((x, y) => y.value - x.value).slice(0, 10).map(e => ({ ...e, note: `${e.n} receipt${e.n === 1 ? "" : "s"}` }));
+    const rm = new Map(); for (const r of recs) if (r.date) rm.set(r.date.slice(0, 7), (rm.get(r.date.slice(0, 7)) || 0) + (+r.total || 0));
+    const rmonths = [...rm].sort((x, y) => x[0] < y[0] ? -1 : 1).slice(-12).map(([k, v]) => ({ x: new Date(k + "-01T12:00:00Z").toLocaleDateString("en-US", { timeZone: "UTC", month: "short" }), v, tip: `<b>${new Date(k + "-01T12:00:00Z").toLocaleDateString("en-US", { timeZone: "UTC", month: "long", year: "numeric" })}</b>${money0(v)} received` }));
     const none = `<p class="mut">Not enough data in this range.</p>`, sec = t => `<h4 class="rep-sec">${esc(t)}</h4>`, jb = new Map([...jobs, ...closedJobs].map(j => [j.orderNum, j]));
     for (const e of W.values()) e.amt = 0; for (const s of first) W.get(wkOf(s.ship_date)).amt += +s.amount || 0;
     const grp = (list, keyFn) => { const m = new Map(); for (const x of list) { const k = keyFn(x); if (k == null || k === "") continue; (m.get(k) || m.set(k, []).get(k)).push(x); } return m; };
@@ -1708,25 +1744,29 @@ html[data-ui="new"].modal-open body{overflow:hidden}
     labEl.innerHTML = `<div class="lab-bar"><h3>Reports<span class="lab-tag">Lab</span></h3>
         <label class="ctl">Shipments from <select data-ship-days>${[[30, "Last 30 days"], [90, "Last 90 days"], [180, "Last 6 months"], [365, "Last 12 months"], [1100, "Everything"]].map(([v, t]) => `<option value="${v}"${v === shipDays ? " selected" : ""}>${t}</option>`).join("")}</select></label>
         <span class="spacer"></span><span class="hint">Hover any bar or point for its numbers. On-time figures count first shipments only.</span></div>
-      <div class="ship-stats rep-kpi"><div><b>${leads.length ? avg(leads).toFixed(1) : "—"}</b><span>avg days, order to ship</span></div><div><b>${first.length ? Math.round((first.length - lateS.length) / first.length * 100) + "%" : "—"}</b><span>shipped on time</span></div><div><b>${lateS.length ? avg(lateS.map(s => dayDiff(s.ship_date, s.due_date))).toFixed(1) : "—"}</b><span>avg days late, when late</span></div><div><b>${(ships.length / span).toFixed(0)}</b><span>shipments per week</span></div><div><b>${ships.length ? money(ships.reduce((t, s) => t + (+s.cost || 0), 0) / ships.length) : "—"}</b><span>avg carrier cost per shipment</span></div></div>
+      <div class="kpis"><div><b>${leads.length ? avg(leads).toFixed(1) : "—"}</b><span>avg days, order to ship</span></div><div><b>${first.length ? Math.round((first.length - lateS.length) / first.length * 100) + "%" : "—"}</b><span>shipped on time</span></div><div><b>${lateS.length ? avg(lateS.map(s => dayDiff(s.ship_date, s.due_date))).toFixed(1) : "—"}</b><span>avg days late, when late</span></div><div><b>${(ships.length / span).toFixed(0)}</b><span>shipments per week</span></div><div><b>${ships.length ? money(ships.reduce((t, s) => t + (+s.cost || 0), 0) / ships.length) : "—"}</b><span>avg carrier cost per shipment</span></div></div>
       <div class="rep-grid">
-        ${card("On-time rate by week", "Share of first shipments that left on or before the due date", svgChart(weeks.map(k => { const e = W.get(k); return { x: wl(k), v: e.f ? e.on / e.f * 100 : null, tip: `Week of ${wl(k)}: ${e.f ? Math.round(e.on / e.f * 100) + "%" : "n/a"} on time (${e.on} of ${e.f})` }; }), { line: true, max: 100, fmt: v => Math.round(v) + "%", label: "On-time rate by week" }))}
-        ${card("Days from order to ship, by week", "Average for orders that shipped that week", svgChart(weeks.map(k => { const e = W.get(k), a = avg(e.lead); return { x: wl(k), v: a, tip: `Week of ${wl(k)}: ${a == null ? "n/a" : a.toFixed(1) + " days"} (${e.lead.length} orders)` }; }), { line: true, fmt: v => v.toFixed(0) + "d", label: "Days from order to ship by week" }))}
-        ${card("Shipments per week", "Every label that went out, including later releases", svgChart(weeks.map(k => ({ x: wl(k), v: W.get(k).n, tip: `Week of ${wl(k)}: ${W.get(k).n} shipments, ${money(W.get(k).cost)} carrier cost` })), { fmt: v => String(Math.round(v)), label: "Shipments per week" }))}
+        ${card("On-time rate by week", "Share of first shipments that left on or before the due date", svgChart(weeks.map(k => { const e = W.get(k); return { x: wl(k), v: e.f ? e.on / e.f * 100 : null, tip: `<b>Week of ${wl(k)}</b>${e.f ? Math.round(e.on / e.f * 100) + "%" : "n/a"} on time (${e.on} of ${e.f})` }; }), { line: true, max: 100, fmt: v => Math.round(v) + "%", label: "On-time rate by week" }))}
+        ${card("Days from order to ship, by week", "Average for orders that shipped that week", svgChart(weeks.map(k => { const e = W.get(k), a = avg(e.lead); return { x: wl(k), v: a, tip: `<b>Week of ${wl(k)}</b>${a == null ? "n/a" : a.toFixed(1) + " days"} (${e.lead.length} orders)` }; }), { line: true, fmt: v => v.toFixed(0) + "d", label: "Days from order to ship by week" }))}
+        ${card("Shipments per week", "Every label that went out, including later releases", svgChart(weeks.map(k => ({ x: wl(k), v: W.get(k).n, tip: `<b>Week of ${wl(k)}</b>${W.get(k).n} shipments, ${money(W.get(k).cost)} carrier cost` })), { fmt: v => String(Math.round(v)), label: "Shipments per week" }))}
         ${card("Typical time at each stop", "Median days an order sits at a location, from the board's history", locs.length ? hbars(locs, v => v < 1.5 ? Math.max(1, Math.round(v * 24)) + " hr" : v.toFixed(1) + " days") : `<p class="mut">Loading…</p>`)}
         ${card("Open order value by location", "Where the dollars are sitting right now", openItems.length ? hbars(openItems, money0) : `<p class="mut">No open orders.</p>`)}
         ${card("Late shipments by customer", "First shipments that left after the due date, in this date range", lateItems.length ? hbars(lateItems, v => String(v)) : `<p class="mut">None in this range.</p>`)}
         ${sec("Dollars and customers")}
-        ${card("Dollars shipped per week", "Order value of first shipments that left that week", svgChart(weeks.map(k => ({ x: wl(k), v: W.get(k).amt, tip: `Week of ${wl(k)}: ${money0(W.get(k).amt)} shipped` })), { fmt: v => "$" + Math.round(v / 1000) + "k", label: "Dollars shipped per week" }))}
+        ${card("Dollars shipped per week", "Order value of first shipments that left that week", svgChart(weeks.map(k => ({ x: wl(k), v: W.get(k).amt, tip: `<b>Week of ${wl(k)}</b>${money0(W.get(k).amt)} shipped` })), { fmt: v => "$" + Math.round(v / 1000) + "k", label: "Dollars shipped per week" }))}
         ${card("Dollars shipped per month", "Same measure, by calendar month in this date range", months.length ? hbars(months, money0) : none)}
         ${card("On-time rate by customer", "Customers with 4 or more first shipments, lowest on-time rate first", custOn.length ? hbars(custOn, v => Math.round(v) + "%") : none)}
         ${card("On-time rate by rep", "First shipments, by the rep on the order", repOn.length ? hbars(repOn, v => Math.round(v) + "%") : none)}
         ${sec("Flow and holds")}
+        ${card("Where late orders lost time", "Extra days late orders sat at each stop, compared with orders that shipped on time", lost.length ? hbars(lost, v => "+" + (v < 1 ? Math.round(v * 24) + " hr" : v.toFixed(1) + " days")) : none)}
+        ${card("Order entry to press", pby ? `Days from order date until a job first reaches a press · ${pby}` : "Days from order date until a job first reaches the Epson or FA", svgChart(pw.map(p => ({ x: md(p.week), v: +p.avg, tip: `<b>Week of ${md(p.week)}</b>${p.avg} days on average<i>${p.n} orders reached a press</i>` })), { line: true, fmt: v => v.toFixed(1) + "d", label: "Days from order entry to press by week" }))}
         ${card("Time on hold, by reason", `Median days an order sits in each hold location · ${holdNow.length} order${holdNow.length === 1 ? "" : "s"} on hold now${holdNow.length ? `, ${avg(holdNow).toFixed(1)} days on average so far` : ""}`, holds.length ? hbars(holds, v => v < 1.5 ? Math.max(1, Math.round(v * 24)) + " hr" : v.toFixed(1) + " days") : none)}
         ${card("Digital vs flexo", "Orders shipped in this date range, by press type", clsRows.length ? `<table class="ship-t"><thead><tr><th>Press type</th><th class="r">Orders shipped</th><th class="r">Dollars</th><th class="r">Avg days, order to ship</th><th class="r">On time</th></tr></thead><tbody>${clsRows.map(r => `<tr><td><b>${esc(r.k)}</b></td><td class="r">${r.n}</td><td class="r">${money0(r.amt)}</td><td class="r">${r.lead == null ? "—" : r.lead.toFixed(1)}</td><td class="r">${Math.round(r.on / r.n * 100)}%</td></tr>`).join("")}</tbody></table>` : none)}
         ${card("Due date changes made on the board", dueCh == null ? "Loading…" : dueCh.length ? `${dueCh.length} change${dueCh.length === 1 ? "" : "s"} · ${dueCh.filter(c => c.new_due > c.old_due).length} pushed later · average move ${avg(dueCh.map(c => Math.abs(dayDiff(c.new_due, c.old_due)))).toFixed(1)} days` : "No due dates have been changed from the board yet", dueCh && dueCh.length ? `<table class="ship-t"><thead><tr><th>Order</th><th>Was</th><th>Now</th><th class="r">Moved</th><th>By</th></tr></thead><tbody>${dueCh.slice(0, 8).map(c => { const n = dayDiff(c.new_due, c.old_due); return `<tr><td><b>${esc(shortNum(c.order_num))}</b></td><td>${md(c.old_due)}</td><td>${md(c.new_due)}</td><td class="r">${n > 0 ? "+" : ""}${n} day${Math.abs(n) === 1 ? "" : "s"}</td><td class="mut">${esc(String(c.changed_by || "").split("@")[0])}</td></tr>`; }).join("")}</tbody></table>` : "")}
         ${sec("Materials and freight")}
         ${card("Material used, by stock", "Total feet on orders that shipped in this date range (top 10 stocks, as typed in SOS)", used.length ? hbars(used, v => Math.round(v).toLocaleString("en-US") + " ft") : none)}
+        ${card("Spend by vendor", "Total of SOS item receipts in this date range, top 10 vendors", vend.length ? hbars(vend, money0) : none)}
+        ${card("Purchases received per month", "Total of SOS item receipts, last 12 months", svgChart(rmonths, { fmt: v => "$" + Math.round(v / 1000) + "k", label: "Purchases received per month" }))}
         ${card("Freight as a share of order value", "Carrier cost divided by order value, by service (3 or more shipments)", frt.length ? hbars(frt, v => v.toFixed(1) + "%") : none)}
       </div>`;
   }
@@ -1749,7 +1789,7 @@ html[data-ui="new"].modal-open body{overflow:hidden}
     labEl.innerHTML = `<div class="lab-bar"><h3>Materials<span class="lab-tag">Lab</span></h3>
         <label class="ctl">Category <select data-mat-cat><option value="*"${matCat === "*" ? " selected" : ""}>All inventory</option>${cats.map(c => `<option${c === matCat ? " selected" : ""}>${esc(c)}</option>`).join("")}</select></label>
         <span class="spacer"></span><span class="hint">Inventory from SOS${synced ? `, updated ${stamp(new Date(synced).getTime())}` : ""}. Search filters both lists.</span></div>
-      <div class="ship-stats rep-kpi"><div><b>${stocked.length}</b><span>items in stock</span></div><div><b>${money0(value)}</b><span>inventory value at cost</span></div><div><b>${onpo}</b><span>items on order</span></div><div><b class="${out ? "bad" : ""}">${out}</b><span>items at zero</span></div><div><b class="${low ? "bad" : ""}">${low}</b><span>below reorder point</span></div></div>
+      <div class="kpis"><div><b>${stocked.length}</b><span>items in stock</span></div><div><b>${money0(value)}</b><span>inventory value at cost</span></div><div><b>${onpo}</b><span>items on order</span></div><div><b class="${out ? "bad" : ""}">${out}</b><span>items at zero</span></div><div><b class="${low ? "bad" : ""}">${low}</b><span>below reorder point</span></div></div>
       <div class="mat-grid">
         <section class="rep-card"><h4>Needed for open orders</h4><p class="mut">Feet by stock for every order not yet made (in production, order entry and on hold). Click a row for the orders.</p>
           ${needs.length ? `<div class="hbars">${needs.map(e => `<button type="button" class="hb hb-btn" data-need="${esc(e.key)}" title="${esc(e.label)}"><span class="hb-l">${esc(e.label)}</span><span class="hb-t"><i style="width:${Math.max(1.5, e.value / nmax * 100).toFixed(1)}%"></i></span><span class="hb-v">${e.value ? Math.round(e.value).toLocaleString("en-US") + " ft" : "no feet"} · ${e.n} job${e.n === 1 ? "" : "s"}</span></button>`).join("")}</div>` : `<p class="mut">Nothing matches.</p>`}</section>
@@ -1764,7 +1804,11 @@ html[data-ui="new"].modal-open body{overflow:hidden}
     pop.innerHTML = `<div class="modal-card lab-pop" role="dialog" aria-modal="true"><div class="modal-head"><div><h2>${esc(stockOf(list[0]))}: ${Math.round(feet).toLocaleString("en-US")} ft across ${list.length} order${list.length === 1 ? "" : "s"}</h2><div class="mut">Soonest due date first · click a job to open it</div></div><button type="button" class="modal-x" data-pop-close aria-label="Close">✕</button></div><div class="modal-body">${jobTable(list, true)}</div></div>`;
     pop.hidden = false;
   }
-  function renderLab() { if (!lab || cust) return; if (view === "cal") renderCal(); else if (view === "mach") renderMach(); else if (view === "ship") renderShip(); else if (view === "rep") renderRep(); else if (view === "mat") renderMat(); }
+  const tipEl = document.createElement("div"); tipEl.className = "lab-tip"; tipEl.hidden = true; document.body.appendChild(tipEl);
+  const tipMove = e => { const t = e.target.closest ? e.target.closest("[data-tip]") : null; if (!t) { tipEl.hidden = true; return; } if (tipEl._for !== t) { tipEl.innerHTML = t.dataset.tip; tipEl._for = t; } tipEl.hidden = false;
+    const w = tipEl.offsetWidth, h = tipEl.offsetHeight; tipEl.style.left = Math.max(8, Math.min(window.innerWidth - w - 8, e.clientX + 14)) + "px"; tipEl.style.top = Math.max(8, e.clientY - h - 12 < 8 ? e.clientY + 16 : e.clientY - h - 12) + "px"; };
+  labEl.addEventListener("mousemove", tipMove); pop.addEventListener("mousemove", tipMove); labEl.addEventListener("mouseleave", () => { tipEl.hidden = true; tipEl._for = null; }); pop.addEventListener("mouseleave", () => { tipEl.hidden = true; });
+  function renderLab() { tipEl.hidden = true; tipEl._for = null; if (!lab || cust) return; if (view === "cal") renderCal(); else if (view === "mach") renderMach(); else if (view === "ship") renderShip(); else if (view === "rep") renderRep(); else if (view === "mat") renderMat(); }
   labEl.addEventListener("click", e => {
     const nav = e.target.closest("[data-cal-nav]"), mode = e.target.closest("[data-cal-mode]"), more = e.target.closest("[data-week]"), chip = e.target.closest("[data-cal]");
     if (nav) { const n = +nav.dataset.calNav; calAnchor = !n ? todayISO() : calMode === "week" ? isoAdd(calAnchor, 7 * n) : isoAdd(calAnchor.slice(0, 8) + "15", 30 * n); renderLab(); }
