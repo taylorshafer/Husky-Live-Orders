@@ -121,6 +121,25 @@ body.labview .strip,body.labview .locstrip{display:none}
 .mach-head .ship-stats{margin:0 0 0 auto;gap:22px} .ship-stats b.bad{color:var(--late)}
 @media (max-width:1100px){.mach-row{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .ship-row{cursor:pointer} .ship-row:hover td{background:color-mix(in srgb,var(--accent) 6%,transparent)}
+.stat-btn{display:flex;flex-direction:column;text-align:left;border:0;background:none;color:inherit;font:inherit;padding:4px 8px;margin:-4px -8px;border-radius:9px;cursor:pointer}
+.stat-btn:hover{background:color-mix(in srgb,var(--accent) 9%,transparent)} .stat-btn b{text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--accent) 55%,transparent);text-decoration-thickness:2px;text-underline-offset:4px}
+html[data-ui="new"] .modal-card.lab-pop{width:min(1040px,100%);height:auto;max-height:88vh} .lab-pop h2{margin:0 0 4px;font-size:20px} .lab-pop h4,.rep-card h4{margin:14px 0 8px;font-size:14px;font-weight:650} .lab-pop h4:first-child{margin-top:0}
+.lab-pop .ship-t th{top:-20px} .mut{color:var(--muted)}
+.hbars{display:flex;flex-direction:column;gap:6px} .hb{display:grid;grid-template-columns:minmax(90px,200px) 1fr auto;gap:10px;align-items:center;font-size:12.5px}
+.hb-l{white-space:nowrap;overflow:hidden;text-overflow:ellipsis} .hb-t{height:12px;display:block} .hb-t i{display:block;height:100%;background:var(--accent);border-radius:0 4px 4px 0;min-width:2px} .hb-v{font-variant-numeric:tabular-nums;color:var(--ink);font-weight:600}
+.hb:hover .hb-t i{filter:brightness(1.15)}
+.rep-kpi{padding:4px 2px 2px} .rep-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.rep-card{border:1px solid var(--line);border-radius:12px;padding:14px 16px;min-width:0} .rep-card h4{margin:0 0 2px} .rep-card p{margin:0 0 10px;font-size:12px}
+.chart{width:100%;height:auto;display:block} .ch-grid{stroke:var(--line);stroke-width:1} .ch-ax{fill:var(--muted);font-size:11px;font-family:inherit}
+.ch-line{fill:none;stroke:var(--accent);stroke-width:2;stroke-linejoin:round;stroke-linecap:round} .ch-pt circle{fill:var(--accent);stroke:var(--panel);stroke-width:2} .ch-hit{fill:transparent} .ch-pt:hover circle{r:6}
+.ch-bar rect{fill:var(--accent)} .ch-bar:hover rect{filter:brightness(1.15)}
+@media (max-width:1000px){.rep-grid{grid-template-columns:1fr}}
+.mh-stats{display:flex;flex-direction:column;gap:12px;margin-left:auto} .mach-head .mh-stats .ship-stats{margin:0;align-items:flex-end}
+.ship-stats .grp{width:118px;font-size:11px;font-weight:650;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);align-self:center}
+body.labview:not([data-view="ship"]) #csvBtn{display:none}
+body.lab:not(.tv) .search,body.lab:not(.tv) .search input{width:150px;flex-basis:150px}
+body.lab #viewAsWrap{font-size:0;gap:0} body.lab #viewAsWrap select{font-size:13.5px}
+html[data-ui="new"] body.lab .seg#viewSeg button{padding:6px 10px}
 /* LAB-END */
 .custbar{display:flex;align-items:center;gap:10px;margin:0 0 10px;padding:8px 14px;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;background:var(--panel);font-size:13px}
 .custbar[hidden]{display:none} .custbar .spacer{flex:1} .custbar .btn{padding:4px 12px}
@@ -641,6 +660,7 @@ html[data-ui="new"].modal-open body{overflow:hidden}
     <button type="button" class="lab-only" data-view="cal" aria-pressed="false">Calendar</button>
     <button type="button" class="lab-only" data-view="mach" aria-pressed="false">Machines</button>
     <button type="button" class="lab-only" data-view="ship" aria-pressed="false">Shipping</button>
+    <button type="button" class="lab-only" data-view="rep" aria-pressed="false">Reports</button>
   </div>
   <label class="ctl" id="ownerFilterWrap" hidden>Jobs for
     <select id="ownerFilter"></select>
@@ -1200,9 +1220,9 @@ html[data-ui="new"].modal-open body{overflow:hidden}
   function setView(v) {
     if (v === "tv") { enterTV(); return; }
     view = v; openJob = null;
-    { const isLab = v === "cal" || v === "ship" || v === "mach"; $("#wrap").hidden = isLab; $("#labWrap").hidden = !isLab; document.body.classList.toggle("labview", isLab); }
+    { const isLab = v === "cal" || v === "ship" || v === "mach" || v === "rep"; $("#wrap").hidden = isLab; $("#labWrap").hidden = !isLab; document.body.classList.toggle("labview", isLab); document.body.dataset.view = v; }
     for (const b of document.querySelectorAll("#viewSeg button")) b.setAttribute("aria-pressed", String(b.dataset.view === v));
-    $("#ownerFilterWrap").hidden = v !== "mine"; $("#allBar").hidden = v !== "all" && v !== "held" && v !== "ready"; $("#soonWrap").hidden = v === "all" || v === "held" || v === "ready" || v === "recent" || v === "cal" || v === "ship" || v === "mach";
+    $("#ownerFilterWrap").hidden = v !== "mine"; $("#allBar").hidden = v !== "all" && v !== "held" && v !== "ready"; $("#soonWrap").hidden = v === "all" || v === "held" || v === "ready" || v === "recent" || v === "cal" || v === "ship" || v === "mach" || v === "rep";
     $("#recentWrap").hidden = v !== "recent";
     if (v === "mine" && !ownerFilter) { ownerFilter = PEOPLE.includes(me) ? me : PEOPLE[0]; of.value = ownerFilter; }
     if (v === "recent") { if (sortKey !== "closedAt") { sortKey = "closedAt"; sortDir = -1; } }
@@ -1548,6 +1568,13 @@ html[data-ui="new"].modal-open body{overflow:hidden}
       <div class="cal-grid${week ? " week" : ""}">${cells}</div>`;
   }
   function renderCal() { labEl.innerHTML = calHtml(jobs.filter(j => j.stage !== "shipped")); }
+  // The slice of a machine's jobs planned inside the week or month the schedule is showing
+  function machPeriod(m) {
+    const week = calMode === "week", today = todayISO(), ws = isoAdd(calAnchor, -mon0(calAnchor)), mo = calAnchor.slice(0, 7);
+    const list = machJobs(m).filter(j => { const d = wk(planDate(j)); return week ? d >= ws && d <= isoAdd(ws, 4) : d.slice(0, 7) === mo; });
+    const label = week ? (ws === isoAdd(today, -mon0(today)) ? "this week" : `week of ${md(ws)}`) : `in ${new Date(mo + "-01T12:00:00Z").toLocaleDateString("en-US", { timeZone: "UTC", month: "long" })}`;
+    return { list, label };
+  }
   function renderMach() {
     if (!machStats) { machStats = {}; sb.rpc("hotlist_machine_stats").then(({ data }) => { machStats = data || {}; if (view === "mach") renderMach(); }); }
     const today = todayISO(), sel = MACHINES.find(m => m.loc === machSel) || MACHINES[0];
@@ -1555,9 +1582,12 @@ html[data-ui="new"].modal-open body{overflow:hidden}
       return `<button type="button" class="mach-card" data-mach="${esc(m.loc)}" aria-pressed="${m === sel}"><img src="machines/${m.img}.webp" alt="" loading="lazy"><span class="mc-name">${esc(m.name)}</span><span class="mc-dept">${esc(m.dept)}</span><span class="mc-n"><b>${here.length}</b> job${here.length === 1 ? "" : "s"} now${a.length > here.length ? ` · ${a.length - here.length} waiting` : ""}</span></button>`; }).join("");
     const a = machJobs(sel), here = a.filter(j => j.location === sel.loc), waiting = a.length - here.length, feet = here.reduce((t, j) => t + feetOf(j), 0), amt = here.reduce((t, j) => t + (+j.amount || 0), 0), late = here.filter(j => j.dueDate < today).length, st = machStats[sel.loc];
     const typ = !st || !st.n ? "—" : st.median_h < 36 ? `${Math.max(1, Math.round(st.median_h))} hr` : `${(st.median_h / 24).toFixed(1)} days`;
+    const per = machPeriod(sel), pfeet = per.list.reduce((t, j) => t + feetOf(j), 0), pamt = per.list.reduce((t, j) => t + (+j.amount || 0), 0);
+    const stat = (k, n, big, label) => n ? `<button type="button" class="stat-btn" data-drill="${k}" title="Click to see what makes up this number"><b${k === "late" ? ` class="bad"` : ""}>${big}</b><span>${label}</span></button>` : `<div><b>${big}</b><span>${label}</span></div>`;
     labEl.innerHTML = `<div class="mach-row">${cards}</div>
       <div class="mach-head"><img src="machines/${sel.img}.webp" alt="${esc(sel.name)}"><div class="mh-id"><div class="mh-loc">${esc(sel.loc)}<span class="lab-tag">Lab</span></div><h3>${esc(sel.name)}</h3><div class="mh-dept">${esc(sel.dept)} · ${esc(sel.model)}</div></div>
-        <div class="ship-stats"><div><b>${here.length}</b><span>jobs here now</span></div>${sel.cls ? `<div><b>${waiting}</b><span>waiting in Ready for Press</span></div>` : ""}<div><b>${feet ? Math.round(feet).toLocaleString("en-US") : "—"}</b><span>total feet queued${here.some(feetOdd) ? ` (skips ${here.filter(feetOdd).map(j => shortNum(j.orderNum)).join(", ")}: feet in SOS looks wrong)` : ""}</span></div><div><b>${money0(amt)}</b><span>order value here</span></div><div><b class="${late ? "bad" : ""}">${late}</b><span>past due</span></div><div><b>${typ}</b><span>typical time here${st && st.n ? ` (${st.n} jobs)` : ""}</span></div></div></div>
+        <div class="mh-stats"><div class="ship-stats"><span class="grp">Right now</span>${stat("here", here.length, here.length, "jobs here now")}${sel.cls ? stat("wait", waiting, waiting, "waiting in Ready for Press") : ""}${stat("late", late, late, "past due")}<div><b>${typ}</b><span>typical time here${st && st.n ? ` (${st.n} jobs)` : ""}</span></div></div>
+          <div class="ship-stats"><span class="grp">Scheduled ${esc(per.label)}</span>${stat("pjobs", per.list.length, per.list.length, `job${per.list.length === 1 ? "" : "s"} to finish`)}${stat("feet", pfeet, pfeet ? Math.round(pfeet).toLocaleString("en-US") : "—", `total feet${per.list.some(feetOdd) ? ` (skips ${per.list.filter(feetOdd).map(j => shortNum(j.orderNum)).join(", ")}: feet in SOS looks wrong)` : ""}`)}${stat("value", per.list.length, money0(pamt), "order value")}</div></div></div>
       ${calHtml(a, "Schedule", sel.cls ? "Includes jobs waiting in Ready for Press for this press (dashed). Drag to plan a finish day." : "Jobs at this machine now. Drag to plan a finish day.")}`;
   }
   async function setSched(id, day) {
@@ -1568,7 +1598,7 @@ html[data-ui="new"].modal-open body{overflow:hidden}
     if (error) { if (prev) sched[id] = prev; else delete sched[id]; renderRows(); toast("Couldn't save the scheduled date"); return; }
     toast(clear ? `${shortNum(id)} is back on its due date (${md(j.dueDate)})` : day > j.dueDate ? `${shortNum(id)} scheduled ${md(day)}, which is after its due date (${md(j.dueDate)})` : `${shortNum(id)} scheduled to finish ${md(day)} (due ${md(j.dueDate)})`);
   }
-  async function loadShips() { const { data, error } = await sb.rpc("hotlist_shipping", { p_days: shipDays }); shipErr = !!error; ships = Array.isArray(data) ? data : []; if (view === "ship") renderLab(); }
+  async function loadShips() { const { data, error } = await sb.rpc("hotlist_shipping", { p_days: shipDays }); shipErr = !!error; ships = Array.isArray(data) ? data : []; if (view === "ship" || view === "rep") renderLab(); }
   const shipList = () => { const q = search.toLowerCase(); return (ships || []).filter(s => !q || [s.num, s.order_num, s.customer, s.tracking, s.carrier, s.service, s.customer_po].some(v => String(v || "").toLowerCase().includes(q))); };
   const pretty = v => String(v || "").replace(/_/g, " ").replace(/\b(ups|usps|fedex|dhl)\b/gi, m => m.toUpperCase());
   function renderShip() {
@@ -1589,17 +1619,89 @@ html[data-ui="new"].modal-open body{overflow:hidden}
       ...list.map(s => [s.ship_date, s.num, s.order_num || "", s.customer || "", s.customer_po || "", s.carrier || "", s.service || "", s.tracking || "", s.cost ?? "", s.billed ?? "", s.due_date || "", s.amount ?? "", !s.due_date ? "" : /-\d+$/.test(s.num) ? "later shipment" : s.ship_date <= s.due_date ? "yes" : "no"].map(q).join(","))].join("\r\n");
     const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" })); a.download = `husky-shipping-${todayISO()}.csv`; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
   }
-  function renderLab() { if (!lab || cust) return; if (view === "cal") renderCal(); else if (view === "mach") renderMach(); else if (view === "ship") renderShip(); }
+  // ---------- Lab: drill-down popups for the machine numbers ----------
+  const stockOf = j => { const f = (j.details?.fields || []).find(x => /^stock$/i.test(String(x.name || "").trim())); return (f && String(f.value || "").trim()) || "No stock listed"; };
+  const hbars = (items, fmt) => { const max = Math.max(1, ...items.map(i => i.value)); return `<div class="hbars">${items.map(i => `<div class="hb" title="${esc(i.label)}: ${esc(fmt(i.value))}${i.note ? " · " + esc(i.note) : ""}"><span class="hb-l">${esc(i.label)}</span><span class="hb-t"><i style="width:${Math.max(1.5, i.value / max * 100).toFixed(1)}%"></i></span><span class="hb-v">${esc(fmt(i.value))}</span></div>`).join("")}</div>`; };
+  const pop = document.createElement("div"); pop.className = "modal"; pop.id = "labPop"; pop.hidden = true; document.body.appendChild(pop);
+  const closePop = () => { pop.hidden = true; pop.innerHTML = ""; };
+  function jobTable(list, showFeet) {
+    return `<table class="ship-t"><thead><tr><th>Job #</th><th>Customer</th><th>Location</th><th>Status</th><th>Due</th><th>Stock</th>${showFeet ? `<th class="r">Feet</th>` : ""}<th class="r">Amount</th></tr></thead><tbody>${list.map(j => { const c = classify(j);
+      return `<tr class="ship-row" data-pop-job="${esc(j.orderNum)}" tabindex="0"><td><b>${esc(shortNum(j.orderNum))}</b></td><td>${esc(j.customer)}</td><td>${esc(j.location)}</td><td><span class="pill ${pillCls(c)}">${esc(c.label)}</span></td><td>${md(j.dueDate)}${sched[j.orderNum] ? ` <span class="mut">(sched ${md(sched[j.orderNum])})</span>` : ""}</td><td class="mut">${esc(stockOf(j))}</td>${showFeet ? `<td class="r">${feetOf(j) ? Math.round(feetOf(j)).toLocaleString("en-US") : feetOdd(j) ? "check SOS" : "—"}</td>` : ""}<td class="r">${money(j.amount)}</td></tr>`; }).join("")}</tbody></table>`;
+  }
+  function openDrill(kind) {
+    const sel = MACHINES.find(m => m.loc === machSel) || MACHINES[0], a = machJobs(sel), here = a.filter(j => j.location === sel.loc), today = todayISO(), byDue = (x, y) => x.dueDate < y.dueDate ? -1 : x.dueDate > y.dueDate ? 1 : 0, per = machPeriod(sel), P = per.list;
+    let title, sub = "", body;
+    if (kind === "feet") {
+      const list = P.slice().sort((x, y) => feetOf(y) - feetOf(x)), g = new Map();
+      for (const j of P) { const k = stockOf(j).toLowerCase(), e = g.get(k) || { label: stockOf(j), value: 0, n: 0 }; e.value += feetOf(j); e.n++; g.set(k, e); }
+      const groups = [...g.values()].filter(e => e.value > 0).sort((x, y) => y.value - x.value).map(e => ({ ...e, note: `${e.n} job${e.n === 1 ? "" : "s"}` })), total = P.reduce((t, j) => t + feetOf(j), 0), none = P.filter(j => !feetOf(j)).length;
+      title = `${Math.round(total).toLocaleString("en-US")} feet on ${sel.name}, scheduled ${per.label}`; sub = `${groups.length} material${groups.length === 1 ? "" : "s"} across ${P.length - none} job${P.length - none === 1 ? "" : "s"}${none ? ` · ${none} job${none === 1 ? " has" : "s have"} no usable feet in SOS` : ""}`;
+      body = `<h4>Feet by material</h4>${groups.length ? hbars(groups, v => Math.round(v).toLocaleString("en-US") + " ft") : `<p class="mut">No feet listed on these jobs.</p>`}<h4>Orders making up the total</h4>${jobTable(list, true)}`;
+    } else {
+      const list = kind === "wait" ? a.filter(j => j.location !== sel.loc).sort(byDue) : kind === "late" ? here.filter(j => j.dueDate < today).sort(byDue) : kind === "value" ? P.slice().sort((x, y) => y.amount - x.amount) : kind === "pjobs" ? P.slice().sort((x, y) => planDate(x) < planDate(y) ? -1 : planDate(x) > planDate(y) ? 1 : 0) : here.slice().sort(byDue);
+      title = kind === "wait" ? `${list.length} waiting in Ready for Press for ${sel.name}` : kind === "late" ? `${list.length} past due on ${sel.name}` : kind === "value" ? `${money(list.reduce((t, j) => t + (+j.amount || 0), 0))} on ${sel.name}, scheduled ${per.label}` : kind === "pjobs" ? `${list.length} job${list.length === 1 ? "" : "s"} on ${sel.name} scheduled ${per.label}` : `${list.length} job${list.length === 1 ? "" : "s"} on ${sel.name} now`;
+      sub = kind === "value" ? "Largest orders first" : kind === "pjobs" ? "In scheduled order" : "Soonest due date first"; body = jobTable(list, true);
+    }
+    pop.innerHTML = `<div class="modal-card lab-pop" role="dialog" aria-modal="true"><div class="modal-head"><div><h2>${esc(title)}</h2><div class="mut">${esc(sub)} · click a job to open it</div></div><button type="button" class="modal-x" data-pop-close aria-label="Close">✕</button></div><div class="modal-body">${body}</div></div>`;
+    pop.hidden = false;
+  }
+  pop.addEventListener("mousedown", e => { pop._down = e.target === pop; });
+  pop.addEventListener("click", e => { const r = e.target.closest("[data-pop-job]"); if (r) { const id = r.dataset.popJob; closePop(); openJob = id; renderRows(); return; } if ((e.target === pop && pop._down) || e.target.closest("[data-pop-close]")) closePop(); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && !pop.hidden) { e.stopPropagation(); closePop(); } }, true);
+  // ---------- Lab: reports ----------
+  const dayDiff = (a, b) => Math.round((new Date(a + "T12:00:00Z") - new Date(b + "T12:00:00Z")) / 864e5);
+  const avg = a => a.length ? a.reduce((t, n) => t + n, 0) / a.length : null;
+  function svgChart(pts, o) { // one series, one axis; pts: [{x label, v value|null, tip}]
+    const W = 640, H = 230, L = 40, R = 10, T = 12, B = 26, vals = pts.map(p => p.v).filter(v => v != null); if (!vals.length) return `<p class="mut">Not enough data yet.</p>`;
+    const max = o.max || Math.max(...vals) * 1.12 || 1, step = (W - L - R) / pts.length, y = v => T + (H - T - B) * (1 - v / max), cx = i => L + step * (i + .5), every = Math.ceil(pts.length / 8);
+    const grid = [0, .5, 1].map(f => `<line x1="${L}" x2="${W - R}" y1="${y(max * f)}" y2="${y(max * f)}" class="ch-grid"/><text x="${L - 6}" y="${y(max * f) + 4}" class="ch-ax" text-anchor="end">${esc(o.fmt(max * f))}</text>`).join("");
+    const xl = pts.map((p, i) => i % every ? "" : `<text x="${cx(i)}" y="${H - 8}" class="ch-ax" text-anchor="middle">${esc(p.x)}</text>`).join("");
+    let marks;
+    if (o.line) { const live = pts.map((p, i) => ({ ...p, i })).filter(p => p.v != null);
+      marks = `<polyline class="ch-line" points="${live.map(p => `${cx(p.i).toFixed(1)},${y(p.v).toFixed(1)}`).join(" ")}"/>` + live.map(p => `<g class="ch-pt"><circle cx="${cx(p.i).toFixed(1)}" cy="${y(p.v).toFixed(1)}" r="4"/><rect x="${(cx(p.i) - step / 2).toFixed(1)}" y="${T}" width="${step.toFixed(1)}" height="${H - T - B}" class="ch-hit"/><title>${esc(p.tip)}</title></g>`).join("");
+    } else marks = pts.map((p, i) => p.v == null ? "" : `<g class="ch-bar"><rect x="${(cx(i) - Math.min(22, step / 2 - 1)).toFixed(1)}" y="${y(p.v).toFixed(1)}" width="${(Math.min(44, step - 2)).toFixed(1)}" height="${Math.max(1, H - B - y(p.v)).toFixed(1)}" rx="3"/><title>${esc(p.tip)}</title></g>`).join("");
+    return `<svg viewBox="0 0 ${W} ${H}" class="chart" role="img" aria-label="${esc(o.label)}">${grid}${marks}${xl}</svg>`;
+  }
+  function renderRep() {
+    if (!ships) { labEl.innerHTML = `<div class="lab-bar"><h3>Reports<span class="lab-tag">Lab</span></h3><span class="hint">Loading…</span></div>`; loadShips(); return; }
+    if (!machStats) { machStats = {}; sb.rpc("hotlist_machine_stats").then(({ data }) => { machStats = data || {}; if (view === "rep") renderRep(); }); }
+    const first = ships.filter(s => s.due_date && !/-\d+$/.test(s.num)), lateS = first.filter(s => s.ship_date > s.due_date);
+    const lead = s => s.order_date ? dayDiff(s.ship_date, s.order_date) : null, leads = first.map(lead).filter(n => n != null && n >= 0 && n < 200);
+    const wkOf = iso => isoAdd(iso, -mon0(iso)), W = new Map();
+    for (const s of ships) { const k = wkOf(s.ship_date), e = W.get(k) || { n: 0, f: 0, on: 0, lead: [], cost: 0 }; e.n++; e.cost += +s.cost || 0;
+      if (s.due_date && !/-\d+$/.test(s.num)) { e.f++; if (s.ship_date <= s.due_date) e.on++; const l = lead(s); if (l != null && l >= 0 && l < 200) e.lead.push(l); } W.set(k, e); }
+    const weeks = [...W.keys()].sort().slice(-16), span = weeks.length || 1, wl = k => md(k);
+    const locs = LOC_ORDER.filter(l => l !== "SHIPPED" && machStats[l] && machStats[l].n >= 5).map(l => ({ label: l.replace(/^ON /, ""), value: machStats[l].median_h / 24, note: `${machStats[l].n} jobs` }));
+    const openBy = new Map(); for (const j of jobs) if (j.stage !== "shipped") openBy.set(j.location, (openBy.get(j.location) || 0) + (+j.amount || 0));
+    const openItems = [...openBy].map(([l, v]) => ({ label: l.replace(/^ON /, ""), value: v })).sort((x, y) => y.value - x.value).slice(0, 10);
+    const lc = new Map(); for (const s of lateS) lc.set(s.customer || "Unknown", (lc.get(s.customer || "Unknown") || 0) + 1);
+    const lateItems = [...lc].map(([l, v]) => ({ label: l, value: v })).sort((x, y) => y.value - x.value).slice(0, 8);
+    const card = (t, sub, html) => `<section class="rep-card"><h4>${esc(t)}</h4><p class="mut">${esc(sub)}</p>${html}</section>`;
+    labEl.innerHTML = `<div class="lab-bar"><h3>Reports<span class="lab-tag">Lab</span></h3>
+        <label class="ctl">Shipments from <select data-ship-days>${[[30, "Last 30 days"], [90, "Last 90 days"], [180, "Last 6 months"], [365, "Last 12 months"], [1100, "Everything"]].map(([v, t]) => `<option value="${v}"${v === shipDays ? " selected" : ""}>${t}</option>`).join("")}</select></label>
+        <span class="spacer"></span><span class="hint">Hover any bar or point for its numbers. On-time figures count first shipments only.</span></div>
+      <div class="ship-stats rep-kpi"><div><b>${leads.length ? avg(leads).toFixed(1) : "—"}</b><span>avg days, order to ship</span></div><div><b>${first.length ? Math.round((first.length - lateS.length) / first.length * 100) + "%" : "—"}</b><span>shipped on time</span></div><div><b>${lateS.length ? avg(lateS.map(s => dayDiff(s.ship_date, s.due_date))).toFixed(1) : "—"}</b><span>avg days late, when late</span></div><div><b>${(ships.length / span).toFixed(0)}</b><span>shipments per week</span></div><div><b>${ships.length ? money(ships.reduce((t, s) => t + (+s.cost || 0), 0) / ships.length) : "—"}</b><span>avg carrier cost per shipment</span></div></div>
+      <div class="rep-grid">
+        ${card("On-time rate by week", "Share of first shipments that left on or before the due date", svgChart(weeks.map(k => { const e = W.get(k); return { x: wl(k), v: e.f ? e.on / e.f * 100 : null, tip: `Week of ${wl(k)}: ${e.f ? Math.round(e.on / e.f * 100) + "%" : "n/a"} on time (${e.on} of ${e.f})` }; }), { line: true, max: 100, fmt: v => Math.round(v) + "%", label: "On-time rate by week" }))}
+        ${card("Days from order to ship, by week", "Average for orders that shipped that week", svgChart(weeks.map(k => { const e = W.get(k), a = avg(e.lead); return { x: wl(k), v: a, tip: `Week of ${wl(k)}: ${a == null ? "n/a" : a.toFixed(1) + " days"} (${e.lead.length} orders)` }; }), { line: true, fmt: v => v.toFixed(0) + "d", label: "Days from order to ship by week" }))}
+        ${card("Shipments per week", "Every label that went out, including later releases", svgChart(weeks.map(k => ({ x: wl(k), v: W.get(k).n, tip: `Week of ${wl(k)}: ${W.get(k).n} shipments, ${money(W.get(k).cost)} carrier cost` })), { fmt: v => String(Math.round(v)), label: "Shipments per week" }))}
+        ${card("Typical time at each stop", "Median days an order sits at a location, from the board's history", locs.length ? hbars(locs, v => v < 1.5 ? Math.max(1, Math.round(v * 24)) + " hr" : v.toFixed(1) + " days") : `<p class="mut">Loading…</p>`)}
+        ${card("Open order value by location", "Where the dollars are sitting right now", openItems.length ? hbars(openItems, money0) : `<p class="mut">No open orders.</p>`)}
+        ${card("Late shipments by customer", "First shipments that left after the due date, in this date range", lateItems.length ? hbars(lateItems, v => String(v)) : `<p class="mut">None in this range.</p>`)}
+      </div>`;
+  }
+  function renderLab() { if (!lab || cust) return; if (view === "cal") renderCal(); else if (view === "mach") renderMach(); else if (view === "ship") renderShip(); else if (view === "rep") renderRep(); }
   labEl.addEventListener("click", e => {
     const nav = e.target.closest("[data-cal-nav]"), mode = e.target.closest("[data-cal-mode]"), more = e.target.closest("[data-week]"), chip = e.target.closest("[data-cal]");
     if (nav) { const n = +nav.dataset.calNav; calAnchor = !n ? todayISO() : calMode === "week" ? isoAdd(calAnchor, 7 * n) : isoAdd(calAnchor.slice(0, 8) + "15", 30 * n); renderLab(); }
     else if (mode) { calMode = mode.dataset.calMode; renderLab(); }
     else if (more) { calMode = "week"; calAnchor = more.dataset.week; renderLab(); }
+    else if (e.target.closest("[data-drill]")) openDrill(e.target.closest("[data-drill]").dataset.drill);
     else if (e.target.closest("[data-mach]")) { machSel = e.target.closest("[data-mach]").dataset.mach; renderLab(); }
     else if (chip) { openJob = chip.dataset.cal; renderRows(); }
     else if (e.target.closest("[data-ship-order]")) { const id = e.target.closest("[data-ship-order]").dataset.shipOrder; if ([...jobs, ...closedJobs].some(x => x.orderNum === id)) { openJob = id; renderRows(); } else toast(`Order ${id} is older than the board's saved history`); }
   });
-  labEl.addEventListener("change", e => { const s = e.target.closest("[data-ship-days]"); if (s) { shipDays = +s.value || 90; ships = null; renderShip(); } });
+  labEl.addEventListener("change", e => { const s = e.target.closest("[data-ship-days]"); if (s) { shipDays = +s.value || 90; ships = null; renderLab(); } });
   labEl.addEventListener("dragstart", e => { const c = e.target.closest("[data-cal]"); if (!c) return; e.dataTransfer.setData("text/plain", c.dataset.cal); e.dataTransfer.effectAllowed = "move"; });
   labEl.addEventListener("dragover", e => { const d = e.target.closest("[data-day]"); if (!d) return; e.preventDefault(); for (const x of labEl.querySelectorAll(".cal-day.drop")) if (x !== d) x.classList.remove("drop"); d.classList.add("drop"); });
   labEl.addEventListener("dragleave", e => { if (!labEl.contains(e.relatedTarget)) for (const x of labEl.querySelectorAll(".cal-day.drop")) x.classList.remove("drop"); });
