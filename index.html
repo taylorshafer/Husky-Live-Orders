@@ -143,6 +143,9 @@ body.labview:not([data-view="ship"]) #csvBtn{display:none}
 .hb-btn{border:0;background:none;color:inherit;font:inherit;font-size:12.5px;text-align:left;padding:3px 6px;margin:0 -6px;border-radius:7px;cursor:pointer;width:calc(100% + 12px)} .hb-btn:hover{background:color-mix(in srgb,var(--accent) 8%,transparent)}
 .mat-grid .hb{grid-template-columns:minmax(90px,190px) 1fr auto} .mat-grid .rep-card{overflow:auto} .mat-grid .ship-t td{max-width:190px;padding:7px 6px} .mat-grid .ship-t th{padding:7px 6px} .mat-grid .pill{white-space:nowrap} .mat-grid .ship-t th{top:-14px}
 @media (max-width:1100px){.mat-grid{grid-template-columns:1fr}}
+.rep-sec{grid-column:1/-1;margin:10px 2px 0;font-size:12px;font-weight:650;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.ship-h{margin:14px 0 6px;font-size:14px;font-weight:650} .ship-h .mut{font-weight:400;margin-left:6px} .ship-ready{margin-bottom:6px}
+.rep-card .ship-t th{position:static}
 /* LAB-END */
 .custbar{display:flex;align-items:center;gap:10px;margin:0 0 10px;padding:8px 14px;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;background:var(--panel);font-size:13px}
 .custbar[hidden]{display:none} .custbar .spacer{flex:1} .custbar .btn{padding:4px 12px}
@@ -1539,7 +1542,7 @@ html[data-ui="new"].modal-open body{overflow:hidden}
   const MACHINES = [
     { loc: "ON FA", name: "FA", model: "Nilpeter FA Flexographic Press", dept: "Printing", img: "fa", cls: "Flexo" },
     { loc: "ON EPSON 1", name: "Epson", model: "Epson SurePress L-6534VW", dept: "Digital Printing", img: "epson", cls: "Digital" },
-    { loc: "ON ROTOFLEX", name: "Rotoflex", model: "Rotoflex HSI", dept: "Inspection & Rewinding", img: "rotoflex" },
+    { loc: "ON ROTOFLEX", name: "Rotoflex", model: "Rotoflex HSI", dept: "Rewinding", img: "rotoflex" },
     { loc: "ON ABG", name: "ABG", model: "ABG Digicon Series 2", dept: "Finishing", img: "abg" },
     { loc: "ON LASER", name: "Laser", model: "Arrow Anytron ANY-CUT III", dept: "Laser Die Cutting", img: "laser" },
     { loc: "ON FOIL EMBOSS", name: "Foil Emboss", model: "GM HOTFB330", dept: "Foil & Embossing", img: "foil" },
@@ -1571,10 +1574,8 @@ html[data-ui="new"].modal-open body{overflow:hidden}
       ${extra || ""}${before.length ? `<div class="cal-over"><b>Overdue, not rescheduled (${before.length})</b>${before.sort((x, y) => x.dueDate < y.dueDate ? -1 : 1).map(j => calChip(j, false)).join("")}</div>` : ""}
       <div class="cal-grid${week ? " week" : ""}">${cells}</div>`;
   }
-  function renderCal() { // production only: holds and order entry can't be run, and ready-to-ship is already made
-    const ready = jobs.filter(j => j.stage === "ready" && matchesSearch(j)).sort((x, y) => x.dueDate < y.dueDate ? -1 : 1);
-    const strip = ready.length ? `<div class="cal-ready"><b>Made, waiting to ship (${ready.length} · ${money0(ready.reduce((t, j) => t + (+j.amount || 0), 0))})</b>${ready.map(j => calChip(j, false)).join("")}</div>` : "";
-    labEl.innerHTML = calHtml(jobs.filter(j => j.stage === "production"), "", "Orders in production only. Drag one to the day you plan to finish it. The SOS due date does not change.", strip);
+  function renderCal() { // production only: holds and order entry can't be run, and ready-to-ship orders live on the Shipping tab
+    labEl.innerHTML = calHtml(jobs.filter(j => j.stage === "production"), "", "Orders in production only. Drag one to the day you plan to finish it. The SOS due date does not change.");
   }
   // The slice of a machine's jobs planned inside the week or month the schedule is showing
   function machPeriod(m) {
@@ -1618,6 +1619,10 @@ html[data-ui="new"].modal-open body{overflow:hidden}
         <label class="ctl">Show <select data-ship-days>${[[30, "Last 30 days"], [90, "Last 90 days"], [180, "Last 6 months"], [365, "Last 12 months"], [1100, "Everything"]].map(([v, t]) => `<option value="${v}"${v === shipDays ? " selected" : ""}>${t}</option>`).join("")}</select></label>
         <span class="spacer"></span><span class="hint">${shipErr ? "Couldn't load shipments." : "Every label shipped through ShipStation. Click a shipment to open its order. Search and Export CSV work on this list."}</span></div>
       <div class="ship-stats"><div><b>${list.length}</b><span>shipments</span></div><div><b>${money(cost)}</b><span>carrier cost</span></div><div><b>${judged.length ? Math.round(ontime / judged.length * 100) + "%" : "—"}</b><span>first shipments on or before due date</span></div><div><b>${judged.length - ontime}</b><span>shipped late</span></div></div>
+      ${(() => { const q = search.toLowerCase(), today = todayISO(), r = jobs.filter(j => j.stage === "ready" && matchesSearch(j)).sort((x, y) => x.dueDate < y.dueDate ? -1 : 1); if (!r.length) return "";
+        return `<h4 class="ship-h">Ready to ship <span class="mut">${r.length} order${r.length === 1 ? "" : "s"} made and waiting · ${money0(r.reduce((t, j) => t + (+j.amount || 0), 0))}</span></h4>
+        <table class="ship-t ship-ready"><thead><tr><th>Job #</th><th>Customer</th><th>PO #</th><th>Ship to</th><th>Due</th><th>Status</th><th class="r">Amount</th></tr></thead><tbody>${r.map(j => { const c = classify(j); return `<tr class="ship-row" data-ready-job="${esc(j.orderNum)}" tabindex="0"><td><b>${esc(shortNum(j.orderNum))}</b></td><td>${esc(j.customer)}</td><td class="mut">${esc(j.customerPO || "")}</td><td class="mut">${esc(j.details?.shipTo || "")}</td><td>${md(j.dueDate)}</td><td><span class="pill ${pillCls(c)}">${esc(c.label)}</span></td><td class="r">${money(j.amount)}</td></tr>`; }).join("")}</tbody></table>
+        <h4 class="ship-h">Shipped</h4>`; })()}
       <table class="ship-t"><thead><tr><th>Shipped</th><th>Shipment #</th><th>Customer</th><th>PO #</th><th>Service</th><th>Tracking</th><th class="r">Cost</th><th>Due</th><th>On time</th></tr></thead><tbody>${rows || `<tr><td colspan="9" class="mut">No shipments match.</td></tr>`}</tbody></table>`;
   }
   function exportShips() {
@@ -1670,6 +1675,7 @@ html[data-ui="new"].modal-open body{overflow:hidden}
     } else marks = pts.map((p, i) => p.v == null ? "" : `<g class="ch-bar"><rect x="${(cx(i) - Math.min(22, step / 2 - 1)).toFixed(1)}" y="${y(p.v).toFixed(1)}" width="${(Math.min(44, step - 2)).toFixed(1)}" height="${Math.max(1, H - B - y(p.v)).toFixed(1)}" rx="3"/><title>${esc(p.tip)}</title></g>`).join("");
     return `<svg viewBox="0 0 ${W} ${H}" class="chart" role="img" aria-label="${esc(o.label)}">${grid}${marks}${xl}</svg>`;
   }
+  let dueCh = null, dueAsked = false;
   function renderRep() {
     if (!ships) { labEl.innerHTML = `<div class="lab-bar"><h3>Reports<span class="lab-tag">Lab</span></h3><span class="hint">Loading…</span></div>`; loadShips(); return; }
     if (!machStats) { machStats = {}; sb.rpc("hotlist_machine_stats").then(({ data }) => { machStats = data || {}; if (view === "rep") renderRep(); }); }
@@ -1684,6 +1690,20 @@ html[data-ui="new"].modal-open body{overflow:hidden}
     const openItems = [...openBy].map(([l, v]) => ({ label: l.replace(/^ON /, ""), value: v })).sort((x, y) => y.value - x.value).slice(0, 10);
     const lc = new Map(); for (const s of lateS) lc.set(s.customer || "Unknown", (lc.get(s.customer || "Unknown") || 0) + 1);
     const lateItems = [...lc].map(([l, v]) => ({ label: l, value: v })).sort((x, y) => y.value - x.value).slice(0, 8);
+    if (dueCh == null && !dueAsked) { dueAsked = true; sb.from("hotlist_due_changes").select("order_num,old_due,new_due,changed_by,at,ok,field").eq("ok", true).eq("field", "due").order("at", { ascending: false }).then(({ data }) => { dueCh = (data || []).filter(c => c.old_due && c.new_due && c.old_due !== c.new_due); if (view === "rep") renderRep(); }); }
+    const none = `<p class="mut">Not enough data in this range.</p>`, sec = t => `<h4 class="rep-sec">${esc(t)}</h4>`, jb = new Map([...jobs, ...closedJobs].map(j => [j.orderNum, j]));
+    for (const e of W.values()) e.amt = 0; for (const s of first) W.get(wkOf(s.ship_date)).amt += +s.amount || 0;
+    const grp = (list, keyFn) => { const m = new Map(); for (const x of list) { const k = keyFn(x); if (k == null || k === "") continue; (m.get(k) || m.set(k, []).get(k)).push(x); } return m; };
+    const months = [...grp(first, s => s.ship_date.slice(0, 7))].sort((x, y) => x[0] < y[0] ? -1 : 1).map(([k, a]) => ({ label: new Date(k + "-01T12:00:00Z").toLocaleDateString("en-US", { timeZone: "UTC", month: "long", year: "numeric" }), value: a.reduce((t, s) => t + (+s.amount || 0), 0), note: `${a.length} orders` }));
+    const onRate = a => a.filter(s => s.ship_date <= s.due_date).length / a.length * 100;
+    const custOn = [...grp(first, s => s.customer)].filter(([, a]) => a.length >= 4).map(([k, a]) => ({ label: k, value: onRate(a), note: `${a.length} shipments` })).sort((x, y) => x.value - y.value).slice(0, 10);
+    const repOn = [...grp(first, s => s.rep)].filter(([, a]) => a.length >= 3).map(([k, a]) => ({ label: k, value: onRate(a), note: `${a.length} shipments` })).sort((x, y) => x.value - y.value);
+    const holds = Object.keys(machStats).filter(l => /HOLD/i.test(l) && machStats[l].n >= 3).map(l => ({ label: l.replace(/^ON /, ""), value: machStats[l].median_h / 24, note: `${machStats[l].n} times` })).sort((x, y) => y.value - x.value);
+    const holdNow = jobs.filter(j => j.stage === "hold" && j.locationSince).map(j => (Date.now() - new Date(j.locationSince).getTime()) / 864e5);
+    const clsOf = s => jb.get(s.order_num)?.details?.cls || "", clsRows = [...grp(first, s => clsOf(s) || null)].map(([k, a]) => ({ k, n: a.length, amt: a.reduce((t, s) => t + (+s.amount || 0), 0), lead: avg(a.map(lead).filter(n => n != null && n >= 0 && n < 200)), on: a.filter(s => s.ship_date <= s.due_date).length })).sort((x, y) => y.n - x.n);
+    const um = new Map(); for (const s of first) { const j = jb.get(s.order_num); if (!j) continue; const f = feetOf(j); if (!f) continue; const k = stockOf(j).toLowerCase(), e = um.get(k) || { label: stockOf(j), value: 0, n: 0 }; e.value += f; e.n++; um.set(k, e); }
+    const used = [...um.values()].sort((x, y) => y.value - x.value).slice(0, 10).map(e => ({ ...e, note: `${e.n} orders` }));
+    const frt = [...grp(first.filter(s => +s.amount > 0 && s.cost != null), s => pretty(s.service || s.carrier))].filter(([, a]) => a.length >= 3).map(([k, a]) => ({ label: k, value: a.reduce((t, s) => t + (+s.cost || 0), 0) / a.reduce((t, s) => t + (+s.amount || 0), 0) * 100, note: `${a.length} shipments, ${money0(a.reduce((t, s) => t + (+s.cost || 0), 0))} carrier cost` })).sort((x, y) => y.value - x.value);
     const card = (t, sub, html) => `<section class="rep-card"><h4>${esc(t)}</h4><p class="mut">${esc(sub)}</p>${html}</section>`;
     labEl.innerHTML = `<div class="lab-bar"><h3>Reports<span class="lab-tag">Lab</span></h3>
         <label class="ctl">Shipments from <select data-ship-days>${[[30, "Last 30 days"], [90, "Last 90 days"], [180, "Last 6 months"], [365, "Last 12 months"], [1100, "Everything"]].map(([v, t]) => `<option value="${v}"${v === shipDays ? " selected" : ""}>${t}</option>`).join("")}</select></label>
@@ -1696,6 +1716,18 @@ html[data-ui="new"].modal-open body{overflow:hidden}
         ${card("Typical time at each stop", "Median days an order sits at a location, from the board's history", locs.length ? hbars(locs, v => v < 1.5 ? Math.max(1, Math.round(v * 24)) + " hr" : v.toFixed(1) + " days") : `<p class="mut">Loading…</p>`)}
         ${card("Open order value by location", "Where the dollars are sitting right now", openItems.length ? hbars(openItems, money0) : `<p class="mut">No open orders.</p>`)}
         ${card("Late shipments by customer", "First shipments that left after the due date, in this date range", lateItems.length ? hbars(lateItems, v => String(v)) : `<p class="mut">None in this range.</p>`)}
+        ${sec("Dollars and customers")}
+        ${card("Dollars shipped per week", "Order value of first shipments that left that week", svgChart(weeks.map(k => ({ x: wl(k), v: W.get(k).amt, tip: `Week of ${wl(k)}: ${money0(W.get(k).amt)} shipped` })), { fmt: v => "$" + Math.round(v / 1000) + "k", label: "Dollars shipped per week" }))}
+        ${card("Dollars shipped per month", "Same measure, by calendar month in this date range", months.length ? hbars(months, money0) : none)}
+        ${card("On-time rate by customer", "Customers with 4 or more first shipments, lowest on-time rate first", custOn.length ? hbars(custOn, v => Math.round(v) + "%") : none)}
+        ${card("On-time rate by rep", "First shipments, by the rep on the order", repOn.length ? hbars(repOn, v => Math.round(v) + "%") : none)}
+        ${sec("Flow and holds")}
+        ${card("Time on hold, by reason", `Median days an order sits in each hold location · ${holdNow.length} order${holdNow.length === 1 ? "" : "s"} on hold now${holdNow.length ? `, ${avg(holdNow).toFixed(1)} days on average so far` : ""}`, holds.length ? hbars(holds, v => v < 1.5 ? Math.max(1, Math.round(v * 24)) + " hr" : v.toFixed(1) + " days") : none)}
+        ${card("Digital vs flexo", "Orders shipped in this date range, by press type", clsRows.length ? `<table class="ship-t"><thead><tr><th>Press type</th><th class="r">Orders shipped</th><th class="r">Dollars</th><th class="r">Avg days, order to ship</th><th class="r">On time</th></tr></thead><tbody>${clsRows.map(r => `<tr><td><b>${esc(r.k)}</b></td><td class="r">${r.n}</td><td class="r">${money0(r.amt)}</td><td class="r">${r.lead == null ? "—" : r.lead.toFixed(1)}</td><td class="r">${Math.round(r.on / r.n * 100)}%</td></tr>`).join("")}</tbody></table>` : none)}
+        ${card("Due date changes made on the board", dueCh == null ? "Loading…" : dueCh.length ? `${dueCh.length} change${dueCh.length === 1 ? "" : "s"} · ${dueCh.filter(c => c.new_due > c.old_due).length} pushed later · average move ${avg(dueCh.map(c => Math.abs(dayDiff(c.new_due, c.old_due)))).toFixed(1)} days` : "No due dates have been changed from the board yet", dueCh && dueCh.length ? `<table class="ship-t"><thead><tr><th>Order</th><th>Was</th><th>Now</th><th class="r">Moved</th><th>By</th></tr></thead><tbody>${dueCh.slice(0, 8).map(c => { const n = dayDiff(c.new_due, c.old_due); return `<tr><td><b>${esc(shortNum(c.order_num))}</b></td><td>${md(c.old_due)}</td><td>${md(c.new_due)}</td><td class="r">${n > 0 ? "+" : ""}${n} day${Math.abs(n) === 1 ? "" : "s"}</td><td class="mut">${esc(String(c.changed_by || "").split("@")[0])}</td></tr>`; }).join("")}</tbody></table>` : "")}
+        ${sec("Materials and freight")}
+        ${card("Material used, by stock", "Total feet on orders that shipped in this date range (top 10 stocks, as typed in SOS)", used.length ? hbars(used, v => Math.round(v).toLocaleString("en-US") + " ft") : none)}
+        ${card("Freight as a share of order value", "Carrier cost divided by order value, by service (3 or more shipments)", frt.length ? hbars(frt, v => v.toFixed(1) + "%") : none)}
       </div>`;
   }
   // ---------- Lab: materials (needs from open orders + SOS inventory) ----------
@@ -1738,6 +1770,7 @@ html[data-ui="new"].modal-open body{overflow:hidden}
     if (nav) { const n = +nav.dataset.calNav; calAnchor = !n ? todayISO() : calMode === "week" ? isoAdd(calAnchor, 7 * n) : isoAdd(calAnchor.slice(0, 8) + "15", 30 * n); renderLab(); }
     else if (mode) { calMode = mode.dataset.calMode; renderLab(); }
     else if (more) { calMode = "week"; calAnchor = more.dataset.week; renderLab(); }
+    else if (e.target.closest("[data-ready-job]")) { openJob = e.target.closest("[data-ready-job]").dataset.readyJob; renderRows(); }
     else if (e.target.closest("[data-need]")) openNeed(e.target.closest("[data-need]").dataset.need);
     else if (e.target.closest("[data-drill]")) openDrill(e.target.closest("[data-drill]").dataset.drill);
     else if (e.target.closest("[data-mach]")) { machSel = e.target.closest("[data-mach]").dataset.mach; renderLab(); }
