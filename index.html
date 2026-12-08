@@ -78,6 +78,14 @@ h1{font-family:var(--display);font-weight:700;font-size:30px;line-height:1;margi
 .tile .big{font-family:var(--display);font-weight:700;font-size:34px;line-height:1}
 .tile .sub{font-size:13px;color:var(--muted)}
 .locstrip{display:none}
+html:not([data-ui="new"]) #acctBtn{display:none}
+.acct-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:6px}
+.acct-dl{display:grid;grid-template-columns:110px 1fr;gap:8px 12px;margin:8px 0 0;font-size:13.5px} .acct-dl dt{color:var(--muted)} .acct-dl dd{margin:0} .acct-dl dd .mut{display:block;font-size:12.5px;margin-top:2px}
+.acct-form{display:flex;flex-direction:column;gap:9px;margin-top:8px;font-size:13px} .acct-form label{display:flex;flex-direction:column;gap:4px;color:var(--muted)} .acct-form input,.acct-add input,.acct-add select,.acct-t select{border:1px solid var(--line-strong);border-radius:8px;background:var(--panel);color:var(--ink);padding:7px 9px;font:inherit;font-size:13.5px}
+.acct-form .btn{align-self:flex-start} .acct-form p{margin:0;font-size:12px}
+.acct-add{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px} .acct-add input{flex:1 1 180px;min-width:0}
+.acct-t td.wrap-td{white-space:normal;max-width:none} .acct-card .ship-t td,.acct-card .ship-t th{padding:8px 7px} .acct-card .ship-t td{max-width:250px} .acct-card .ship-t{table-layout:auto} .acct-msg{margin-top:10px} .acct-card .ship-t th{position:static}
+@media (max-width:800px){.acct-grid{grid-template-columns:1fr}}
 /* LAB-START: calendar and shipping report, only for logins on the Lab list */
 body:not(.lab) .lab-only,body.cust .lab-only,body.tv .lab-only{display:none!important}
 .wrap[hidden],.labwrap[hidden]{display:none}
@@ -710,6 +718,7 @@ html[data-ui="new"].modal-open body{overflow:hidden}
 </div>
 <div class="bar actions" aria-label="Actions">
   <span class="me" id="meLabel"></span>
+  <button type="button" class="btn quiet" id="acctBtn" title="Your account, password and who has access">Account</button>
   <button type="button" class="btn quiet" id="signOut">Sign out</button>
   <button type="button" class="btn quiet" id="themeBtn" title="Switch between light and dark. Your choice is remembered on this device.">Dark mode</button>
   <span class="spacer"></span>
@@ -1188,7 +1197,7 @@ html[data-ui="new"].modal-open body{overflow:hidden}
   modal.addEventListener("click", e => { if ((e.target === modal && modal._down) || e.target.closest("[data-close]")) closeModal(); });
   document.addEventListener("keydown", e => { if (e.key === "Escape" && !modal.hidden) { e.stopPropagation(); closeModal(); } }, true);
   if (NEWUI) {
-    const ub = document.createElement("div"); ub.className = "userbox"; ub.append($("#meLabel"), $("#themeBtn"), $("#signOut"));
+    const ub = document.createElement("div"); ub.className = "userbox"; ub.append($("#meLabel"), $("#acctBtn"), $("#themeBtn"), $("#signOut"));
     const right = document.createElement("div"); right.className = "head-right"; const fr = document.querySelector(".head .fresh"); fr.replaceWith(right); right.append(fr, ub);
     const sp = document.createElement("span"); sp.className = "spacer"; document.querySelector('.bar[role="toolbar"]').append(sp, $("#refreshBtn"), $("#csvBtn"), $("#printBtn"));
     document.querySelector(".bar.actions").hidden = true;
@@ -1889,6 +1898,57 @@ html[data-ui="new"].modal-open body{overflow:hidden}
   labEl.addEventListener("dragleave", e => { if (!labEl.contains(e.relatedTarget)) for (const x of labEl.querySelectorAll(".cal-day.drop")) x.classList.remove("drop"); });
   labEl.addEventListener("drop", e => { const d = e.target.closest("[data-day]"); if (!d) return; e.preventDefault(); const id = e.dataTransfer.getData("text/plain"); if (id) setSched(id, d.dataset.day); });
   onDetail("click", e => { const b = e.target.closest("[data-sched-save],[data-sched-clear]"); if (!b) return; const box = b.closest("[data-for]"); setSched(box.dataset.for, b.matches("[data-sched-clear]") ? "" : box.querySelector("[data-sched]").value); });
+  // ---------- Account: your login, password, and who can do what ----------
+  const ROLES = {
+    global_admin: ["Global Admin", "Everything Internal Operations can do, plus adding users, changing access levels and previewing Lab features."],
+    internal_ops: ["Internal Operations", "See every order, add notes, and change due dates and locations (saved to SOS)."],
+    sales_viewer: ["Sales Viewer", "See every order and add notes. Cannot change due dates or locations."],
+    client_portal: ["Client Portal", "A customer login. Sees only that customer's orders, view only. No notes, no internal information."],
+    none: ["No access", "This login has not been given access."] };
+  const acct = document.createElement("div"); acct.className = "modal"; acct.id = "acctPop"; acct.hidden = true; document.body.appendChild(acct);
+  let team = null, acctMsg = "", acctBusy = false;
+  const closeAcct = () => { acct.hidden = true; acct.innerHTML = ""; acctMsg = ""; };
+  async function openAcct() { acct.hidden = false; acct.innerHTML = `<div class="modal-card lab-pop acct-card"><div class="modal-head"><div><h2>Account</h2></div><button type="button" class="modal-x" data-acct-close aria-label="Close">✕</button></div><div class="modal-body"><p class="mut">Loading…</p></div></div>`;
+    const { data, error } = await sb.rpc("hotlist_team"); team = error ? null : data; renderAcct(); }
+  function renderAcct() {
+    if (acct.hidden) return; const t = team, m = t && t.me;
+    if (!m) { acct.querySelector(".modal-body").innerHTML = `<p class="mut">Couldn't load your account. Close this and try again.</p>`; return; }
+    const R = ROLES[m.role] || ROLES.none, ago = d => d ? stamp(new Date(d).getTime()) : "Never", opts = sel => ["global_admin", "internal_ops", "sales_viewer"].map(k => `<option value="${k}"${k === sel ? " selected" : ""}>${ROLES[k][0]}</option>`).join("");
+    const teamRows = (t.team || []).map(u => `<tr><td><b>${esc(u.name || u.email.split("@")[0])}</b>${u.email === m.email ? ` <span class="mut">(you)</span>` : ""}</td><td class="mut">${esc(u.email)}</td><td>${m.admin ? `<select data-role-for="${esc(u.email)}" ${acctBusy ? "disabled" : ""}>${opts(u.role)}</select>` : esc(ROLES[u.role][0])}</td><td>${u.role === "sales_viewer" ? `<span class="mut">No</span>` : "Yes"}</td><td>${u.lab ? "Yes" : `<span class="mut">No</span>`}</td><td class="mut">${u.ready ? esc(ago(u.last)) : "Password not set yet"}</td></tr>`).join("");
+    const custRows = (t.customers || []).map(c => `<tr><td><b>${esc(c.customer)}</b></td><td class="mut">${esc(c.email)}</td><td>${ROLES.client_portal[0]}</td><td><span class="pill ${c.active ? "ready" : "soon"}">${c.active ? "Switched on" : "Not switched on yet"}</span></td></tr>`).join("");
+    acct.querySelector(".modal-body").innerHTML = `
+      <div class="acct-grid">
+        <section class="rep-card"><h4>Your account</h4>
+          <dl class="acct-dl"><dt>Name</dt><dd>${esc(m.name || me)}</dd><dt>Email</dt><dd>${esc(m.email)}</dd>${m.customer ? `<dt>Company</dt><dd>${esc(m.customer)}</dd>` : ""}<dt>Access level</dt><dd><b>${R[0]}</b><span class="mut">${R[1]}</span></dd></dl></section>
+        <section class="rep-card"><h4>Change your password</h4>
+          <form data-acct-pw class="acct-form"><label>New password<input type="password" name="p1" autocomplete="new-password" minlength="8" required></label><label>Type it again<input type="password" name="p2" autocomplete="new-password" minlength="8" required></label>
+          <button type="submit" class="btn primary">Save password</button><p class="mut">At least 8 characters. You stay signed in on this device.</p></form></section>
+      </div>
+      ${acctMsg ? `<div class="how acct-msg">${esc(acctMsg)}</div>` : ""}
+      ${(t.team || []).length ? `<div class="det-h"><h4>Team and permissions <span class="mut">${t.team.length} Husky logins${m.admin ? " · change a level with the menu" : ""}</span></h4></div>
+        <table class="ship-t acct-t"><thead><tr><th>Name</th><th>Email</th><th>Access level</th><th>Change due dates and locations</th><th>Lab preview</th><th>Last signed in</th></tr></thead><tbody>${teamRows}</tbody></table>` : ""}
+      ${m.admin ? `<div class="det-h"><h4>Add a Husky user</h4></div>
+        <form data-acct-add class="acct-add"><input type="text" name="name" placeholder="Full name" required maxlength="80"><input type="email" name="email" placeholder="name@huskylabels.com" required><select name="role">${opts("sales_viewer")}</select><button type="submit" class="btn primary" ${acctBusy ? "disabled" : ""}>Add user</button></form>
+        <p class="mut">No email is sent. Tell the person to open the board and click "Forgot your password?" to set their password. If they already have a die library login, this only sets their access level here.</p>` : ""}
+      ${custRows ? `<div class="det-h"><h4>Customer logins</h4></div><table class="ship-t acct-t"><thead><tr><th>Customer</th><th>Email</th><th>Access level</th><th>Status</th></tr></thead><tbody>${custRows}</tbody></table>` : ""}
+      ${m.role === "client_portal" ? "" : `<div class="det-h"><h4>What each access level can do</h4></div>
+        <table class="ship-t acct-t"><thead><tr><th>Level</th><th>What it allows</th></tr></thead><tbody>${["global_admin", "internal_ops", "sales_viewer", "client_portal"].map(k => `<tr><td><b>${ROLES[k][0]}</b></td><td class="wrap-td">${ROLES[k][1]}</td></tr>`).join("")}</tbody></table>`}`;
+  }
+  acct.addEventListener("mousedown", e => { acct._down = e.target === acct; });
+  acct.addEventListener("click", e => { if ((e.target === acct && acct._down) || e.target.closest("[data-acct-close]")) closeAcct(); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && !acct.hidden) { e.stopPropagation(); closeAcct(); } }, true);
+  acct.addEventListener("change", async e => { const s = e.target.closest("[data-role-for]"); if (!s || acctBusy) return; acctBusy = true;
+    const { error } = await sb.rpc("hotlist_admin_set_role", { p_email: s.dataset.roleFor, p_role: s.value }); acctBusy = false;
+    acctMsg = error ? `Couldn't change that: ${error.message}` : `${s.dataset.roleFor} is now ${ROLES[s.value][0]}. It takes effect the next time they load the board.`;
+    const r = await sb.rpc("hotlist_team"); if (!r.error) team = r.data; renderAcct(); });
+  acct.addEventListener("submit", async e => { e.preventDefault(); const f = e.target;
+    if (f.matches("[data-acct-pw]")) { const a = f.p1.value, b = f.p2.value; if (a !== b) { acctMsg = "Those two passwords don't match. Nothing was changed."; renderAcct(); return; }
+      const { error } = await sb.auth.updateUser({ password: a }); acctMsg = error ? `Couldn't save the password: ${error.message}` : "Your password is changed."; renderAcct(); }
+    else if (f.matches("[data-acct-add]") && !acctBusy) { acctBusy = true; const email = f.email.value.trim().toLowerCase(), role = f.role.value;
+      const { data, error } = await sb.rpc("hotlist_admin_add_user", { p_email: email, p_name: f.name.value.trim(), p_role: role }); acctBusy = false;
+      acctMsg = error ? `Couldn't add that user: ${error.message}` : data === "created" ? `${email} was added as ${ROLES[role][0]}. They set their password with "Forgot your password?" on the sign-in page.` : `${email} already had a login. Their access level is now ${ROLES[role][0]}.`;
+      const r = await sb.rpc("hotlist_team"); if (!r.error) team = r.data; renderAcct(); } });
+  $("#acctBtn").addEventListener("click", openAcct);
   setView("hot");
 })();
 </script>
