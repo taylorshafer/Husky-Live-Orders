@@ -1159,7 +1159,7 @@ html[data-ui="new"].modal-open body{overflow:hidden}
   function ctlNew(j, n) {
     const id = esc(j.orderNum), canEdit = isEditor && !j.closedAt, locTo = locDrafts[j.orderNum] || j.location, dueTo = dueDrafts[j.orderNum] || j.dueDate || "";
     const legacy = `${n.pinned ? `<div class="legacy"><button type="button" class="btn pin" data-pin aria-pressed="true">Take off hot list</button><p class="pin-help">This job was put back on the hot list by hand. Take it off once the location in SOS is right.</p></div>` : ""}${n.shippedPending ? `<label class="toggle legacy"><input type="checkbox" id="ship_${id}" data-ship checked> Marked "shipped, pending SOS update" (untick to clear)</label>` : ""}`;
-    if (!canEdit) return `<div class="field f-ctl"><label>Update in SOS</label><p class="ro-note">${j.closedAt ? "This order is closed in SOS." : "Only Brad, Glenn, Kim, Kirk and Taylor can change an order's location or due date."}</p>${legacy}</div>`;
+    if (!canEdit) return `<div class="field f-ctl"><label>Update in SOS</label><p class="ro-note">${j.closedAt ? "This order is closed in SOS." : "Only Internal Operations and admins can change an order's location or due date."}</p>${legacy}</div>`;
     return `<div class="field f-ctl"><label>Update in SOS</label>
         <label for="loc_${id}" class="sublbl">Location</label>
         <div class="due-edit"><select id="loc_${id}" data-loc>${locChoices(j).map(l => `<option value="${esc(l)}"${l === locTo ? " selected" : ""}>${esc(l)}</option>`).join("")}</select><button type="button" class="btn" data-loc-save ${locTo === j.location || locSaving === j.orderNum ? "disabled" : ""}>${locSaving === j.orderNum ? "Saving to SOS…" : "Save to SOS"}</button></div>
@@ -1167,7 +1167,7 @@ html[data-ui="new"].modal-open body{overflow:hidden}
         <div class="due-edit"><input type="date" id="due_${id}" data-due value="${esc(dueTo)}"><button type="button" class="btn" data-due-save ${dueTo === j.dueDate || dueSaving === j.orderNum ? "disabled" : ""}>${dueSaving === j.orderNum ? "Saving to SOS…" : "Save to SOS"}</button></div>
         <p class="pin-help">Both are written to the sales order in SOS and logged with your name.</p>${legacy}</div>`;
   }
-  const schedField = j => !lab || j.closedAt ? "" : `<label class="sublbl" for="sch_${esc(j.orderNum)}">Scheduled completion <span class="lab-tag">Lab</span></label>
+  const schedField = j => !lab || !isEditor || j.closedAt ? "" : `<label class="sublbl" for="sch_${esc(j.orderNum)}">Scheduled completion </label>
         <div class="due-edit"><input type="date" id="sch_${esc(j.orderNum)}" data-sched value="${esc(sched[j.orderNum] || j.dueDate || "")}"><button type="button" class="btn" data-sched-save>Save</button>${sched[j.orderNum] ? `<button type="button" class="btn quiet" data-sched-clear>Use due date</button>` : ""}</div>
         <p class="pin-help">When the plant plans to finish it. Stays on the board. The SOS due date (${md(j.dueDate)}) does not change.</p>`;
   function detailInner(j, n) {
@@ -1609,7 +1609,7 @@ html[data-ui="new"].modal-open body{overflow:hidden}
   function calChip(j, wide) {
     const c = classify(j), s = sched[j.orderNum], held = isHeld(j) || (view === "mach" && j.location !== machSel), cls = j.stage === "ready" ? "ready" : c.cls === "late" || c.cls === "today" ? c.cls : "";
     const tip = `${j.orderNum} · ${j.customer} · ${j.location} · due ${md(j.dueDate)}${s ? ` · scheduled ${md(s)}` : ""} · ${money(j.amount)}`;
-    return `<button type="button" class="cal-chip ${cls}${held ? " held" : ""}${s && s > j.dueDate ? " over" : ""}" draggable="true" data-cal="${esc(j.orderNum)}" title="${esc(tip)}"><b>${esc(shortNum(j.orderNum))}</b> ${esc(j.customer)}${s ? `<span class="cal-due">due ${md(j.dueDate)}</span>` : ""}${wide ? `<span class="sub">${esc(j.location)} · ${money0(j.amount)}</span>` : ""}</button>`;
+    return `<button type="button" class="cal-chip ${cls}${held ? " held" : ""}${s && s > j.dueDate ? " over" : ""}" draggable="${isEditor}" data-cal="${esc(j.orderNum)}" title="${esc(tip)}"><b>${esc(shortNum(j.orderNum))}</b> ${esc(j.customer)}${s ? `<span class="cal-due">due ${md(j.dueDate)}</span>` : ""}${wide ? `<span class="sub">${esc(j.location)} · ${money0(j.amount)}</span>` : ""}</button>`;
   }
   // Work week only: anything planned for a weekend shows on the Friday before.
   const wk = iso => { const m = mon0(iso); return m > 4 ? isoAdd(iso, 4 - m) : iso; };
@@ -1643,10 +1643,10 @@ html[data-ui="new"].modal-open body{overflow:hidden}
         <div class="cal-h"><b>${week ? md(d) : +d.slice(8)}</b>${a.length ? `<span class="cal-sum${heavy ? " heavy" : ""}">${a.length} · ${money0(sum)}</span>` : ""}</div>
         ${a.slice(0, cap).map(j => calChip(j, week)).join("")}${a.length > cap ? `<button type="button" class="cal-more" data-week="${d}">+${a.length - cap} more</button>` : ""}</div>`;
     }
-    return `<div class="lab-bar"><h3>${esc(title0 ? title0 + " · " : "")}${esc(title)}${title0 ? "" : `<span class="lab-tag">Lab</span>`}</h3>
+    return `<div class="lab-bar"><h3>${esc(title0 ? title0 + " · " : "")}${esc(title)}${title0 ? "" : ``}</h3>
         <button type="button" class="btn" data-cal-nav="-1" aria-label="Previous">‹</button><button type="button" class="btn" data-cal-nav="0">Today</button><button type="button" class="btn" data-cal-nav="1" aria-label="Next">›</button>
         <div class="seg"><button type="button" data-cal-mode="month" aria-pressed="${!week}">Month</button><button type="button" data-cal-mode="week" aria-pressed="${week}">Week</button></div>
-        <span class="spacer"></span><span class="hint">${hint || "Drag an order to the day you plan to finish it. The due date in SOS does not change."}</span></div>
+        <span class="spacer"></span><span class="hint">${isEditor ? (hint || "Drag an order to the day you plan to finish it. The due date in SOS does not change.") : (hint || "").replace(/\s*Drag[^.]*\./g, "").replace(/\s*The SOS due date does not change\./, "").trim()}</span></div>
       ${extra || ""}${before.length ? `<div class="cal-over"><b>Overdue, not rescheduled (${before.length})</b>${before.sort((x, y) => x.dueDate < y.dueDate ? -1 : 1).map(j => calChip(j, false)).join("")}</div>` : ""}
       <div class="cal-grid${week ? " week" : ""}">${cells}</div>`;
   }
@@ -1670,12 +1670,13 @@ html[data-ui="new"].modal-open body{overflow:hidden}
     const per = machPeriod(sel), pfeet = per.list.reduce((t, j) => t + feetOf(j), 0), pamt = per.list.reduce((t, j) => t + (+j.amount || 0), 0);
     const stat = (k, n, big, label) => n ? `<button type="button" class="stat-btn" data-drill="${k}" title="Click to see what makes up this number"><b${k === "late" ? ` class="bad"` : ""}>${big}</b><span>${label}</span></button>` : `<div><b>${big}</b><span>${label}</span></div>`;
     labEl.innerHTML = `<div class="mach-row">${cards}</div>
-      <div class="mach-head"><img src="machines/${sel.img}.webp" alt="${esc(sel.name)}"><div class="mh-id"><div class="mh-loc">${esc(sel.loc)}<span class="lab-tag">Lab</span></div><h3>${esc(sel.name)}</h3><div class="mh-dept">${esc(sel.dept)} · ${esc(sel.model)}</div></div>
+      <div class="mach-head"><img src="machines/${sel.img}.webp" alt="${esc(sel.name)}"><div class="mh-id"><div class="mh-loc">${esc(sel.loc)}</div><h3>${esc(sel.name)}</h3><div class="mh-dept">${esc(sel.dept)} · ${esc(sel.model)}</div></div>
         <div class="mh-stats"><div class="ship-stats"><span class="grp">Right now</span>${stat("here", here.length, here.length, "jobs here now")}${sel.cls ? stat("wait", waiting, waiting, "waiting in Ready for Press") : ""}${stat("late", late, late, "past due")}<div><b>${typ}</b><span>typical time here${st && st.n ? ` (${st.n} jobs)` : ""}</span></div></div>
           <div class="ship-stats"><span class="grp">Scheduled ${esc(per.label)}</span>${stat("pjobs", per.list.length, per.list.length, `job${per.list.length === 1 ? "" : "s"} to finish`)}${stat("feet", pfeet, pfeet ? Math.round(pfeet).toLocaleString("en-US") : "—", `total feet${per.list.some(feetOdd) ? ` (skips ${per.list.filter(feetOdd).map(j => shortNum(j.orderNum)).join(", ")}: feet in SOS looks wrong)` : ""}`)}${stat("value", per.list.length, money0(pamt), "order value")}</div></div></div>
       ${calHtml(a, "Schedule", sel.cls ? "Includes jobs waiting in Ready for Press for this press (dashed). Drag to plan a finish day." : "Jobs at this machine now. Drag to plan a finish day.")}`;
   }
   async function setSched(id, day) {
+    if (!isEditor) { toast("Only Internal Operations and admins can schedule orders"); return; }
     const j = jobs.find(x => x.orderNum === id); if (!j) return; const prev = sched[id], clear = !day || day === j.dueDate;
     if (clear && !prev) return; if (!clear && prev === day) return;
     if (clear) delete sched[id]; else sched[id] = day; renderRows();
@@ -1687,14 +1688,14 @@ html[data-ui="new"].modal-open body{overflow:hidden}
   const shipList = () => { const q = search.toLowerCase(); return (ships || []).filter(s => !q || [s.num, s.order_num, s.customer, s.tracking, s.carrier, s.service, s.customer_po].some(v => String(v || "").toLowerCase().includes(q))); };
   const pretty = v => String(v || "").replace(/_/g, " ").replace(/\b(ups|usps|fedex|dhl)\b/gi, m => m.toUpperCase());
   function renderShip() {
-    if (!ships) { labEl.innerHTML = `<div class="lab-bar"><h3>Shipping report<span class="lab-tag">Lab</span></h3><span class="hint">Loading shipments…</span></div>`; loadShips(); return; }
+    if (!ships) { labEl.innerHTML = `<div class="lab-bar"><h3>Shipping report</h3><span class="hint">Loading shipments…</span></div>`; loadShips(); return; }
     const list = shipList(), cost = list.reduce((t, s) => t + (+s.cost || 0), 0), judged = list.filter(s => s.due_date && !/-\d+$/.test(s.num)), ontime = judged.filter(s => s.ship_date <= s.due_date).length;
     const RANGES = [[30, "Last 30 days"], [90, "Last 90 days"], [180, "Last 6 months"], [365, "Last 12 months"], [1100, "Everything"]], rangeLbl = (RANGES.find(r => r[0] === shipDays) || RANGES[1])[1];
     const ov = new Map(); for (const s of list) if (s.order_num && s.amount != null && !ov.has(s.order_num)) ov.set(s.order_num, +s.amount || 0); // each order's value counts once, however many shipments it took
     const orderValue = [...ov.values()].reduce((t, v) => t + v, 0);
     const rows = list.map(s => { const later = /-\d+$/.test(s.num), late = !later && s.due_date && s.ship_date > s.due_date, days = late ? Math.round((new Date(s.ship_date) - new Date(s.due_date)) / 864e5) : 0;
       return `<tr${s.order_num ? ` class="ship-row" data-ship-order="${esc(s.order_num)}" tabindex="0" title="Open order ${esc(s.order_num)}"` : ""}><td>${md(s.ship_date)}/${s.ship_date.slice(2, 4)}</td><td><b>${esc(s.num)}</b></td><td>${esc(s.customer || "—")}</td><td class="mut">${esc(s.customer_po || "")}</td><td>${esc(pretty(s.service || s.carrier || s.method))}</td><td class="mut">${esc(s.tracking || "")}</td><td class="r${later ? " mut" : ""}"${later ? ` title="Later shipment of the same order. The order value is counted once in the total."` : ""}>${s.amount != null ? money(s.amount) : ""}</td><td class="r">${s.cost != null ? money(s.cost) : ""}</td><td>${s.due_date ? md(s.due_date) : ""}</td><td class="${!s.due_date || later ? "mut" : late ? "bad" : "ok"}">${!s.due_date ? "No order match" : later ? "Later shipment, not scored" : late ? `${days} day${days === 1 ? "" : "s"} late` : "On time"}</td></tr>`; }).join("");
-    labEl.innerHTML = `<div class="lab-bar"><h3>Shipping report<span class="lab-tag">Lab</span></h3>
+    labEl.innerHTML = `<div class="lab-bar"><h3>Shipping report</h3>
         <label class="ctl">Show <select data-ship-days>${RANGES.map(([v, t]) => `<option value="${v}"${v === shipDays ? " selected" : ""}>${t}</option>`).join("")}</select></label>
         <span class="spacer"></span><span class="hint">${shipErr ? "Couldn't load shipments." : "Every label shipped through ShipStation. Click a shipment to open its order. Search and Export CSV work on this list."}</span></div>
       <div class="ship-stats"><div><b>${money0(orderValue)}</b><span>order value shipped, ${esc(rangeLbl.toLowerCase())} (${ov.size} order${ov.size === 1 ? "" : "s"})</span></div><div><b>${list.length}</b><span>shipments</span></div><div><b>${money(cost)}</b><span>carrier cost</span></div><div><b>${judged.length ? Math.round(ontime / judged.length * 100) + "%" : "—"}</b><span>first shipments on or before due date</span></div><div><b>${judged.length - ontime}</b><span>shipped late</span></div></div>
@@ -1778,7 +1779,7 @@ html[data-ui="new"].modal-open body{overflow:hidden}
   let dueCh = null, dueAsked = false, flow = null, recs = null;
   async function loadRecs() { const all = []; for (let from = 0; from < 20000; from += 1000) { const { data, error } = await sb.from("hotlist_receipts").select("date,number,vendor,total").order("date", { ascending: false }).range(from, from + 999); if (error || !data) break; all.push(...data); if (data.length < 1000) break; } recs = all; if (view === "rep") renderRep(); }
   function renderRep() {
-    if (!ships) { labEl.innerHTML = `<div class="lab-bar"><h3>Reports<span class="lab-tag">Lab</span></h3><span class="hint">Loading…</span></div>`; loadShips(); return; }
+    if (!ships) { labEl.innerHTML = `<div class="lab-bar"><h3>Reports</h3><span class="hint">Loading…</span></div>`; loadShips(); return; }
     if (!machStats) { machStats = {}; sb.rpc("hotlist_machine_stats").then(({ data }) => { machStats = data || {}; if (view === "rep") renderRep(); }); }
     const first = ships.filter(s => s.due_date && !/-\d+$/.test(s.num)), lateS = first.filter(s => s.ship_date > s.due_date);
     const lead = s => s.order_date ? dayDiff(s.ship_date, s.order_date) : null, leads = first.map(lead).filter(n => n != null && n >= 0 && n < 200);
@@ -1844,7 +1845,7 @@ html[data-ui="new"].modal-open body{overflow:hidden}
     const dates = ships.map(s => s.ship_date).sort(), d0 = dates[0], d1 = dates[dates.length - 1], shortHist = d0 && dayDiff(d0, cutoff) > 10;
     const rangeNote = !ships.length ? "No shipments in this range." : `Showing <b>${ships.length.toLocaleString("en-US")} shipments</b> from ${md(d0)}/${d0.slice(2, 4)} to ${md(d1)}/${d1.slice(2, 4)}.${shortHist ? ` Shipping history only starts ${md(d0)}/${d0.slice(2, 4)}, so this range and any longer one show the same shipments until more history builds up.` : ""} Cards tagged <span class="scope">Date range</span> follow this menu. The others say what they cover.`;
     const card = (t, sub, html) => `<section class="rep-card"><button type="button" class="rep-more" data-rep="${esc(t)}" title="See how this is calculated and the records behind it">See the data</button><h4>${esc(t)}</h4><span class="scope${fixed[t] ? " fix" : ""}">${esc(fixed[t] || "Date range")}</span><p class="mut">${esc(sub)}</p>${html}</section>`;
-    labEl.innerHTML = `<div class="lab-bar"><h3>Reports<span class="lab-tag">Lab</span></h3>
+    labEl.innerHTML = `<div class="lab-bar"><h3>Reports</h3>
         <label class="ctl">Shipments from <select data-ship-days>${[[30, "Last 30 days"], [90, "Last 90 days"], [180, "Last 6 months"], [365, "Last 12 months"], [1100, "Everything"]].map(([v, t]) => `<option value="${v}"${v === shipDays ? " selected" : ""}>${t}</option>`).join("")}</select></label>
         <span class="spacer"></span><span class="hint">Hover any bar or point for its numbers. On-time figures count first shipments only.</span></div>
       <p class="range-note">${rangeNote}</p>
@@ -1880,7 +1881,7 @@ html[data-ui="new"].modal-open body{overflow:hidden}
   const qty = n => n == null ? "—" : Math.abs(n) >= 100 ? Math.round(n).toLocaleString("en-US") : (+n.toFixed(2)).toLocaleString("en-US");
   const needJobs = () => jobs.filter(j => j.stage === "production" || j.stage === "order_entry" || j.stage === "hold" || j.stage === "other");
   function renderMat() {
-    if (!mats) { labEl.innerHTML = `<div class="lab-bar"><h3>Materials<span class="lab-tag">Lab</span></h3><span class="hint">Loading inventory…</span></div>`;
+    if (!mats) { labEl.innerHTML = `<div class="lab-bar"><h3>Materials</h3><span class="hint">Loading inventory…</span></div>`;
       sb.from("hotlist_materials").select("*").then(({ data }) => { mats = data || []; if (view === "mat") renderMat(); }); return; }
     const q = search.toLowerCase(), cats = [...new Set(mats.map(m => m.category || "Uncategorized"))].sort();
     const inCat = mats.filter(m => matCat === "*" || (m.category || "Uncategorized") === matCat), list = inCat.filter(m => !q || `${m.name} ${m.description || ""} ${m.vendor || ""}`.toLowerCase().includes(q));
@@ -1889,7 +1890,7 @@ html[data-ui="new"].modal-open body{overflow:hidden}
     const g = new Map(); for (const j of needJobs()) { const k = stockOf(j).toLowerCase(), e = g.get(k) || { label: stockOf(j), value: 0, n: 0, key: k }; e.value += feetOf(j); e.n++; g.set(k, e); }
     const needs = [...g.values()].filter(e => !q || e.label.toLowerCase().includes(q)).sort((x, y) => y.value - x.value || y.n - x.n), nmax = Math.max(1, ...needs.map(e => e.value));
     const synced = mats.length ? mats.reduce((t, m) => m.synced_at > t ? m.synced_at : t, "") : "";
-    labEl.innerHTML = `<div class="lab-bar"><h3>Materials<span class="lab-tag">Lab</span></h3>
+    labEl.innerHTML = `<div class="lab-bar"><h3>Materials</h3>
         <label class="ctl">Category <select data-mat-cat><option value="*"${matCat === "*" ? " selected" : ""}>All inventory</option>${cats.map(c => `<option${c === matCat ? " selected" : ""}>${esc(c)}</option>`).join("")}</select></label>
         <span class="spacer"></span><span class="hint">Inventory from SOS${synced ? `, updated ${stamp(new Date(synced).getTime())}` : ""}. Search filters both lists.</span></div>
       <div class="kpis"><div><b>${stocked.length}</b><span>items in stock</span></div><div><b>${money0(value)}</b><span>inventory value at cost</span></div><div><b>${onpo}</b><span>items on order</span></div><div><b class="${out ? "bad" : ""}">${out}</b><span>items at zero</span></div><div><b class="${low ? "bad" : ""}">${low}</b><span>below reorder point</span></div></div>
