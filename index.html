@@ -1167,7 +1167,8 @@ html[data-ui="new"].modal-open body{overflow:hidden}
         <div class="due-edit"><input type="date" id="due_${id}" data-due value="${esc(dueTo)}"><button type="button" class="btn" data-due-save ${dueTo === j.dueDate || dueSaving === j.orderNum ? "disabled" : ""}>${dueSaving === j.orderNum ? "Saving to SOS…" : "Save to SOS"}</button></div>
         <p class="pin-help">Both are written to the sales order in SOS and logged with your name.</p>${legacy}</div>`;
   }
-  const schedField = j => !lab || !isEditor || j.closedAt ? "" : `<label class="sublbl" for="sch_${esc(j.orderNum)}">Scheduled completion </label>
+  const SCHED_ON = false, canSched = () => SCHED_ON && isEditor; // scheduling by drag is paused until the planning logic is settled
+  const schedField = j => !lab || !canSched() || j.closedAt ? "" : `<label class="sublbl" for="sch_${esc(j.orderNum)}">Scheduled completion </label>
         <div class="due-edit"><input type="date" id="sch_${esc(j.orderNum)}" data-sched value="${esc(sched[j.orderNum] || j.dueDate || "")}"><button type="button" class="btn" data-sched-save>Save</button>${sched[j.orderNum] ? `<button type="button" class="btn quiet" data-sched-clear>Use due date</button>` : ""}</div>
         <p class="pin-help">When the plant plans to finish it. Stays on the board. The SOS due date (${md(j.dueDate)}) does not change.</p>`;
   function detailInner(j, n) {
@@ -1609,7 +1610,7 @@ html[data-ui="new"].modal-open body{overflow:hidden}
   function calChip(j, wide) {
     const c = classify(j), s = sched[j.orderNum], held = isHeld(j) || (view === "mach" && j.location !== machSel), cls = j.stage === "ready" ? "ready" : c.cls === "late" || c.cls === "today" ? c.cls : "";
     const tip = `${j.orderNum} · ${j.customer} · ${j.location} · due ${md(j.dueDate)}${s ? ` · scheduled ${md(s)}` : ""} · ${money(j.amount)}`;
-    return `<button type="button" class="cal-chip ${cls}${held ? " held" : ""}${s && s > j.dueDate ? " over" : ""}" draggable="${isEditor}" data-cal="${esc(j.orderNum)}" title="${esc(tip)}"><b>${esc(shortNum(j.orderNum))}</b> ${esc(j.customer)}${s ? `<span class="cal-due">due ${md(j.dueDate)}</span>` : ""}${wide ? `<span class="sub">${esc(j.location)} · ${money0(j.amount)}</span>` : ""}</button>`;
+    return `<button type="button" class="cal-chip ${cls}${held ? " held" : ""}${s && s > j.dueDate ? " over" : ""}" draggable="${canSched()}" data-cal="${esc(j.orderNum)}" title="${esc(tip)}"><b>${esc(shortNum(j.orderNum))}</b> ${esc(j.customer)}${s ? `<span class="cal-due">due ${md(j.dueDate)}</span>` : ""}${wide ? `<span class="sub">${esc(j.location)} · ${money0(j.amount)}</span>` : ""}</button>`;
   }
   // Work week only: anything planned for a weekend shows on the Friday before.
   const wk = iso => { const m = mon0(iso); return m > 4 ? isoAdd(iso, 4 - m) : iso; };
@@ -1646,7 +1647,7 @@ html[data-ui="new"].modal-open body{overflow:hidden}
     return `<div class="lab-bar"><h3>${esc(title0 ? title0 + " · " : "")}${esc(title)}${title0 ? "" : ``}</h3>
         <button type="button" class="btn" data-cal-nav="-1" aria-label="Previous">‹</button><button type="button" class="btn" data-cal-nav="0">Today</button><button type="button" class="btn" data-cal-nav="1" aria-label="Next">›</button>
         <div class="seg"><button type="button" data-cal-mode="month" aria-pressed="${!week}">Month</button><button type="button" data-cal-mode="week" aria-pressed="${week}">Week</button></div>
-        <span class="spacer"></span><span class="hint">${isEditor ? (hint || "Drag an order to the day you plan to finish it. The due date in SOS does not change.") : (hint || "").replace(/\s*Drag[^.]*\./g, "").replace(/\s*The SOS due date does not change\./, "").trim()}</span></div>
+        <span class="spacer"></span><span class="hint">${canSched() ? (hint || "Drag an order to the day you plan to finish it. The due date in SOS does not change.") : (hint || "").replace(/\s*Drag[^.]*\./g, "").replace(/\s*The SOS due date does not change\./, "").trim()}</span></div>
       ${extra || ""}${before.length ? `<div class="cal-over"><b>Overdue, not rescheduled (${before.length})</b>${before.sort((x, y) => x.dueDate < y.dueDate ? -1 : 1).map(j => calChip(j, false)).join("")}</div>` : ""}
       <div class="cal-grid${week ? " week" : ""}">${cells}</div>`;
   }
@@ -1676,7 +1677,7 @@ html[data-ui="new"].modal-open body{overflow:hidden}
       ${calHtml(a, "Schedule", sel.cls ? "Includes jobs waiting in Ready for Press for this press (dashed). Drag to plan a finish day." : "Jobs at this machine now. Drag to plan a finish day.")}`;
   }
   async function setSched(id, day) {
-    if (!isEditor) { toast("Only Internal Operations and admins can schedule orders"); return; }
+    if (!canSched()) return;
     const j = jobs.find(x => x.orderNum === id); if (!j) return; const prev = sched[id], clear = !day || day === j.dueDate;
     if (clear && !prev) return; if (!clear && prev === day) return;
     if (clear) delete sched[id]; else sched[id] = day; renderRows();
