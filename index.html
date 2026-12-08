@@ -86,6 +86,13 @@ html:not([data-ui="new"]) #acctBtn{display:none}
 .acct-add{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px} .acct-add input{flex:1 1 180px;min-width:0}
 .acct-t td.wrap-td{white-space:normal;max-width:none} .acct-card .ship-t td,.acct-card .ship-t th{padding:8px 7px} .acct-card .ship-t td{max-width:250px} .acct-card .ship-t{table-layout:auto} .acct-msg{margin-top:10px} .acct-card .ship-t th{position:static}
 @media (max-width:800px){.acct-grid{grid-template-columns:1fr}}
+html[data-ui="new"] .acct-card select{background-repeat:no-repeat;background-position:right 11px center;background-color:var(--panel);border:1px solid var(--line);border-radius:999px;padding-top:6px;padding-bottom:6px;font-size:13px;font-weight:500;min-width:176px;cursor:pointer;transition:border-color .12s,box-shadow .12s;text-overflow:ellipsis}
+html[data-ui="new"] .acct-card select:hover{border-color:var(--line-strong)} html[data-ui="new"] .acct-card select:focus-visible{outline:0;border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 18%,transparent)}
+.acct-card .ship-t td{vertical-align:middle} .acct-link{border:1px solid var(--line);background:var(--panel);color:var(--ink);font:inherit;font-size:12.5px;font-weight:500;border-radius:999px;padding:5px 12px;cursor:pointer;white-space:nowrap} .acct-link:hover{border-color:var(--accent);color:var(--accent)}
+.reset-box{border:1px solid color-mix(in srgb,var(--accent) 30%,var(--line));background:color-mix(in srgb,var(--accent) 6%,var(--panel));border-radius:12px;padding:12px 14px;margin-top:10px;font-size:13.5px} .reset-box b{display:block;margin-bottom:6px}
+.reset-box .row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 6px} .reset-box input{flex:1 1 320px;min-width:0;border:1px solid var(--line-strong);border-radius:8px;background:var(--panel);color:var(--ink);padding:7px 9px;font:inherit;font-size:12.5px}
+html[data-ui="new"] .modal-card.acct-card{width:min(1180px,100%)} .acct-card .modal-body{overflow-x:hidden} .acct-card .ship-t{width:100%} .acct-card .ship-t td{max-width:230px}
+html[data-ui="new"] .acct-card select{min-width:168px} .reset-box a.btn{text-decoration:none;display:inline-flex;align-items:center}
 /* LAB-START: calendar and shipping report, only for logins on the Lab list */
 body:not(.lab) .lab-only,body.cust .lab-only,body.tv .lab-only{display:none!important}
 .wrap[hidden],.labwrap[hidden]{display:none}
@@ -641,7 +648,7 @@ html[data-ui="new"] .od-ship.drop{background:color-mix(in srgb,var(--accent) 6%,
 html[data-ui="new"] .od-ship-h{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--muted);margin-bottom:5px}
 html[data-ui="new"] .od-ship address{font-style:normal;display:flex;flex-direction:column;gap:1px;font-size:13.5px;line-height:1.45} html[data-ui="new"] .od-ship address .co{font-weight:600}
 /* --- Round 4: our own dropdown arrow, with the same breathing room on the right as the text has on the left --- */
-html[data-ui="new"] .ctl select,html[data-ui="new"] .due-edit select{-webkit-appearance:none;appearance:none;padding-left:12px;padding-right:34px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12' fill='none' stroke='%236e7480' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 4.5 6 8l3.5-3.5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;background-size:12px 12px;text-overflow:ellipsis}
+html[data-ui="new"] .ctl select,html[data-ui="new"] .due-edit select,html[data-ui="new"] .acct-card select{-webkit-appearance:none;appearance:none;padding-left:12px;padding-right:34px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12' fill='none' stroke='%236e7480' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 4.5 6 8l3.5-3.5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;background-size:12px 12px;text-overflow:ellipsis}
 html[data-ui="new"] .od-specs dt{flex-basis:84px}
 /* --- Round 5 --- */
 /* header pills: same height */
@@ -799,6 +806,14 @@ html[data-ui="new"].modal-open body{overflow:hidden}
     <label>New password <input type="password" id="newPassword" autocomplete="new-password" minlength="8" required></label>
     <div class="err" id="resetErr"></div>
     <button type="submit" class="btn primary">Save password</button>
+  </form>
+  <form class="card" id="linkForm" hidden>
+    <h2>Set your password</h2>
+    <p id="linkWho">Checking your link…</p>
+    <label>New password <input type="password" id="linkP1" autocomplete="new-password" minlength="8" required></label>
+    <label>Type it again <input type="password" id="linkP2" autocomplete="new-password" minlength="8" required></label>
+    <div class="err" id="linkErr"></div>
+    <button type="submit" class="btn primary" id="linkBtn">Save password and sign in</button>
   </form>
   <div class="card" id="pendingCard" hidden>
     <h2>Almost there</h2>
@@ -1523,7 +1538,25 @@ html[data-ui="new"].modal-open body{overflow:hidden}
     me = first.charAt(0).toUpperCase() + first.slice(1);
     $("#meLabel").innerHTML = `Signed in as <b>${esc(full || email)}</b>`;
   }
+  // A password link from a Global Admin (?reset=...). Opening it changes nothing; the password is only set when the form is submitted.
+  const RESET_TOK = new URLSearchParams(location.search).get("reset"); let resetDone = false, resetEmail = "";
+  async function showLinkReset() {
+    gate.hidden = false; loginForm.hidden = true; resetForm.hidden = true; $("#pendingCard").hidden = true; const f = $("#linkForm"); f.hidden = false;
+    const { data } = await sb.rpc("hotlist_reset_check", { p_token: RESET_TOK });
+    if (data && data.ok) { resetEmail = data.email; $("#linkWho").textContent = `Choose a new password for ${data.email}. At least 8 characters.`; }
+    else { $("#linkWho").textContent = "This link has expired or was already used. Ask Taylor or Glenn to send you a new one."; for (const el of f.querySelectorAll("label,button")) el.hidden = true; }
+  }
+  $("#linkForm").addEventListener("submit", async e => { e.preventDefault(); const a = $("#linkP1").value, b = $("#linkP2").value, err = $("#linkErr"); err.textContent = "";
+    if (a !== b) { err.textContent = "Those two passwords don't match."; return; }
+    $("#linkBtn").disabled = true; const { data, error } = await sb.rpc("hotlist_reset_password", { p_token: RESET_TOK, p_password: a });
+    if (error) { err.textContent = error.message; $("#linkBtn").disabled = false; return; }
+    resetDone = true; try { history.replaceState(null, "", location.pathname); } catch (x) {}
+    try { await sb.auth.signOut(); } catch (x) {} session = null; $("#linkForm").hidden = true;
+    const r = await sb.auth.signInWithPassword({ email: data || resetEmail, password: a });
+    if (r.error) { loginForm.hidden = false; $("#loginErr").textContent = "Your password is saved. Please sign in with it."; }
+  });
   async function onSession(s) {
+    if (RESET_TOK && !resetDone) { showLinkReset(); return; }
     session = s;
     $("#pendingCard").hidden = true;
     if (!s) { gate.hidden = false; loginForm.hidden = false; resetForm.hidden = true; $("#email").focus(); return; }
@@ -1906,15 +1939,15 @@ html[data-ui="new"].modal-open body{overflow:hidden}
     client_portal: ["Client Portal", "A customer login. Sees only that customer's orders, view only. No notes, no internal information."],
     none: ["No access", "This login has not been given access."] };
   const acct = document.createElement("div"); acct.className = "modal"; acct.id = "acctPop"; acct.hidden = true; document.body.appendChild(acct);
-  let team = null, acctMsg = "", acctBusy = false;
-  const closeAcct = () => { acct.hidden = true; acct.innerHTML = ""; acctMsg = ""; };
+  let team = null, acctMsg = "", acctBusy = false, resetBox = null;
+  const closeAcct = () => { acct.hidden = true; acct.innerHTML = ""; acctMsg = ""; resetBox = null; };
   async function openAcct() { acct.hidden = false; acct.innerHTML = `<div class="modal-card lab-pop acct-card"><div class="modal-head"><div><h2>Account</h2></div><button type="button" class="modal-x" data-acct-close aria-label="Close">✕</button></div><div class="modal-body"><p class="mut">Loading…</p></div></div>`;
     const { data, error } = await sb.rpc("hotlist_team"); team = error ? null : data; renderAcct(); }
   function renderAcct() {
     if (acct.hidden) return; const t = team, m = t && t.me;
     if (!m) { acct.querySelector(".modal-body").innerHTML = `<p class="mut">Couldn't load your account. Close this and try again.</p>`; return; }
     const R = ROLES[m.role] || ROLES.none, ago = d => d ? stamp(new Date(d).getTime()) : "Never", opts = sel => ["global_admin", "internal_ops", "sales_viewer"].map(k => `<option value="${k}"${k === sel ? " selected" : ""}>${ROLES[k][0]}</option>`).join("");
-    const teamRows = (t.team || []).map(u => `<tr><td><b>${esc(u.name || u.email.split("@")[0])}</b>${u.email === m.email ? ` <span class="mut">(you)</span>` : ""}</td><td class="mut">${esc(u.email)}</td><td>${m.admin ? `<select data-role-for="${esc(u.email)}" ${acctBusy ? "disabled" : ""}>${opts(u.role)}</select>` : esc(ROLES[u.role][0])}</td><td>${u.role === "sales_viewer" ? `<span class="mut">No</span>` : "Yes"}</td><td>${u.lab ? "Yes" : `<span class="mut">No</span>`}</td><td class="mut">${u.ready ? esc(ago(u.last)) : "Password not set yet"}</td></tr>`).join("");
+    const teamRows = (t.team || []).map(u => `<tr><td><b>${esc(u.name || u.email.split("@")[0])}</b>${u.email === m.email ? ` <span class="mut">(you)</span>` : ""}</td><td class="mut">${esc(u.email)}</td><td>${m.admin ? `<select data-role-for="${esc(u.email)}" ${acctBusy ? "disabled" : ""}>${opts(u.role)}</select>` : esc(ROLES[u.role][0])}</td><td>${u.role === "sales_viewer" ? `<span class="mut">No</span>` : "Yes"}</td><td>${u.lab ? "Yes" : `<span class="mut">No</span>`}</td><td class="mut">${u.ready ? esc(ago(u.last)) : "Password not set yet"}</td>${m.admin ? `<td><button type="button" class="acct-link" data-reset-for="${esc(u.email)}" data-reset-name="${esc((u.name || "").split(" ")[0])}">Password link</button></td>` : ""}</tr>`).join("");
     const custRows = (t.customers || []).map(c => `<tr><td><b>${esc(c.customer)}</b></td><td class="mut">${esc(c.email)}</td><td>${ROLES.client_portal[0]}</td><td><span class="pill ${c.active ? "ready" : "soon"}">${c.active ? "Switched on" : "Not switched on yet"}</span></td></tr>`).join("");
     acct.querySelector(".modal-body").innerHTML = `
       <div class="acct-grid">
@@ -1926,7 +1959,10 @@ html[data-ui="new"].modal-open body{overflow:hidden}
       </div>
       ${acctMsg ? `<div class="how acct-msg">${esc(acctMsg)}</div>` : ""}
       ${(t.team || []).length ? `<div class="det-h"><h4>Team and permissions <span class="mut">${t.team.length} Husky logins${m.admin ? " · change a level with the menu" : ""}</span></h4></div>
-        <table class="ship-t acct-t"><thead><tr><th>Name</th><th>Email</th><th>Access level</th><th>Change due dates and locations</th><th>Lab preview</th><th>Last signed in</th></tr></thead><tbody>${teamRows}</tbody></table>` : ""}
+        <table class="ship-t acct-t"><thead><tr><th>Name</th><th>Email</th><th>Access level</th><th title="Can change due dates and locations">Can edit</th><th title="Sees Lab preview tabs">Lab</th><th>Last signed in</th>${m.admin ? "<th></th>" : ""}</tr></thead><tbody>${teamRows}</tbody></table>` : ""}
+      ${resetBox ? `<div class="reset-box"><b>Password link for ${esc(resetBox.email)}</b>Send this link to them. It works once, for 48 hours, and it is safe with our email link scanning because nothing changes until they type a new password.
+        <div class="row"><input type="text" readonly value="${esc(resetBox.url)}" data-reset-url onfocus="this.select()"><button type="button" class="btn" data-reset-copy>Copy link</button><a class="btn primary" href="${esc(resetBox.mailto)}">Email it to them</a></div>
+        <span class="mut">"Email it to them" opens a ready-to-send message in your own mail app.</span></div>` : ""}
       ${m.admin ? `<div class="det-h"><h4>Add a Husky user</h4></div>
         <form data-acct-add class="acct-add"><input type="text" name="name" placeholder="Full name" required maxlength="80"><input type="email" name="email" placeholder="name@huskylabels.com" required><select name="role">${opts("sales_viewer")}</select><button type="submit" class="btn primary" ${acctBusy ? "disabled" : ""}>Add user</button></form>
         <p class="mut">No email is sent. Tell the person to open the board and click "Forgot your password?" to set their password. If they already have a die library login, this only sets their access level here.</p>` : ""}
@@ -1935,7 +1971,14 @@ html[data-ui="new"].modal-open body{overflow:hidden}
         <table class="ship-t acct-t"><thead><tr><th>Level</th><th>What it allows</th></tr></thead><tbody>${["global_admin", "internal_ops", "sales_viewer", "client_portal"].map(k => `<tr><td><b>${ROLES[k][0]}</b></td><td class="wrap-td">${ROLES[k][1]}</td></tr>`).join("")}</tbody></table>`}`;
   }
   acct.addEventListener("mousedown", e => { acct._down = e.target === acct; });
-  acct.addEventListener("click", e => { if ((e.target === acct && acct._down) || e.target.closest("[data-acct-close]")) closeAcct(); });
+  acct.addEventListener("click", async e => { if ((e.target === acct && acct._down) || e.target.closest("[data-acct-close]")) { closeAcct(); return; }
+    const cp = e.target.closest("[data-reset-copy]"); if (cp && resetBox) { try { await navigator.clipboard.writeText(resetBox.url); toast("Link copied"); } catch (x) { acct.querySelector("[data-reset-url]")?.select(); toast("Press Ctrl+C or Cmd+C to copy"); } return; }
+    const rb = e.target.closest("[data-reset-for]"); if (!rb || acctBusy) return; acctBusy = true; const email = rb.dataset.resetFor, first = rb.dataset.resetName || "there";
+    const { data, error } = await sb.rpc("hotlist_admin_reset_link", { p_email: email }); acctBusy = false;
+    if (error || !data) { acctMsg = `Couldn't create a link: ${error ? error.message : "no response"}`; resetBox = null; renderAcct(); return; }
+    const url = `${location.origin}${location.pathname}?reset=${data}`;
+    resetBox = { email, url, mailto: `mailto:${encodeURIComponent(email)}?subject=${encodeURIComponent("Your Production Hot List Password Link")}&body=${encodeURIComponent(`Hi ${first}!\n\nHere is your link to set a new password for the Production Hot List:\n\n${url}\n\nIt works one time and is good for 48 hours. Once you save your password it signs you right in.\n\nThanks!`)}` };
+    acctMsg = ""; renderAcct(); acct.querySelector(".reset-box")?.scrollIntoView({ block: "nearest" }); });
   document.addEventListener("keydown", e => { if (e.key === "Escape" && !acct.hidden) { e.stopPropagation(); closeAcct(); } }, true);
   acct.addEventListener("change", async e => { const s = e.target.closest("[data-role-for]"); if (!s || acctBusy) return; acctBusy = true;
     const { error } = await sb.rpc("hotlist_admin_set_role", { p_email: s.dataset.roleFor, p_role: s.value }); acctBusy = false;
