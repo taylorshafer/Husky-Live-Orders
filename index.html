@@ -678,6 +678,7 @@ html[data-ui="new"].modal-open body{overflow:hidden}
   <button type="button" class="tile late" data-jump="late"><span class="lbl">Overdue</span><span class="big num" id="tLateN">–</span><span class="sub num" id="tLateD">&nbsp;</span></button>
   <button type="button" class="tile today" data-jump="today"><span class="lbl">Due today</span><span class="big num" id="tTodayN">–</span><span class="sub num" id="tTodayD">&nbsp;</span></button>
   <button type="button" class="tile soon" data-jump="soon"><span class="lbl">Next 2 days</span><span class="big num" id="tSoonN">–</span><span class="sub num" id="tSoonD">&nbsp;</span></button>
+  <button type="button" class="tile paper" data-jump="paper" title="Orders waiting on material (ON HOLD - NEED PAPER). Click to list them."><span class="lbl">On hold for paper</span><span class="big num" id="tPaperN">–</span><span class="sub num" id="tPaperD">&nbsp;</span></button>
   <button type="button" class="tile" data-jump="all"><span class="lbl">In production</span><span class="big num" id="tAllN">–</span><span class="sub num" id="tAllD">&nbsp;</span></button>
   <button type="button" class="tile ready" data-jump="ready" title="Finished and waiting to go out. Click to open the Ready to ship view."><span class="lbl">Ready to ship</span><span class="big num" id="tReadyN">–</span><span class="sub num" id="tReadyD">&nbsp;</span></button>
   <button type="button" class="tile hold" data-jump="held" title="Entered but not released to production yet. Click to open the Held view."><span class="lbl">Order entry</span><span class="big num" id="tOeN">–</span><span class="sub num" id="tOeD">&nbsp;</span></button>
@@ -929,6 +930,7 @@ html[data-ui="new"].modal-open body{overflow:hidden}
   const groupLabel = k => groupBy === "due" ? `${longDate(k)} (${md(k)})` : k;
 
   // ---------- render ----------
+  const PAPER_LOC = "ON HOLD - NEED PAPER";
   function renderTotals() {
     // The four production tiles only ever count the floor; the fifth counts what's parked off it.
     const t = { late: [0, 0], today: [0, 0], soon: [0, 0], all: [0, 0] }; let hold = 0, oe = 0, heldAmt = 0, oeAmt = 0, ready = 0, readyAmt = 0;
@@ -944,6 +946,7 @@ html[data-ui="new"].modal-open body{overflow:hidden}
     $("#tSoonN").textContent = t.soon[0]; $("#tSoonD").textContent = money(t.soon[1]);
     // In production = on the floor only. Order entry, holds and ready to ship each have their own tile.
     $("#tAllN").textContent = t.all[0]; $("#tAllD").textContent = `${money0(t.all[1])} on the floor`;
+    { const pj = jobs.filter(j => j.location === PAPER_LOC && j.stage !== "shipped"); $("#tPaperN").textContent = pj.length; $("#tPaperD").textContent = tvMoney(pj.reduce((t, j) => t + (+j.amount || 0), 0)); }
     $("#tReadyN").textContent = ready; $("#tReadyD").textContent = money(readyAmt);
     $("#tOeN").textContent = oe; $("#tOeD").textContent = money(oeAmt);
     $("#tHoldN").textContent = hold; $("#tHoldD").textContent = money(heldAmt);
@@ -962,7 +965,7 @@ html[data-ui="new"].modal-open body{overflow:hidden}
     }).join("");
     for (const b of document.querySelectorAll(".tile[data-jump]")) {
       const k = b.dataset.jump;
-      b.setAttribute("aria-pressed", String(k === "held" ? view === "held" : k === "ready" ? view === "ready" : (view === "all" && statusFilter === (k === "all" ? "all" : k === "soon" ? "week" : k))));
+      b.setAttribute("aria-pressed", String(k === "paper" ? view === "held" && locFilter === PAPER_LOC : k === "held" ? view === "held" && locFilter !== PAPER_LOC : k === "ready" ? view === "ready" : (view === "all" && statusFilter === (k === "all" ? "all" : k === "soon" ? "week" : k))));
     }
   }
   function renderFresh() {
@@ -1269,6 +1272,7 @@ html[data-ui="new"].modal-open body{overflow:hidden}
   }
   document.querySelector(".strip").addEventListener("click", e => {
     const t = e.target.closest(".tile[data-jump]"); if (!t) return; const k = t.dataset.jump;
+    if (k === "paper") { setStatus("all"); search = ""; $("#search").value = ""; setView("held"); const sel = $("#locFilter"); if ([...sel.options].some(o => o.value === PAPER_LOC)) { sel.value = PAPER_LOC; locFilter = PAPER_LOC; } render(); return; }
     if (k === "held" || k === "ready") { setStatus("all"); const dest = k; locFilter = ""; $("#locFilter").value = ""; search = ""; $("#search").value = ""; setView(dest); return; }
     if (k === "late" || k === "today") { setStatus(k); } else if (k === "soon") { setStatus("week"); } else { setStatus("all"); }
     locFilter = ""; $("#locFilter").value = ""; search = ""; $("#search").value = ""; setView("all");
