@@ -175,6 +175,7 @@ body.labview:not([data-view="ship"]) #csvBtn{display:none}
 .scope{display:inline-block;font-size:10.5px;font-weight:650;letter-spacing:.04em;text-transform:uppercase;color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,transparent);border-radius:999px;padding:2px 8px;margin:2px 0 6px}
 .scope.fix{color:var(--muted);background:color-mix(in srgb,var(--ink) 7%,transparent)}
 .range-note{margin:0 0 12px;font-size:13px;color:var(--muted)} .range-note b{color:var(--ink)} .range-note .scope{margin:0 2px;vertical-align:1px}
+.mat-zero{display:inline-flex;align-items:center;gap:5px;margin-left:8px;color:var(--ink);font-size:12px;cursor:pointer}
 /* LAB-END */
 .custbar{display:flex;align-items:center;gap:10px;margin:0 0 10px;padding:8px 14px;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;background:var(--panel);font-size:13px}
 .custbar[hidden]{display:none} .custbar .spacer{flex:1} .custbar .btn{padding:4px 12px}
@@ -1828,7 +1829,7 @@ html[data-ui="new"].modal-open body{overflow:hidden}
       </div>`;
   }
   // ---------- Lab: materials (needs from open orders + SOS inventory) ----------
-  let mats = null, matCat = "PAPER";
+  let mats = null, matCat = "PAPER", matZero = false;
   const matState = m => (m.onhand || 0) <= 0 ? ((m.on_po || 0) > 0 ? ["On order", "today"] : ["Out", "late"]) : m.reorder_point > 0 && m.onhand <= m.reorder_point ? ["Low", "late"] : (m.on_po || 0) > 0 ? ["In stock · more on order", "ready"] : ["In stock", "ready"];
   const qty = n => n == null ? "—" : Math.abs(n) >= 100 ? Math.round(n).toLocaleString("en-US") : (+n.toFixed(2)).toLocaleString("en-US");
   const needJobs = () => jobs.filter(j => j.stage === "production" || j.stage === "order_entry" || j.stage === "hold" || j.stage === "other");
@@ -1837,8 +1838,7 @@ html[data-ui="new"].modal-open body{overflow:hidden}
       sb.from("hotlist_materials").select("*").then(({ data }) => { mats = data || []; if (view === "mat") renderMat(); }); return; }
     const q = search.toLowerCase(), cats = [...new Set(mats.map(m => m.category || "Uncategorized"))].sort();
     const inCat = mats.filter(m => matCat === "*" || (m.category || "Uncategorized") === matCat), list = inCat.filter(m => !q || `${m.name} ${m.description || ""} ${m.vendor || ""}`.toLowerCase().includes(q));
-    const rank = m => { const s = matState(m)[0]; return s === "Out" ? 0 : s === "Low" ? 1 : s === "On order" ? 2 : 3; };
-    list.sort((x, y) => rank(x) - rank(y) || (y.onhand || 0) * (y.cost || 0) - (x.onhand || 0) * (x.cost || 0));
+    const zeroN = list.filter(m => (m.onhand || 0) <= 0).length, shown = (matZero ? list : list.filter(m => (m.onhand || 0) > 0)).sort((x, y) => (y.onhand || 0) - (x.onhand || 0) || String(x.name).localeCompare(String(y.name)));
     const stocked = inCat.filter(m => (m.onhand || 0) > 0), value = stocked.reduce((t, m) => t + m.onhand * (m.cost || 0), 0), out = inCat.filter(m => matState(m)[0] === "Out").length, low = inCat.filter(m => matState(m)[0] === "Low").length, onpo = inCat.filter(m => (m.on_po || 0) > 0).length;
     const g = new Map(); for (const j of needJobs()) { const k = stockOf(j).toLowerCase(), e = g.get(k) || { label: stockOf(j), value: 0, n: 0, key: k }; e.value += feetOf(j); e.n++; g.set(k, e); }
     const needs = [...g.values()].filter(e => !q || e.label.toLowerCase().includes(q)).sort((x, y) => y.value - x.value || y.n - x.n), nmax = Math.max(1, ...needs.map(e => e.value));
@@ -1850,8 +1850,8 @@ html[data-ui="new"].modal-open body{overflow:hidden}
       <div class="mat-grid">
         <section class="rep-card"><h4>Needed for open orders</h4><p class="mut">Feet by stock for every order not yet made (in production, order entry and on hold). Click a row for the orders.</p>
           ${needs.length ? `<div class="hbars">${needs.map(e => `<button type="button" class="hb hb-btn" data-need="${esc(e.key)}" title="${esc(e.label)}"><span class="hb-l">${esc(e.label)}</span><span class="hb-t"><i style="width:${Math.max(1.5, e.value / nmax * 100).toFixed(1)}%"></i></span><span class="hb-v">${e.value ? Math.round(e.value).toLocaleString("en-US") + " ft" : "no feet"} · ${e.n} job${e.n === 1 ? "" : "s"}</span></button>`).join("")}</div>` : `<p class="mut">Nothing matches.</p>`}</section>
-        <section class="rep-card"><h4>On hand in SOS${matCat === "*" ? "" : ` · ${esc(matCat)}`} (${list.length})</h4><p class="mut">Out and low items first, then by value.</p>
-          <table class="ship-t"><thead><tr><th>Item</th><th>Description</th><th class="r">On hand</th><th class="r">On order</th><th class="r">Reorder at</th><th class="r">Value</th><th>Status</th></tr></thead><tbody>${list.slice(0, 400).map(m => { const [t, c] = matState(m);
+        <section class="rep-card"><h4>On hand in SOS${matCat === "*" ? "" : ` · ${esc(matCat)}`} (${shown.length})</h4><p class="mut">Largest quantity on hand first. Counts are as of the last inventory close in SOS, not a running total. <label class="toggle mat-zero"><input type="checkbox" data-mat-zero ${matZero ? "checked" : ""}> Show ${zeroN} item${zeroN === 1 ? "" : "s"} at zero</label></p>
+          <table class="ship-t"><thead><tr><th>Item</th><th>Description</th><th class="r">On hand</th><th class="r">On order</th><th class="r">Reorder at</th><th class="r">Value</th><th>Status</th></tr></thead><tbody>${shown.slice(0, 400).map(m => { const [t, c] = matState(m);
             return `<tr><td><b>${esc(m.name)}</b></td><td class="mut" title="${esc(m.description || "")}">${esc(m.description || "")}</td><td class="r">${qty(m.onhand)}${m.uom ? ` <span class="mut">${esc(m.uom)}</span>` : ""}</td><td class="r">${m.on_po ? qty(m.on_po) : ""}</td><td class="r">${m.reorder_point ? qty(m.reorder_point) : `<span class="mut">not set</span>`}</td><td class="r">${m.onhand > 0 && m.cost ? money0(m.onhand * m.cost) : ""}</td><td><span class="pill ${c}">${t}</span></td></tr>`; }).join("") || `<tr><td colspan="7" class="mut">Nothing matches.</td></tr>`}</tbody></table></section>
       </div>`;
   }
@@ -1879,7 +1879,7 @@ html[data-ui="new"].modal-open body{overflow:hidden}
     else if (chip) { openJob = chip.dataset.cal; renderRows(); }
     else if (e.target.closest("[data-ship-order]")) { const id = e.target.closest("[data-ship-order]").dataset.shipOrder; if ([...jobs, ...closedJobs].some(x => x.orderNum === id)) { openJob = id; renderRows(); } else toast(`Order ${id} is older than the board's saved history`); }
   });
-  labEl.addEventListener("change", e => { const mc = e.target.closest("[data-mat-cat]"); if (mc) { matCat = mc.value; renderMat(); return; } const s = e.target.closest("[data-ship-days]"); if (s) { shipDays = +s.value || 90; ships = null; renderLab(); } });
+  labEl.addEventListener("change", e => { const mz = e.target.closest("[data-mat-zero]"); if (mz) { matZero = mz.checked; renderMat(); return; } const mc = e.target.closest("[data-mat-cat]"); if (mc) { matCat = mc.value; renderMat(); return; } const s = e.target.closest("[data-ship-days]"); if (s) { shipDays = +s.value || 90; ships = null; renderLab(); } });
   labEl.addEventListener("dragstart", e => { const c = e.target.closest("[data-cal]"); if (!c) return; e.dataTransfer.setData("text/plain", c.dataset.cal); e.dataTransfer.effectAllowed = "move"; });
   labEl.addEventListener("dragover", e => { const d = e.target.closest("[data-day]"); if (!d) return; e.preventDefault(); for (const x of labEl.querySelectorAll(".cal-day.drop")) if (x !== d) x.classList.remove("drop"); d.classList.add("drop"); });
   labEl.addEventListener("dragleave", e => { if (!labEl.contains(e.relatedTarget)) for (const x of labEl.querySelectorAll(".cal-day.drop")) x.classList.remove("drop"); });
