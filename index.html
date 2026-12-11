@@ -94,7 +94,7 @@ html[data-ui="new"] .acct-card select:hover{border-color:var(--line-strong)} htm
 html[data-ui="new"] .modal-card.acct-card{width:min(1180px,100%)} .acct-card .modal-body{overflow-x:hidden} .acct-card .ship-t{width:100%} .acct-card .ship-t td{max-width:230px}
 html[data-ui="new"] .acct-card select{min-width:168px} .reset-box a.btn{text-decoration:none;display:inline-flex;align-items:center}
 /* LAB-START: calendar and shipping report, only for logins on the Lab list */
-body:not(.lab) .lab-only,body.cust .lab-only,body.tv .lab-only{display:none!important}
+body:not(.lab) .lab-only,body.cust .lab-only,body.tv .lab-only{display:none!important} body:not(.admin) .admin-only{display:none!important}
 .wrap[hidden],.labwrap[hidden]{display:none}
 .labwrap{background:var(--panel);border:1px solid var(--line);border-radius:14px;flex:1;min-height:240px;overflow:auto;padding:14px 16px;font-size:13px}
 .lab-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
@@ -713,7 +713,7 @@ html[data-ui="new"].modal-open body{overflow:hidden}
     <button type="button" class="lab-only" data-view="mach" aria-pressed="false">Machines</button>
     <button type="button" class="lab-only" data-view="mat" aria-pressed="false">Materials</button>
     <button type="button" class="lab-only" data-view="ship" aria-pressed="false">Shipping</button>
-    <button type="button" class="lab-only" data-view="rep" aria-pressed="false">Reports</button>
+    <button type="button" class="lab-only admin-only" data-view="rep" aria-pressed="false">Reports</button>
   </div>
   <label class="ctl" id="ownerFilterWrap" hidden>Jobs for
     <select id="ownerFilter"></select>
@@ -843,7 +843,7 @@ html[data-ui="new"].modal-open body{overflow:hidden}
   let groupBy = "location", statusFilter = "all", locFilter = "", search = "";
   let sortKey = "dueDate", sortDir = 1;
   let cust = null, custList = []; const AS_Q = new URLSearchParams(location.search).get("as"); // customer view: {key,name,preview}
-  let me = "", session = null, feedOk = true, isEditor = false, dueSaving = null, locSaving = null, sosLocs = null; const dueDrafts = {}, locDrafts = {};
+  let me = "", session = null, feedOk = true, isEditor = false, isAdmin = false, dueSaving = null, locSaving = null, sosLocs = null; const dueDrafts = {}, locDrafts = {};
   let tvTimer = null, pollTimer = null, channel = null;
   try {
     includeSoon = localStorage.getItem("hl.soon") === "1"; ownerFilter = localStorage.getItem("hl.owner") || "";
@@ -1284,6 +1284,7 @@ html[data-ui="new"].modal-open body{overflow:hidden}
   $("#viewSeg").addEventListener("click", e => { const b = e.target.closest("button[data-view]"); if (!b) return; setView(b.dataset.view); });
   function setView(v) {
     if (v === "tv") { enterTV(); return; }
+    if (v === "rep" && !isAdmin) v = "hot"; // Reports are back to admins only while the on-time and dollar numbers are reworked
     view = v; openJob = null;
     { const isLab = v === "cal" || v === "ship" || v === "mach" || v === "rep" || v === "mat"; $("#wrap").hidden = isLab; $("#labWrap").hidden = !isLab; document.body.classList.toggle("labview", isLab); document.body.dataset.view = v; }
     for (const b of document.querySelectorAll("#viewSeg button")) b.setAttribute("aria-pressed", String(b.dataset.view === v));
@@ -1562,7 +1563,7 @@ html[data-ui="new"].modal-open body{overflow:hidden}
     $("#pendingCard").hidden = true;
     if (!s) { gate.hidden = false; loginForm.hidden = false; resetForm.hidden = true; $("#email").focus(); return; }
     gate.hidden = true; await resolveName(s);
-    cust = null; custList = []; isEditor = false; lab = false; let cm = null;
+    cust = null; custList = []; isEditor = false; isAdmin = false; lab = false; let cm = null;
     try { const { data } = await sb.rpc("hotlist_customer_me"); cm = data || null; } catch { cm = null; }
     if (cm) { // an outside (customer) login: view only, their own orders, and only once Husky has switched the account on
       if (!cm.active || !cm.key) { gate.hidden = false; loginForm.hidden = true; resetForm.hidden = true; $("#pendingCard").hidden = false; return; }
@@ -1572,10 +1573,11 @@ html[data-ui="new"].modal-open body{overflow:hidden}
       if (isEditor && NEWUI && !sosLocs) sosCall({ locations: true }).then(o => { if (Array.isArray(o.locations) && o.locations.length) { sosLocs = o.locations; if (openJob) renderRows(); } }).catch(() => {});
       try { const { data } = await sb.rpc("hotlist_customer_list"); custList = Array.isArray(data) ? data : []; } catch { custList = []; }
       try { const { data } = await sb.rpc("hotlist_is_lab"); lab = data === true; } catch { lab = false; }
+      try { const { data } = await sb.rpc("hotlist_is_admin"); isAdmin = data === true; } catch { isAdmin = false; }
       let want = AS_Q; try { want = want || sessionStorage.getItem("hl.as"); } catch {}
       const c = custList.find(x => x.key === want); if (c) cust = { key: c.key, name: c.name, preview: true };
     }
-    document.body.classList.toggle("lab", lab); if (lab && !document.querySelector(".lab-break")) $("#viewSeg").insertAdjacentHTML("afterend", `<span class="lab-break"></span>`); applyCust(); if (cust) setView("all");
+    document.body.classList.toggle("lab", lab); document.body.classList.toggle("admin", isAdmin); if (view === "rep" && !isAdmin) setView("hot"); if (lab && !document.querySelector(".lab-break")) $("#viewSeg").insertAdjacentHTML("afterend", `<span class="lab-break"></span>`); applyCust(); if (cust) setView("all");
     await loadAll(false); subscribe();
     if (TV_AUTO && !cust && !document.body.classList.contains("tv")) enterTV();
   }
