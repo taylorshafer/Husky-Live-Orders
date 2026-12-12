@@ -215,6 +215,7 @@ html[data-ui="new"] .modal-card.fa-pop{width:min(860px,100%);height:auto;max-hei
 .det-h{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:16px 0 6px} .det-h h4{margin:0!important} .det-h h4 .mut{font-weight:400;margin-left:6px;font-size:12.5px} .det-h .btn{padding:4px 12px;font-size:12.5px}
 .lab-pop .ship-t td{max-width:220px}
 .scope{display:inline-block;font-size:10.5px;font-weight:650;letter-spacing:.04em;text-transform:uppercase;color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,transparent);border-radius:999px;padding:2px 8px;margin:2px 0 6px}
+.scope.pick{cursor:pointer;padding-right:4px} .scope.pick:hover{background:color-mix(in srgb,var(--accent) 18%,transparent)} .scope.pick select{appearance:auto;border:0;background:transparent;color:inherit;font:inherit;font-weight:650;letter-spacing:.04em;text-transform:uppercase;cursor:pointer;padding:0 2px;margin:0;outline:0;max-width:150px}
 .scope.fix{color:var(--muted);background:color-mix(in srgb,var(--ink) 7%,transparent)}
 .range-note{margin:0 0 12px;font-size:13px;color:var(--muted)} .range-note b{color:var(--ink)} .range-note .scope{margin:0 2px;vertical-align:1px}
 .mat-zero{display:inline-flex;align-items:center;gap:5px;margin-left:8px;color:var(--ink);font-size:12px;cursor:pointer}
@@ -1670,6 +1671,7 @@ html[data-ui="new"].modal-open body{overflow:hidden}
     if (event === "SIGNED_OUT") onSession(null);
   });
   // ---------- Lab: calendar + shipping report (only for logins on the Lab list; the server enforces it) ----------
+  const SHIP_RANGES = [[7, "Last week"], [14, "Last 2 weeks"], [30, "Last 30 days"], [90, "Last 90 days"], [180, "Last 6 months"], [365, "Last 12 months"], [1100, "Everything"]];
   let lab = false, sched = {}, calMode = "month", calAnchor = todayISO(), ships = null, shipDays = 90, shipErr = false;
   const isoAdd = (iso, n) => { const d = new Date(iso + "T12:00:00Z"); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
   const mon0 = iso => (new Date(iso + "T12:00:00Z").getUTCDay() + 6) % 7; // Monday = 0
@@ -1723,7 +1725,7 @@ html[data-ui="new"].modal-open body{overflow:hidden}
   }
   // FA Schedule: every job scanned to the FA, shown on each working day from the day it got there through its due date (or through today when it is past due and still on the press).
   const FA_LOC = "ON FA", etDay = t => t ? fmtET.format(new Date(t)) : todayISO();
-  let faPlan = {}, faSet = { fpm: 350, max_fpm: 656, setup_min: 45, cleanup_min: 10, waste_pct: 3, hours_per_day: 8 }, faEdit = null, faSug = null; const faDrafts = {};
+  let faPlan = {}, faSet = { fpm: 187.5, max_fpm: 656, setup_min: 30, cleanup_min: 10, waste_pct: 3, hours_per_day: 8 }, faEdit = null, faSug = null; const faDrafts = {};
   // Press time estimate from the SOS footage and the press settings. These are planning assumptions until the plant confirms real speeds.
   const faEst = j => { const f = feetOf(j) || 0, run = f ? f / (1 - Math.min(faSet.waste_pct, 50) / 100) / Math.max(faSet.fpm, 1) : 0; return { feet: f, run, min: faSet.setup_min + run + faSet.cleanup_min, ok: f > 0 }; };
   const hm = m => { m = Math.round(m); return m >= 60 ? `${Math.floor(m / 60)} hr${m % 60 ? ` ${m % 60} min` : ""}` : `${m} min`; };
@@ -1824,8 +1826,8 @@ html[data-ui="new"].modal-open body{overflow:hidden}
     const { error } = await sb.from("hotlist_fa_plan").upsert(rows); if (error) { toast("Couldn't save the suggested schedule"); return; } for (const r of rows) faPlan[r.order_num] = r; faSug = null; closePop(); toast(`${rows.length} job${rows.length === 1 ? "" : "s"} scheduled`); renderLab(); }
   function openFaSettings() { faEdit = null; faSug = null; const f = (k, label, unit, step) => `<label>${label}<span><input type="number" data-fset="${k}" value="${esc(faSet[k])}" min="0" step="${step || 1}"> ${unit}</span></label>`;
     pop.innerHTML = `<div class="modal-card lab-pop fa-pop" role="dialog" aria-modal="true" style="width:min(560px,100%)"><div class="modal-head"><div><h2>FA press settings</h2><div class="mut">Used for estimated press time and the suggested schedule</div></div><button type="button" class="modal-x" data-pop-close aria-label="Close">✕</button></div>
-      <div class="modal-body"><p class="fp-est">These are planning assumptions, not measured Husky speeds. The press is rated for ${faSet.max_fpm} ft/min at most, and real jobs run well under that. Update them once the plant confirms its numbers.</p>
-        <div class="fset">${f("fpm", "Running speed", "ft/min")}${f("setup_min", "Setup per job", "min")}${f("cleanup_min", "Cleanup per job", "min")}${f("waste_pct", "Running waste", "%", 0.5)}${f("hours_per_day", "Press hours per day", "hours", 0.5)}</div>
+      <div class="modal-body"><p class="fp-est">Running speed and setup start from Husky's estimating numbers: 250 ft/min counted at 75% of an hour for breaks, lunches and splices, which is 187.5 ft/min, and 30 minutes of make ready per job. Because the speed already allows for breaks, press hours per day should be the full shift. Real speed runs from about 100 ft/min on short runs to 350 on long ones. Cleanup and waste are placeholders until the plant confirms them.</p>
+        <div class="fset">${f("fpm", "Running speed", "ft/min", 0.5)}${f("setup_min", "Setup per job", "min")}${f("cleanup_min", "Cleanup per job", "min")}${f("waste_pct", "Running waste", "%", 0.5)}${f("hours_per_day", "Press hours per day", "hours", 0.5)}</div>
         <div class="fp-foot"><span class="spacer"></span><button type="button" class="btn quiet" data-pop-close>Cancel</button><button type="button" class="btn primary" data-fset-save>Save settings</button></div></div></div>`;
     pop.hidden = false; }
   async function saveFaSettings() { if (!isAdmin) return; const next = { ...faSet }; for (const i of pop.querySelectorAll("[data-fset]")) { const v = parseFloat(i.value); if (!(v >= 0)) { toast("Each setting needs a number"); return; } next[i.dataset.fset] = v; }
@@ -1879,7 +1881,7 @@ html[data-ui="new"].modal-open body{overflow:hidden}
   function renderShip() {
     if (!ships) { labEl.innerHTML = `<div class="lab-bar"><h3>Shipping report</h3><span class="hint">Loading shipments…</span></div>`; loadShips(); return; }
     const list = shipList(), cost = list.reduce((t, s) => t + (+s.cost || 0), 0), judged = list.filter(s => s.due_date && !/-\d+$/.test(s.num)), ontime = judged.filter(s => s.ship_date <= s.due_date).length;
-    const RANGES = [[30, "Last 30 days"], [90, "Last 90 days"], [180, "Last 6 months"], [365, "Last 12 months"], [1100, "Everything"]], rangeLbl = (RANGES.find(r => r[0] === shipDays) || RANGES[1])[1];
+    const RANGES = SHIP_RANGES, rangeLbl = (RANGES.find(r => r[0] === shipDays) || RANGES[3])[1];
     const ov = new Map(); for (const s of list) if (s.order_num && s.amount != null && !ov.has(s.order_num)) ov.set(s.order_num, +s.amount || 0); // each order's value counts once, however many shipments it took
     const orderValue = [...ov.values()].reduce((t, v) => t + v, 0);
     const rows = list.map(s => { const later = /-\d+$/.test(s.num), late = !later && s.due_date && s.ship_date > s.due_date, days = late ? Math.round((new Date(s.ship_date) - new Date(s.due_date)) / 864e5) : 0;
@@ -2084,9 +2086,9 @@ html[data-ui="new"].modal-open body{overflow:hidden}
     const fixed = { "Typical time at each stop": "All history since 10/13", "Open order value by location": "Right now", "Where late orders lost time": "All history since 10/13", "Order entry to press": "All history since 10/13", "Time on hold, by reason": "All history since 10/13", "Due date changes made on the board": "All changes", "Purchases received per month": "Last 12 months" };
     const dates = ships.map(s => s.ship_date).sort(), d0 = dates[0], d1 = dates[dates.length - 1], shortHist = d0 && dayDiff(d0, cutoff) > 10;
     const rangeNote = !ships.length ? "No shipments in this range." : `Showing <b>${ships.length.toLocaleString("en-US")} shipments</b> from ${md(d0)}/${d0.slice(2, 4)} to ${md(d1)}/${d1.slice(2, 4)}.${shortHist ? ` Shipping history only starts ${md(d0)}/${d0.slice(2, 4)}, so this range and any longer one show the same shipments until more history builds up.` : ""} Cards tagged <span class="scope">Date range</span> follow this menu. The others say what they cover.`;
-    const card = (t, sub, html) => `<section class="rep-card"><button type="button" class="rep-more" data-rep="${esc(t)}" title="See how this is calculated and the records behind it">See the data</button><h4>${esc(t)}</h4><span class="scope${fixed[t] ? " fix" : ""}">${esc(fixed[t] || "Date range")}</span><p class="mut">${esc(sub)}</p>${html}</section>`;
+    const card = (t, sub, html) => `<section class="rep-card"><button type="button" class="rep-more" data-rep="${esc(t)}" title="See how this is calculated and the records behind it">See the data</button><h4>${esc(t)}</h4>${fixed[t] ? `<span class="scope fix">${esc(fixed[t])}</span>` : `<label class="scope pick" title="Click to change the date range for the whole Reports page">Date range: <select data-ship-days aria-label="Date range">${SHIP_RANGES.map(([v, x]) => `<option value="${v}"${v === shipDays ? " selected" : ""}>${x}</option>`).join("")}</select></label>`}<p class="mut">${esc(sub)}</p>${html}</section>`;
     labEl.innerHTML = `<div class="lab-bar"><h3>Reports</h3>
-        <label class="ctl">Shipments from <select data-ship-days>${[[30, "Last 30 days"], [90, "Last 90 days"], [180, "Last 6 months"], [365, "Last 12 months"], [1100, "Everything"]].map(([v, t]) => `<option value="${v}"${v === shipDays ? " selected" : ""}>${t}</option>`).join("")}</select></label>
+        <label class="ctl">Shipments from <select data-ship-days>${SHIP_RANGES.map(([v, t]) => `<option value="${v}"${v === shipDays ? " selected" : ""}>${t}</option>`).join("")}</select></label>
         <span class="spacer"></span><span class="hint">Hover any bar or point for its numbers, and click it to see the orders behind it. On-time figures count first shipments only.</span></div>
       ${salesHtml()}
       <p class="range-note">${rangeNote}</p>
