@@ -167,6 +167,16 @@ body.labview:not([data-view="ship"]) #csvBtn{display:none}
 @media (max-width:900px){.sr-box{grid-template-columns:1fr 1fr} .sr-n{grid-column:1/-1;padding:0} .sr-act{grid-column:1/-1}} .shiprdy pre{margin:0;font:inherit;white-space:pre-wrap;word-break:break-word} .shiprdy textarea{width:100%;min-height:74px;resize:vertical;font:inherit;padding:8px 10px;border:1px solid var(--line-strong);border-radius:9px;background:var(--panel);color:var(--ink)} .shiprdy .row{display:flex;gap:10px;align-items:center;margin-top:8px}
 .rel-t{width:100%;border-collapse:collapse;margin:0 0 16px} .rel-t th{text-align:left;font-size:11.5px;color:var(--muted);font-weight:600;padding:6px 8px;border-bottom:1px solid var(--line)} .rel-t td{padding:8px;border-bottom:1px solid var(--line);font-size:13px;vertical-align:top} .rel-t .st{font-weight:600}
 .fa-plan{margin-top:18px;border-top:1px solid var(--line);padding-top:14px} .fa-plan h4{margin:0 0 2px;font-size:16px;font-weight:650} .fa-plan h5{margin:16px 0 6px;font-size:13.5px;font-weight:650} .fa-t th{position:static} .fa-t td{vertical-align:middle} .fa-t input[type=date]{font:inherit;padding:6px 8px;border:1px solid var(--line-strong);border-radius:8px;background:var(--panel);color:var(--ink)} .fa-act{white-space:nowrap} .fa-act .btn+.btn{margin-left:6px} .linkish{background:none;border:0;padding:0;font:inherit;color:var(--accent);cursor:pointer} .gap-pos{color:var(--late,#b42318);font-weight:600}
+.fa-cal{border-left:1px solid var(--line);border-top:1px solid var(--line)} .fa-dows{border:0}
+.fa-week{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-bottom:1px solid var(--line);row-gap:4px;padding-bottom:0;min-height:96px}
+.fa-col{border-right:1px solid var(--line);padding:5px 8px;font-size:12.5px;min-width:0} .fa-col.dim{background:color-mix(in srgb,var(--ink) 3%,transparent)} .fa-col.dim b{color:var(--muted);font-weight:500} .fa-col.today{box-shadow:inset 0 0 0 2px var(--accent)}
+.fa-bar{z-index:1;margin:0 5px;min-width:0;text-align:left;font:inherit;font-size:12.5px;line-height:1.3;padding:5px 9px;border-radius:7px;border:1px solid color-mix(in srgb,var(--accent) 45%,transparent);border-left:4px solid var(--accent);background:color-mix(in srgb,var(--accent) 16%,var(--panel));color:var(--ink);cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fa-bar span{color:var(--muted);font-size:11.5px} .fa-bar:hover{filter:brightness(.97)}
+.fa-bar.unplanned{background:var(--panel);border:1px dashed var(--line-strong);border-left:4px dashed var(--line-strong)}
+.fa-bar.late{border-color:color-mix(in srgb,var(--late) 50%,transparent);border-left-color:var(--late);background:color-mix(in srgb,var(--late) 12%,var(--panel))} .fa-bar.unplanned.late{background:var(--panel);border-style:dashed}
+.fa-bar.today{border-left-color:var(--today)}
+.fa-bar.cl{margin-left:0;border-top-left-radius:0;border-bottom-left-radius:0;border-left-width:1px} .fa-bar.cr{margin-right:0;border-top-right-radius:0;border-bottom-right-radius:0}
+.fa-key{display:inline-block;width:18px;height:10px;border-radius:3px;vertical-align:middle;margin:0 5px 0 12px;background:color-mix(in srgb,var(--accent) 16%,var(--panel));border:1px solid color-mix(in srgb,var(--accent) 45%,transparent)} .fa-key.unplanned{background:var(--panel);border:1px dashed var(--line-strong)} .fa-key.late{background:color-mix(in srgb,var(--late) 12%,var(--panel));border-color:color-mix(in srgb,var(--late) 50%,transparent)}
 .fa-span{display:block;font-size:11px;color:var(--muted);font-weight:400}
 .sales{border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:16px;background:var(--panel)} .sales h4{margin:0 0 2px;font-size:16px;font-weight:650} .sales h5{margin:16px 0 6px;font-size:13.5px;font-weight:650} .sales .kpis{margin:12px 0 4px} .sales-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px} .sales .ship-t th{position:static} .sales .scroll{max-height:340px;overflow:auto;border:1px solid var(--line);border-radius:10px} .sales .gap-pos{color:var(--late,#b42318);font-weight:600} .sales .tag-est{font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:0 6px;margin-left:6px}
 @media (max-width:1000px){.sales-two{grid-template-columns:1fr}}
@@ -1715,6 +1725,33 @@ html[data-ui="new"].modal-open body{overflow:hidden}
     const bits = [p ? (d === a && d === b ? "Planned run" : d === a ? "Planned start" : d === b ? "Est. done" : "Running") : d === a ? "On press, not planned" : "Not planned", p && !onFA && d === a ? `now ${j.location.toLowerCase()}` : "", !j.dueDate ? "" : d === j.dueDate ? "Due this day" : d > j.dueDate ? `Was due ${md(j.dueDate)}` : `Due ${md(j.dueDate)}`, wide && feet ? `${Math.round(feet).toLocaleString("en-US")} ft` : ""];
     return `<button type="button" class="cal-chip ${cls}${p ? "" : " held"}" draggable="false" data-cal="${esc(j.orderNum)}" title="${esc(tip)}"><b>${esc(shortNum(j.orderNum))}</b> ${esc(j.customer)}<span class="fa-span">${bits.filter(Boolean).join(" · ")}</span></button>`;
   }
+  // Bar calendar: one bar per job running across the working days it covers, stacked in lanes, clipped at each week's edge.
+  function faCalHtml(list, head) {
+    const today = todayISO(), week = calMode === "week"; let start, rows, title;
+    if (week) { start = isoAdd(calAnchor, -mon0(calAnchor)); rows = 1; title = `Week of ${longDate(start).replace(/^\w+, /, "")}`; }
+    else { const first = calAnchor.slice(0, 8) + "01", last = isoAdd(isoAdd(first, 32).slice(0, 8) + "01", -1);
+      start = mon0(first) > 4 ? isoAdd(first, 7 - mon0(first)) : isoAdd(first, -mon0(first)); rows = Math.floor((new Date(isoAdd(wk(last), -mon0(wk(last))) + "T12:00:00Z") - new Date(start + "T12:00:00Z")) / 6048e5) + 1;
+      title = new Date(first + "T12:00:00Z").toLocaleDateString("en-US", { timeZone: "UTC", month: "long", year: "numeric" }); }
+    const spans = list.filter(matchesSearch).map(j => { const [a, b] = faSpan(j); return { j, a, b }; });
+    let body = `<div class="cal-grid fa-dows">${["Mon","Tue","Wed","Thu","Fri"].map(d => `<div class="cal-dow">${d}</div>`).join("")}</div>`;
+    for (let r = 0; r < rows; r++) {
+      const ws = isoAdd(start, r * 7), we = isoAdd(ws, 4), lanes = [];
+      const items = spans.filter(s => s.a <= we && s.b >= ws).map(s => ({ ...s, c0: Math.max(0, dayDiff(s.a, ws)), c1: Math.min(4, dayDiff(s.b, ws)) })).filter(s => s.c0 <= s.c1)
+        .sort((x, y) => x.c0 - y.c0 || (y.c1 - y.c0) - (x.c1 - x.c0) || x.j.orderNum.localeCompare(y.j.orderNum));
+      for (const it of items) { let L = lanes.findIndex(end => end < it.c0); if (L < 0) { L = lanes.length; lanes.push(-1); } lanes[L] = it.c1; it.lane = L; }
+      const cols = [0, 1, 2, 3, 4].map(i => { const d = isoAdd(ws, i); return `<div class="fa-col${d === today ? " today" : ""}${!week && d.slice(0, 7) !== calAnchor.slice(0, 7) ? " dim" : ""}" style="grid-column:${i + 1};grid-row:1/-1"><b>${week ? md(d) : +d.slice(8)}</b></div>`; }).join("");
+      const bars = items.map(it => { const j = it.j, p = faPlan[j.orderNum], c = classify(j), lateEnd = p && j.dueDate && it.b > j.dueDate, cls = lateEnd || c.cls === "late" ? " late" : c.cls === "today" ? " today" : "", feet = feetOf(j);
+        const what = p ? `Planned ${md(it.a)}${it.b !== it.a ? ` to ${md(it.b)}` : ""}` : `On press since ${md(it.a)}, not planned`, due = j.dueDate ? (lateEnd ? `ends after due ${md(j.dueDate)}` : `due ${md(j.dueDate)}`) : "";
+        const tip = `${j.orderNum} · ${j.customer} · ${what} · now at ${j.location}${due ? ` · ${due}` : ""}${feet ? ` · ${Math.round(feet).toLocaleString("en-US")} ft` : ""} · ${money(j.amount)}`;
+        return `<button type="button" class="fa-bar${cls}${p ? "" : " unplanned"}${it.a < ws ? " cl" : ""}${it.b > we ? " cr" : ""}" style="grid-column:${it.c0 + 1}/${it.c1 + 2};grid-row:${it.lane + 2}" data-cal="${esc(j.orderNum)}" title="${esc(tip)}"><b>${esc(shortNum(j.orderNum))}</b> ${esc(j.customer)}<span> · ${esc(what)}${due ? ` · ${esc(due)}` : ""}${p && j.location !== FA_LOC ? ` · now ${esc(j.location.toLowerCase())}` : ""}</span></button>`; }).join("");
+      body += `<div class="fa-week${week ? " week" : ""}" style="grid-template-rows:26px repeat(${Math.max(lanes.length, 1)},auto) minmax(${week ? 200 : 26}px,1fr)">${cols}${bars}</div>`;
+    }
+    return `<div class="lab-bar"><h3>FA Schedule · ${esc(title)}</h3>
+        <button type="button" class="btn" data-cal-nav="-1" aria-label="Previous">‹</button><button type="button" class="btn" data-cal-nav="0">Today</button><button type="button" class="btn" data-cal-nav="1" aria-label="Next">›</button>
+        <div class="seg"><button type="button" data-cal-mode="month" aria-pressed="${!week}">Month</button><button type="button" data-cal-mode="week" aria-pressed="${week}">Week</button></div>
+        <span class="spacer"></span><span class="hint"><span class="fa-key"></span>Planned <span class="fa-key unplanned"></span>Not planned <span class="fa-key late"></span>Late or ends after due</span></div>
+      ${head}<div class="fa-cal">${body}</div>`;
+  }
   function renderFA() {
     const t = todayISO(), onFA = jobs.filter(j => j.location === FA_LOC && !j.closedAt), up = jobs.filter(faUpcoming), late = onFA.filter(j => j.dueDate && j.dueDate < t).length, feet = onFA.reduce((x, j) => x + (feetOf(j) || 0), 0);
     const cal = [...onFA, ...up.filter(j => faPlan[j.orderNum])], planned = cal.filter(j => faPlan[j.orderNum]).length;
@@ -1727,7 +1764,7 @@ html[data-ui="new"].modal-open body{overflow:hidden}
     const table = `<section class="fa-plan"><h4>Plan the FA</h4><p class="mut">Set the day a job starts on the FA and the day you expect it to finish, then Save. It will show on every working day in between. The SOS due date does not change.${isEditor ? "" : " Only Internal Operations and admins can set these."}</p>
       <h5>On the FA now (${onFA.length})</h5>${onFA.length ? `<table class="ship-t fa-t">${th}<tbody>${onFA.sort(sortDue).map(rowOf).join("")}</tbody></table>` : `<p class="mut">Nothing is scanned to the FA right now.</p>`}
       <h5>Flexo jobs not at the press yet (${up.length})</h5>${up.length ? `<table class="ship-t fa-t">${th}<tbody>${up.sort(sortDue).map(rowOf).join("")}</tbody></table>` : `<p class="mut">No flexo jobs are waiting in order entry, on hold or in Ready for Press.</p>`}</section>`;
-    labEl.innerHTML = calHtml(cal, "FA Schedule", " ", head, faSpan) + table;
+    labEl.innerHTML = faCalHtml(cal, head) + table;
   }
   async function saveFaPlan(id, start, end) {
     if (!isEditor) return; if (!start || !end) { toast("Pick both a start date and an estimated completion date"); return; } if (end < start) { toast("The estimated completion can't be before the start date"); return; }
