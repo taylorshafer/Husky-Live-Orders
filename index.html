@@ -103,7 +103,7 @@ body:not(.lab) .lab-only,body.cust .lab-only,body.tv .lab-only{display:none!impo
 .lab-tag{font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:1px 7px;margin-left:6px;vertical-align:middle}
 .cal-over{border:1px dashed var(--late);border-radius:10px;padding:8px 10px;margin-bottom:10px;display:flex;gap:6px;flex-wrap:wrap;align-items:center} .cal-over>b{color:var(--late);margin-right:4px}
 .cal-over .cal-chip{width:auto;max-width:230px}
-.cal-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-top:1px solid var(--line);border-left:1px solid var(--line)}
 .cal-dow{padding:6px 8px;font-size:11.5px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--ink) 3%,transparent)}
 .cal-day{min-height:118px;padding:6px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:4px;min-width:0}
 .cal-grid.week .cal-day{min-height:420px}
@@ -176,9 +176,10 @@ html[data-ui="new"] .modal-card.fa-pop{width:min(860px,100%);height:auto;max-hei
 .fp-day.sel{background:color-mix(in srgb,var(--accent) 18%,var(--panel));border-color:var(--accent)} .fp-day.s,.fp-day.e{background:color-mix(in srgb,var(--accent) 34%,var(--panel))} .fp-day.after:not(.sel){color:var(--muted);background:repeating-linear-gradient(135deg,transparent 0 6px,color-mix(in srgb,var(--ink) 5%,transparent) 6px 12px)} .fp-day.after.sel{border-color:var(--late);background:color-mix(in srgb,var(--late) 14%,var(--panel))}
 .fp-warn{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px;padding:12px 14px;border-radius:10px;border:1px solid color-mix(in srgb,var(--late) 45%,transparent);background:color-mix(in srgb,var(--late) 8%,var(--panel));font-size:13px;line-height:1.45} .fp-warn>div{flex:1 1 320px}
 .fp-foot{display:flex;align-items:center;gap:8px;margin-top:14px;flex-wrap:wrap} .fset{display:grid;grid-template-columns:1fr 1fr;gap:12px} .fset label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--muted);font-weight:600} .fset span{font-weight:400;color:var(--ink)} .fset input{width:110px;font:inherit;padding:7px 9px;border:1px solid var(--line-strong);border-radius:8px;background:var(--panel);color:var(--ink)}
-.fa-cal{border-left:1px solid var(--line);border-top:1px solid var(--line)} .fa-dows{border:0}
+.fa-fit{display:flex;flex-direction:column;min-height:var(--labh,0px)} .fa-fit>.lab-bar{margin-bottom:8px} .fa-fit>.range-note{margin-bottom:8px!important}
+.fa-cal{border-left:1px solid var(--line);border-top:1px solid var(--line);flex:1 1 auto;display:flex;flex-direction:column} .fa-cal>.fa-week{flex:1 1 0} .fa-dows{border:0}
 .fa-dows{grid-template-columns:repeat(7,minmax(0,1fr))!important}
-.fa-week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-bottom:1px solid var(--line);row-gap:4px;padding-bottom:0;min-height:96px}
+.fa-week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-bottom:1px solid var(--line);row-gap:4px;padding-bottom:0;min-height:64px}
 .fa-col{border-right:1px solid var(--line);padding:5px 8px;font-size:12.5px;min-width:0} .fa-col.dim{background:color-mix(in srgb,var(--ink) 3%,transparent)} .fa-col.dim b{color:var(--muted);font-weight:500} .fa-col.today{box-shadow:inset 0 0 0 2px var(--accent)}
 .fa-bar{z-index:1;margin:0 5px;min-width:0;text-align:left;font:inherit;font-size:12.5px;line-height:1.3;padding:5px 9px;border-radius:7px;border:1px solid color-mix(in srgb,var(--accent) 45%,transparent);border-left:4px solid var(--accent);background:color-mix(in srgb,var(--accent) 16%,var(--panel));color:var(--ink);cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .fa-bar span{color:var(--muted);font-size:11.5px} .fa-bar:hover{filter:brightness(.97)}
@@ -1684,7 +1685,7 @@ html[data-ui="new"].modal-open body{overflow:hidden}
     return `<button type="button" class="cal-chip ${cls}${held ? " held" : ""}${s && s > j.dueDate ? " over" : ""}" draggable="${canSched()}" data-cal="${esc(j.orderNum)}" title="${esc(tip)}"><b>${esc(shortNum(j.orderNum))}</b> ${esc(j.customer)}${s ? `<span class="cal-due">due ${md(j.dueDate)}</span>` : ""}${wide ? `<span class="sub">${esc(j.location)} · ${money0(j.amount)}</span>` : ""}</button>`;
   }
   // Work week only: anything planned for a weekend shows on the Friday before.
-  const wk = iso => { const m = mon0(iso); return m > 4 ? isoAdd(iso, 4 - m) : iso; };
+  const wk = iso => iso; // the plant runs seven days, so weekend dates stay on their own day
   const feetOf = j => { const f = (j.details?.fields || []).find(x => /total feet/i.test(x.name || "")); const n = f ? parseFloat(String(f.value).replace(/,/g, "")) : NaN; if (!isFinite(n)) return 0; const q = (j.details?.lines || []).reduce((t, l) => t + (+l.qty || 0), 0); return q && n > q * 2 ? 0 : n; };
   const feetOdd = j => { const f = (j.details?.fields || []).find(x => /total feet/i.test(x.name || "")); return !!(f && parseFloat(String(f.value).replace(/,/g, "")) > 0 && !feetOf(j)); };
   const MACHINES = [
@@ -1702,15 +1703,15 @@ html[data-ui="new"].modal-open body{overflow:hidden}
     const today = todayISO(), week = calMode === "week"; let start, rows, title;
     if (week) { start = isoAdd(calAnchor, -mon0(calAnchor)); rows = 1; title = `Week of ${longDate(start).replace(/^\w+, /, "")}`; }
     else { const first = calAnchor.slice(0, 8) + "01", last = isoAdd(isoAdd(first, 32).slice(0, 8) + "01", -1);
-      start = mon0(first) > 4 ? isoAdd(first, 7 - mon0(first)) : isoAdd(first, -mon0(first)); rows = Math.floor((new Date(isoAdd(wk(last), -mon0(wk(last))) + "T12:00:00Z") - new Date(start + "T12:00:00Z")) / 6048e5) + 1;
+      start = isoAdd(first, -mon0(first)); rows = Math.floor(dayDiff(last, start) / 7) + 1;
       title = new Date(first + "T12:00:00Z").toLocaleDateString("en-US", { timeZone: "UTC", month: "long", year: "numeric" }); }
-    const end = isoAdd(start, rows * 7 - 3), by = {}, before = [];
+    const end = isoAdd(start, rows * 7 - 1), by = {}, before = [];
     for (const j of list) { if (!matchesSearch(j)) continue;
-      if (spanOf) { const [a, b] = spanOf(j); for (let d = a, n = 0; d <= b && n < 120; d = isoAdd(d, 1), n++) if (mon0(d) < 5 && d >= start && d <= end) (by[d] = by[d] || []).push(j); continue; }
+      if (spanOf) { const [a, b] = spanOf(j); for (let d = a, n = 0; d <= b && n < 120; d = isoAdd(d, 1), n++) if (d >= start && d <= end) (by[d] = by[d] || []).push(j); continue; }
       const d = wk(planDate(j)); if (d < start) { if (d < today) before.push(j); } else if (d <= end) (by[d] = by[d] || []).push(j); }
     const counts = Object.values(by).map(a => a.length).sort((a, b) => a - b), median = counts.length ? counts[Math.floor(counts.length / 2)] : 0;
-    let cells = ["Mon","Tue","Wed","Thu","Fri"].map(d => `<div class="cal-dow">${d}</div>`).join("");
-    for (let r = 0; r < rows; r++) for (let i = 0; i < 5; i++) {
+    let cells = ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].map(d => `<div class="cal-dow">${d}</div>`).join("");
+    for (let r = 0; r < rows; r++) for (let i = 0; i < 7; i++) {
       const d = isoAdd(start, r * 7 + i), a = (by[d] || []).sort((x, y) => (x.dueDate < y.dueDate ? -1 : x.dueDate > y.dueDate ? 1 : x.orderNum.localeCompare(y.orderNum))), cap = week ? 99 : 5;
       const sum = a.reduce((t, j) => t + (+j.amount || 0), 0), heavy = a.length >= 4 && a.length >= median * 2;
       cells += `<div class="cal-day${d === today ? " today" : ""}${!week && d.slice(0, 7) !== calAnchor.slice(0, 7) ? " dim" : ""}" data-day="${d}">
@@ -1766,14 +1767,17 @@ html[data-ui="new"].modal-open body{overflow:hidden}
         const what = p ? `Planned ${md(it.a)}${it.b !== it.a ? ` to ${md(it.b)}` : ""}` : `On press since ${md(it.a)}, not planned`, due = j.dueDate ? (lateEnd ? `ends after due ${md(j.dueDate)}` : `due ${md(j.dueDate)}`) : "";
         const tip = `${j.orderNum} · ${j.customer} · ${what} · now at ${j.location}${due ? ` · ${due}` : ""}${feet ? ` · ${Math.round(feet).toLocaleString("en-US")} ft` : ""} · ${money(j.amount)}`;
         return `<button type="button" class="fa-bar${cls}${p ? "" : " unplanned"}${it.a < ws ? " cl" : ""}${it.b > we ? " cr" : ""}" style="grid-column:${it.c0 + 1}/${it.c1 + 2};grid-row:${it.lane + 2}" ${isEditor ? "data-fa-edit" : "data-cal"}="${esc(j.orderNum)}" title="${esc(tip)}${isEditor ? " · click to change the schedule" : ""}"><b>${esc(shortNum(j.orderNum))}</b> ${esc(j.customer)}<span> · ${esc(what)}${due ? ` · ${esc(due)}` : ""}${p && j.location !== FA_LOC ? ` · now ${esc(j.location.toLowerCase())}` : ""}</span></button>`; }).join("");
-      body += `<div class="fa-week${week ? " week" : ""}" style="grid-template-rows:26px repeat(${Math.max(lanes.length, 1)},auto) minmax(${week ? 200 : 26}px,1fr)">${cols}${bars}</div>`;
+      body += `<div class="fa-week${week ? " week" : ""}" style="grid-template-rows:26px repeat(${Math.max(lanes.length, 1)},auto) minmax(${week ? 120 : 6}px,1fr)">${cols}${bars}</div>`;
     }
-    return `<div class="lab-bar"><h3>FA Schedule · ${esc(title)}</h3>
+    return `<div class="fa-fit"><div class="lab-bar"><h3>FA Schedule · ${esc(title)}</h3>
         <button type="button" class="btn" data-cal-nav="-1" aria-label="Previous">‹</button><button type="button" class="btn" data-cal-nav="0">Today</button><button type="button" class="btn" data-cal-nav="1" aria-label="Next">›</button>
         <div class="seg"><button type="button" data-cal-mode="month" aria-pressed="${!week}">Month</button><button type="button" data-cal-mode="week" aria-pressed="${week}">Week</button></div>
         <span class="spacer"></span><span class="hint"><span class="fa-key"></span>Planned <span class="fa-key unplanned"></span>Not planned <span class="fa-key late"></span>Late or ends after due</span></div>
-      ${head}<div class="fa-cal">${body}</div>`;
+      ${head}<div class="fa-cal">${body}</div></div>`;
   }
+  // Size the FA calendar block (heading, key and month grid) to the visible height of the panel, so a whole month shows without scrolling inside it.
+  function faFit() { const h = labEl.clientHeight - 30; if (h > 200) labEl.style.setProperty("--labh", h + "px"); }
+  window.addEventListener("resize", () => { if (view === "fa") faFit(); });
   function renderFA() {
     const t = todayISO(), onFA = jobs.filter(j => j.location === FA_LOC && !j.closedAt), up = jobs.filter(faUpcoming), late = onFA.filter(j => j.dueDate && j.dueDate < t).length, feet = onFA.reduce((x, j) => x + (feetOf(j) || 0), 0);
     const cal = [...onFA, ...up.filter(j => faPlan[j.orderNum])], planned = cal.filter(j => faPlan[j.orderNum]).length;
@@ -1789,7 +1793,7 @@ html[data-ui="new"].modal-open body{overflow:hidden}
     const need = faNeeds(), est = j => { const e = faEst(j); return e.ok ? hm(e.min) : `<span class="mut" title="No footage in SOS, so this is make ready only">${hm(e.min)} *</span>`; };
     const needHtml = `<section class="fa-need"><div class="fa-need-h"><h4>Needs scheduling <span class="mut">(${need.length})</span></h4><span class="spacer"></span>${isEditor && need.length ? `<button type="button" class="btn" data-fa-suggest>Suggest a schedule</button>` : ""}${isAdmin ? `<button type="button" class="btn quiet" data-fa-settings>Press settings</button>` : ""}</div>
       ${need.length ? `<div class="fa-need-s"><table class="ship-t fa-t"><thead><tr><th>Job</th><th>Customer</th><th>Now at</th><th>Due</th><th class="r">Feet</th><th class="r">Est. press time</th><th></th></tr></thead><tbody>${need.map(j => { const c = classify(j), f = feetOf(j), id = esc(j.orderNum); return `<tr><td><button type="button" class="linkish" data-cal="${id}"><b>${esc(shortNum(j.orderNum))}</b></button></td><td>${esc(j.customer)}</td><td>${esc(j.location)}</td><td><span class="pill ${pillCls(c)}">${md(j.dueDate)}</span></td><td class="r num">${f ? Math.round(f).toLocaleString("en-US") : ""}</td><td class="r num">${est(j)}</td><td class="fa-act">${isEditor ? `<button type="button" class="btn" data-fa-edit="${id}">Schedule</button>` : ""}</td></tr>`; }).join("")}</tbody></table></div>` : `<p class="mut" style="margin:4px 0 0">Every job on the FA and every flexo job waiting for it has a planned run.</p>`}</section>`;
-    labEl.innerHTML = needHtml + faCalHtml(cal, head) + table;
+    faFit(); labEl.innerHTML = needHtml + faCalHtml(cal, head) + table;
   }
   // Scheduler popup for one job: pick the days on a small calendar. Days after the SOS due date are blocked unless the job is already past due.
   function openFaPop(id) { const p = faPlan[id], t = todayISO(), a = p?.start_date || t; faEdit = { id, start: p?.start_date || "", end: p?.end_date || "", anchor: isoAdd(a < t ? a : t, -mon0(a < t ? a : t)) }; faSug = null; renderFaPop(); }
@@ -1850,7 +1854,7 @@ html[data-ui="new"].modal-open body{overflow:hidden}
   // The slice of a machine's jobs planned inside the week or month the schedule is showing
   function machPeriod(m) {
     const week = calMode === "week", today = todayISO(), ws = isoAdd(calAnchor, -mon0(calAnchor)), mo = calAnchor.slice(0, 7);
-    const list = machJobs(m).filter(j => { const d = wk(planDate(j)); return week ? d >= ws && d <= isoAdd(ws, 4) : d.slice(0, 7) === mo; });
+    const list = machJobs(m).filter(j => { const d = wk(planDate(j)); return week ? d >= ws && d <= isoAdd(ws, 6) : d.slice(0, 7) === mo; });
     const label = week ? (ws === isoAdd(today, -mon0(today)) ? "this week" : `week of ${md(ws)}`) : `in ${new Date(mo + "-01T12:00:00Z").toLocaleDateString("en-US", { timeZone: "UTC", month: "long" })}`;
     return { list, label };
   }
