@@ -162,7 +162,9 @@ body.labview:not([data-view="ship"]) #csvBtn{display:none}
 .ship-h{margin:14px 0 6px;font-size:14px;font-weight:650} .ship-h .mut{font-weight:400;margin-left:6px} .ship-ready{margin-bottom:6px}
 .rep-card .ship-t th{position:static}
 .kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-bottom:14px}
-.shiprdy{background:color-mix(in srgb,var(--accent) 6%,var(--panel));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 22%,transparent);border-radius:11px;padding:12px 14px;margin:0 0 16px} .shiprdy-h{font-size:12px;color:var(--muted);margin-bottom:6px;display:flex;gap:10px;align-items:center} .shiprdy-h b{color:var(--ink);font-size:13px} .shiprdy pre{margin:0;font:inherit;white-space:pre-wrap;word-break:break-word} .shiprdy textarea{width:100%;min-height:74px;resize:vertical;font:inherit;padding:8px 10px;border:1px solid var(--line-strong);border-radius:9px;background:var(--panel);color:var(--ink)} .shiprdy .row{display:flex;gap:10px;align-items:center;margin-top:8px}
+.shiprdy{background:color-mix(in srgb,var(--accent) 6%,var(--panel));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 22%,transparent);border-radius:11px;padding:12px 14px;margin:0 0 16px} .shiprdy-h{font-size:12px;color:var(--muted);margin-bottom:6px;display:flex;gap:10px;align-items:center} .shiprdy-h b{color:var(--ink);font-size:13px;white-space:nowrap} .shiprdy-h span{min-width:0}
+.sr-box{display:grid;grid-template-columns:54px repeat(3,minmax(0,1fr)) auto;gap:10px;align-items:end;padding:10px 0;border-top:1px solid var(--line)} .sr-box:first-of-type{border-top:0;padding-top:2px} .sr-n{font-weight:650;font-size:13px;padding-bottom:9px} .shiprdy label{display:flex;flex-direction:column;gap:4px;font-size:11.5px;color:var(--muted);font-weight:600} .shiprdy input[type=text]{font:inherit;font-weight:400;padding:8px 10px;border:1px solid var(--line-strong);border-radius:9px;background:var(--panel);color:var(--ink);min-width:0;width:100%} .sr-act{display:flex;gap:6px;padding-bottom:2px} .sr-c{margin-top:12px} .sr-c textarea{font-weight:400;min-height:58px} [data-sr-add]{margin-top:6px}
+@media (max-width:900px){.sr-box{grid-template-columns:1fr 1fr} .sr-n{grid-column:1/-1;padding:0} .sr-act{grid-column:1/-1}} .shiprdy pre{margin:0;font:inherit;white-space:pre-wrap;word-break:break-word} .shiprdy textarea{width:100%;min-height:74px;resize:vertical;font:inherit;padding:8px 10px;border:1px solid var(--line-strong);border-radius:9px;background:var(--panel);color:var(--ink)} .shiprdy .row{display:flex;gap:10px;align-items:center;margin-top:8px}
 .rel-t{width:100%;border-collapse:collapse;margin:0 0 16px} .rel-t th{text-align:left;font-size:11.5px;color:var(--muted);font-weight:600;padding:6px 8px;border-bottom:1px solid var(--line)} .rel-t td{padding:8px;border-bottom:1px solid var(--line);font-size:13px;vertical-align:top} .rel-t .st{font-weight:600}
 .fa-span{display:block;font-size:11px;color:var(--muted);font-weight:400}
 .sales{border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:16px;background:var(--panel)} .sales h4{margin:0 0 2px;font-size:16px;font-weight:650} .sales h5{margin:16px 0 6px;font-size:13.5px;font-weight:650} .sales .kpis{margin:12px 0 4px} .sales-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px} .sales .ship-t th{position:static} .sales .scroll{max-height:340px;overflow:auto;border:1px solid var(--line);border-radius:10px} .sales .gap-pos{color:var(--late,#b42318);font-weight:600} .sales .tag-est{font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:0 6px;margin-left:6px}
@@ -1149,19 +1151,32 @@ html[data-ui="new"].modal-open body{overflow:hidden}
     return `<div class="od-ship${isDropShip(j) ? " drop" : ""}"><div class="od-ship-h"><span>Ship to</span>${isDropShip(j) ? `<span class="drop-tag">Drop ship</span>` : ""}</div><address>${rows.map((r, i) => `<span${i === 0 ? ' class="co"' : ""}>${esc(r)}</span>`).join("")}</address></div>`; }
   // "Shipping ready": dims and weights the plant enters for orders of customers that have a portal login. Staff edit it, the customer reads it.
   function shipReadyHtml(j) {
-    if (cust) { const r = j.shipReady; return r && r.body ? `<div class="shiprdy"><div class="shiprdy-h"><b>Shipping ready</b><span>Dimensions and weights from Husky${r.at ? ` · updated ${esc(stamp(r.at))}` : ""}</span></div><pre>${esc(r.body)}</pre></div>` : ""; }
+    const boxT = (boxes) => boxes.length ? `<table class="rel-t" style="margin:0 0 8px"><thead><tr><th>Box</th><th>Dimensions</th><th>Weight</th><th>Pallet and carton count</th></tr></thead><tbody>${boxes.map((b, i) => `<tr><td><b>${i + 1}</b></td><td>${esc(b.dims || "")}</td><td>${esc(b.weight || "")}</td><td>${esc(b.count || "")}</td></tr>`).join("")}</tbody></table>` : "";
+    const view = (r, sub) => { const bx = Array.isArray(r?.boxes) ? r.boxes : []; return r && (bx.length || r.body) ? `<div class="shiprdy"><div class="shiprdy-h"><b>Shipping ready</b><span>${sub}</span></div>${boxT(bx)}${r.body ? `<pre>${esc(r.body)}</pre>` : ""}</div>` : ""; };
+    if (cust) return view(j.shipReady, `Dimensions and weights from Husky${j.shipReady?.at ? ` · updated ${esc(stamp(j.shipReady.at))}` : ""}`);
     if (!portalNames.has(j.customer)) return "";
-    const r = shipReady[j.orderNum], id = esc(j.orderNum), val = shipDrafts[j.orderNum] ?? r?.body ?? "", meta = r && r.updated_at ? `Last saved by ${esc(r.updated_by || "")} · ${esc(stamp(r.updated_at))}` : "Not filled in yet";
-    if (!isEditor) return r && r.body ? `<div class="shiprdy"><div class="shiprdy-h"><b>Shipping ready</b><span>The customer sees this · ${meta}</span></div><pre>${esc(r.body)}</pre></div>` : "";
-    return `<div class="shiprdy"><div class="shiprdy-h"><b>Shipping ready</b><span>Dimensions, weights, and pallet or carton count. ${esc(j.customer)} sees this on their board. It is separate from the notes.</span></div>
-      <textarea data-shiprdy aria-label="Shipping ready" placeholder="Example: 2 pallets, 48 x 40 x 36 in, 410 lb each">${esc(val)}</textarea>
-      <div class="row"><button type="button" class="btn" data-shiprdy-save>Save</button><span class="pin-help" style="margin:0">${meta}</span></div></div>`;
+    const r = shipReady[j.orderNum], meta = r && r.updated_at ? `Last saved by ${esc(r.updated_by || "")} · ${esc(stamp(r.updated_at))}` : "Not filled in yet";
+    if (!isEditor) return view(r, `The customer sees this · ${meta}`);
+    const d = shipDraft(j.orderNum), dirty = !!shipDrafts[j.orderNum];
+    return `<div class="shiprdy"><div class="shiprdy-h"><b>Shipping ready</b><span>${esc(j.customer)} sees this on their board. It is separate from the notes.</span></div>
+      ${d.boxes.map((b, i) => `<div class="sr-box" data-sr-box="${i}"><div class="sr-n">Box ${i + 1}</div>
+        <label>Dimensions<input type="text" data-sr="dims" value="${esc(b.dims || "")}" placeholder="48 x 40 x 36 in"></label>
+        <label>Weight<input type="text" data-sr="weight" value="${esc(b.weight || "")}" placeholder="410 lb"></label>
+        <label>Pallet and carton count<input type="text" data-sr="count" value="${esc(b.count || "")}" placeholder="1 pallet, 12 cartons"></label>
+        <div class="sr-act"><button type="button" class="btn quiet" data-sr-dup title="Add another box with these same details">Duplicate</button><button type="button" class="btn quiet" data-sr-del title="Remove this box">Remove</button></div></div>`).join("")}
+      <button type="button" class="btn quiet" data-sr-add>+ Add ${d.boxes.length ? "another " : "a "}box</button>
+      <label class="sr-c">Comments<textarea data-sr-body aria-label="Shipping comments" placeholder="Anything else they need to know to schedule the shipment">${esc(d.body || "")}</textarea></label>
+      <div class="row"><button type="button" class="btn" data-shiprdy-save>Save</button><span class="pin-help" style="margin:0">${dirty ? "You have changes that are not saved yet" : meta}</span></div></div>`;
   }
-  async function saveShipReady(id, body) {
-    if (!isEditor) return; const row = { order_num: id, body: String(body || "").trim(), updated_by: me, updated_at: new Date().toISOString() };
+  // Working copy of an order's shipping details while it is being edited; boxes are copied so editing one never changes another.
+  function shipDraft(id, make) { if (shipDrafts[id]) return shipDrafts[id]; const r = shipReady[id], d = { boxes: (Array.isArray(r?.boxes) ? r.boxes : []).map(b => ({ dims: b.dims || "", weight: b.weight || "", count: b.count || "" })), body: r?.body || "" }; if (make) shipDrafts[id] = d; return d; }
+  async function saveShipReady(id) {
+    if (!isEditor) return; const d = shipDraft(id), clean = v => String(v || "").trim();
+    const boxes = d.boxes.map(b => ({ dims: clean(b.dims), weight: clean(b.weight), count: clean(b.count) })).filter(b => b.dims || b.weight || b.count);
+    const row = { order_num: id, boxes, body: clean(d.body), updated_by: me, updated_at: new Date().toISOString() };
     const { error } = await sb.from("hotlist_ship_ready").upsert(row);
     if (error) { toast("Couldn't save the shipping details"); return; }
-    shipReady[id] = row; delete shipDrafts[id]; toast(row.body ? `Shipping details saved for ${shortNum(id)}` : `Shipping details cleared for ${shortNum(id)}`); renderRows();
+    shipReady[id] = row; delete shipDrafts[id]; toast(boxes.length || row.body ? `Shipping details saved for ${shortNum(id)}` : `Shipping details cleared for ${shortNum(id)}`); renderRows();
   }
   // Every shipment (release) on the order with its own ship-to and tracking. Sent only with the customer view.
   function releasesHtml(j) {
@@ -1520,7 +1535,7 @@ html[data-ui="new"].modal-open body{overflow:hidden}
     { const live = new Set([...jobs, ...closedJobs].map(x => x.orderNum)); let changed = false; for (const k of Object.keys(drafts)) if (!live.has(k)) { delete drafts[k]; changed = true; } if (changed) saveDrafts(); }
     const nn = {}; for (const r of n.data) nn[r.order_num] = { owner: r.owner || "", shippedPending: !!r.shipped_pending, pinned: !!r.pinned, notes: r.notes || [] }; notes = nn;
     meta = m.data ? m.data.value : null;
-    if (!cust && portalNames.size) { try { const { data: sr } = await sb.from("hotlist_ship_ready").select("order_num,body,updated_by,updated_at"); shipReady = {}; for (const r of sr || []) shipReady[r.order_num] = r; } catch {} }
+    if (!cust && portalNames.size) { try { const { data: sr } = await sb.from("hotlist_ship_ready").select("order_num,body,boxes,updated_by,updated_at"); shipReady = {}; for (const r of sr || []) shipReady[r.order_num] = r; } catch {} }
     if (lab) { const { data: sc } = await sb.from("hotlist_schedule").select("order_num,sched_date"); sched = {}; for (const r of sc || []) sched[r.order_num] = r.sched_date; }
     render(); if (manual) toast("Board refreshed");
   }
@@ -2009,8 +2024,13 @@ html[data-ui="new"].modal-open body{overflow:hidden}
   labEl.addEventListener("dragover", e => { const d = e.target.closest("[data-day]"); if (!d) return; e.preventDefault(); for (const x of labEl.querySelectorAll(".cal-day.drop")) if (x !== d) x.classList.remove("drop"); d.classList.add("drop"); });
   labEl.addEventListener("dragleave", e => { if (!labEl.contains(e.relatedTarget)) for (const x of labEl.querySelectorAll(".cal-day.drop")) x.classList.remove("drop"); });
   labEl.addEventListener("drop", e => { const d = e.target.closest("[data-day]"); if (!d) return; e.preventDefault(); const id = e.dataTransfer.getData("text/plain"); if (id) setSched(id, d.dataset.day); });
-  onDetail("input", e => { const t = e.target.closest("[data-shiprdy]"); if (t) shipDrafts[t.closest("[data-for]").dataset.for] = t.value; });
-  onDetail("click", e => { const b = e.target.closest("[data-shiprdy-save]"); if (!b) return; const box = b.closest("[data-for]"); saveShipReady(box.dataset.for, box.querySelector("[data-shiprdy]").value); });
+  onDetail("input", e => { const t = e.target.closest("[data-sr],[data-sr-body]"); if (!t) return; const d = shipDraft(t.closest("[data-for]").dataset.for, true);
+    if (t.matches("[data-sr-body]")) d.body = t.value; else { const b = d.boxes[+t.closest("[data-sr-box]").dataset.srBox]; if (b) b[t.dataset.sr] = t.value; } });
+  onDetail("click", e => { const b = e.target.closest("[data-shiprdy-save],[data-sr-add],[data-sr-dup],[data-sr-del]"); if (!b) return; const id = b.closest("[data-for]").dataset.for;
+    if (b.matches("[data-shiprdy-save]")) { saveShipReady(id); return; }
+    const d = shipDraft(id, true), i = b.closest("[data-sr-box]") ? +b.closest("[data-sr-box]").dataset.srBox : -1;
+    if (b.matches("[data-sr-add]")) d.boxes.push({ dims: "", weight: "", count: "" }); else if (b.matches("[data-sr-dup]")) d.boxes.splice(i + 1, 0, { ...d.boxes[i] }); else d.boxes.splice(i, 1);
+    renderRows(); });
   onDetail("click", e => { const b = e.target.closest("[data-sched-save],[data-sched-clear]"); if (!b) return; const box = b.closest("[data-for]"); setSched(box.dataset.for, b.matches("[data-sched-clear]") ? "" : box.querySelector("[data-sched]").value); });
   // ---------- Account: your login, password, and who can do what ----------
   const ROLES = {
