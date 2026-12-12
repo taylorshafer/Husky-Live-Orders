@@ -901,6 +901,7 @@ html[data-ui="new"].modal-open body{overflow:hidden}
     const t = dayNum(todayISO()), d = dayNum(j.dueDate), n = notes[j.orderNum] || {};
     if (n.pinned) { j = { ...j, stage: "production", closedAt: null }; }
     if (j.closedAt) { // history: how did it land against its due date?
+      if (j.details?.backfill && j.details.closedFrom && j.details.closedFrom !== "shipment") return { cls: "closed", extra: "", label: "Closed in SOS · no ship date on record", daysLate: 0, delta: d - t };
       const c = dayNum(fmtET.format(new Date(j.closedAt))), diff = c - d;
       const how = diff > 0 ? `${diff} day${diff === 1 ? "" : "s"} late` : diff < 0 ? `${-diff} day${diff === -1 ? "" : "s"} early` : "on time";
       return { cls: "closed", extra: diff > 0 ? "late" : "", label: `Closed ${md(fmtET.format(new Date(j.closedAt)))} · ${how}`, daysLate: Math.max(0, diff), delta: d - t };
@@ -1536,6 +1537,12 @@ html[data-ui="new"].modal-open body{overflow:hidden}
 
   // ---------- data ----------
   const rowToJob = r => ({ orderNum: r.order_num, customer: r.customer, rep: r.rep, orderDate: r.order_date, dueDate: r.due_date, amount: Number(r.amount), location: r.location, isReceipt: !!r.is_receipt, stage: r.location === "READY TO SHIP" && (!r.stage || r.stage === "production") ? "ready" : (r.stage || "production"), closedAt: r.closed_at || null, locationSince: r.location_since || null, customerPO: r.customer_po || "", details: r.details || null, shipReady: r.shipReady || null, releases: Array.isArray(r.releases) ? r.releases : null });
+  const extraJobs = new Map(); // older orders opened from Shipping or Reports; the board only loads the newest closed orders up front
+  async function openOrder(id) {
+    const has = () => [...jobs, ...closedJobs].some(x => x.orderNum === id);
+    if (!has() && !cust) { try { const { data } = await sb.from("hotlist_jobs").select("*").eq("order_num", id).maybeSingle(); if (data && data.due_date) { const j = rowToJob(data); extraJobs.set(id, j); (j.closedAt ? closedJobs : jobs).push(j); } } catch {} }
+    if (has()) { openJob = id; renderRows(); } else toast(`Order ${id} can't be opened here (not in the board's saved history, or no due date in SOS)`);
+  }
   async function loadAll(manual) {
     if (cust) { // customer boards come from one server function that only ever returns that customer's orders
       const { data, error } = await sb.rpc("hotlist_customer_board", { p_key: cust.key });
@@ -1555,6 +1562,7 @@ html[data-ui="new"].modal-open body{overflow:hidden}
     feedOk = true;
     jobs = j.data.filter(r => r.due_date).map(rowToJob).filter(x => !x.closedAt);
     closedJobs = h.data.filter(r => r.due_date).map(rowToJob);
+    for (const [k, x] of extraJobs) if (!jobs.some(y => y.orderNum === k) && !closedJobs.some(y => y.orderNum === k)) closedJobs.push(x);
     { const live = new Set([...jobs, ...closedJobs].map(x => x.orderNum)); let changed = false; for (const k of Object.keys(drafts)) if (!live.has(k)) { delete drafts[k]; changed = true; } if (changed) saveDrafts(); }
     const nn = {}; for (const r of n.data) nn[r.order_num] = { owner: r.owner || "", shippedPending: !!r.shipped_pending, pinned: !!r.pinned, notes: r.notes || [] }; notes = nn;
     meta = m.data ? m.data.value : null;
@@ -1949,7 +1957,7 @@ html[data-ui="new"].modal-open body{overflow:hidden}
     else if (e.target.closest("[data-fp-save]")) { const { id, start, end } = faEdit; if (start) saveFaPlan(id, start, end || start).then(() => { if (faPlan[id] && faPlan[id].start_date === start) { faEdit = null; closePop(); } }); }
     else if (e.target.closest("[data-fp-clear]")) { const id = faEdit.id; faEdit = null; closePop(); clearFaPlan(id); }
   });
-  pop.addEventListener("click", e => { const r = e.target.closest("[data-pop-job]"); if (r) { const id = r.dataset.popJob; closePop(); openJob = id; renderRows(); return; } if ((e.target === pop && pop._down) || e.target.closest("[data-pop-close]")) closePop(); });
+  pop.addEventListener("click", e => { const r = e.target.closest("[data-pop-job]"); if (r) { const id = r.dataset.popJob; closePop(); openOrder(id); return; } if ((e.target === pop && pop._down) || e.target.closest("[data-pop-close]")) closePop(); });
   document.addEventListener("keydown", e => { if (e.key === "Escape" && !pop.hidden) { e.stopPropagation(); closePop(); } }, true);
   // ---------- Lab: reports ----------
   const dayDiff = (a, b) => Math.round((new Date(a + "T12:00:00Z") - new Date(b + "T12:00:00Z")) / 864e5);
@@ -2167,7 +2175,7 @@ html[data-ui="new"].modal-open body{overflow:hidden}
     { const fe = e.target.closest("[data-fa-edit]"); if (fe) { openFaPop(fe.dataset.faEdit); return; } if (e.target.closest("[data-fa-suggest]")) { openFaSuggest(); return; } if (e.target.closest("[data-fa-settings]")) { openFaSettings(); return; } }
     { const fb = e.target.closest("[data-fa-save],[data-fa-clear]"); if (fb) { const tr = fb.closest("[data-fa-row]"), id = tr.dataset.faRow; if (fb.matches("[data-fa-clear]")) clearFaPlan(id); else saveFaPlan(id, tr.querySelector('[data-fa="start"]').value, tr.querySelector('[data-fa="end"]').value); return; } }
     { const it = e.target.closest(".rep-card [data-item]"); if (it) { const t = it.closest(".rep-card").querySelector("[data-rep]"); if (t) { openRep(t.dataset.rep, it.dataset.item); return; } } }
-    { const sc = e.target.closest("[data-sales-csv]"); if (sc) { salesExport(sc.dataset.salesCsv); return; } const sj = e.target.closest(".sales [data-pop-job]"); if (sj) { openJob = sj.dataset.popJob; renderRows(); return; } }
+    { const sc = e.target.closest("[data-sales-csv]"); if (sc) { salesExport(sc.dataset.salesCsv); return; } const sj = e.target.closest(".sales [data-pop-job]"); if (sj) { openOrder(sj.dataset.popJob); return; } }
     const nav = e.target.closest("[data-cal-nav]"), mode = e.target.closest("[data-cal-mode]"), more = e.target.closest("[data-week]"), chip = e.target.closest("[data-cal]");
     if (nav) { const n = +nav.dataset.calNav; calAnchor = !n ? todayISO() : calMode === "week" ? isoAdd(calAnchor, 7 * n) : isoAdd(calAnchor.slice(0, 8) + "15", 30 * n); renderLab(); }
     else if (mode) { calMode = mode.dataset.calMode; renderLab(); }
@@ -2178,7 +2186,7 @@ html[data-ui="new"].modal-open body{overflow:hidden}
     else if (e.target.closest("[data-drill]")) openDrill(e.target.closest("[data-drill]").dataset.drill);
     else if (e.target.closest("[data-mach]")) { machSel = e.target.closest("[data-mach]").dataset.mach; renderLab(); }
     else if (chip) { openJob = chip.dataset.cal; renderRows(); }
-    else if (e.target.closest("[data-ship-order]")) { const id = e.target.closest("[data-ship-order]").dataset.shipOrder; if ([...jobs, ...closedJobs].some(x => x.orderNum === id)) { openJob = id; renderRows(); } else toast(`Order ${id} is older than the board's saved history`); }
+    else if (e.target.closest("[data-ship-order]")) { openOrder(e.target.closest("[data-ship-order]").dataset.shipOrder); }
   });
   labEl.addEventListener("change", e => { const mz = e.target.closest("[data-mat-zero]"); if (mz) { matZero = mz.checked; renderMat(); return; } const mc = e.target.closest("[data-mat-cat]"); if (mc) { matCat = mc.value; renderMat(); return; } const s = e.target.closest("[data-ship-days]"); if (s) { shipDays = +s.value || 90; ships = null; renderLab(); } });
   labEl.addEventListener("dragstart", e => { const c = e.target.closest("[data-cal]"); if (!c) return; e.dataTransfer.setData("text/plain", c.dataset.cal); e.dataTransfer.effectAllowed = "move"; });
