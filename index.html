@@ -162,6 +162,9 @@ body.labview:not([data-view="ship"]) #csvBtn{display:none}
 .ship-h{margin:14px 0 6px;font-size:14px;font-weight:650} .ship-h .mut{font-weight:400;margin-left:6px} .ship-ready{margin-bottom:6px}
 .rep-card .ship-t th{position:static}
 .kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-bottom:14px}
+.shiprdy{background:color-mix(in srgb,var(--accent) 6%,var(--panel));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 22%,transparent);border-radius:11px;padding:12px 14px;margin:0 0 16px} .shiprdy-h{font-size:12px;color:var(--muted);margin-bottom:6px;display:flex;gap:10px;align-items:center} .shiprdy-h b{color:var(--ink);font-size:13px} .shiprdy pre{margin:0;font:inherit;white-space:pre-wrap;word-break:break-word} .shiprdy textarea{width:100%;min-height:74px;resize:vertical;font:inherit;padding:8px 10px;border:1px solid var(--line-strong);border-radius:9px;background:var(--panel);color:var(--ink)} .shiprdy .row{display:flex;gap:10px;align-items:center;margin-top:8px}
+.rel-t{width:100%;border-collapse:collapse;margin:0 0 16px} .rel-t th{text-align:left;font-size:11.5px;color:var(--muted);font-weight:600;padding:6px 8px;border-bottom:1px solid var(--line)} .rel-t td{padding:8px;border-bottom:1px solid var(--line);font-size:13px;vertical-align:top} .rel-t .st{font-weight:600}
+.fa-span{display:block;font-size:11px;color:var(--muted);font-weight:400}
 .sales{border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:16px;background:var(--panel)} .sales h4{margin:0 0 2px;font-size:16px;font-weight:650} .sales h5{margin:16px 0 6px;font-size:13.5px;font-weight:650} .sales .kpis{margin:12px 0 4px} .sales-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px} .sales .ship-t th{position:static} .sales .scroll{max-height:340px;overflow:auto;border:1px solid var(--line);border-radius:10px} .sales .gap-pos{color:var(--late,#b42318);font-weight:600} .sales .tag-est{font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:0 6px;margin-left:6px}
 @media (max-width:1000px){.sales-two{grid-template-columns:1fr}}
 .kpis>div{background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 7%,var(--panel)),var(--panel));border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:4px}
@@ -713,6 +716,7 @@ html[data-ui="new"].modal-open body{overflow:hidden}
     <button type="button" data-view="tv" aria-pressed="false">TV mode</button>
     <button type="button" class="lab-only" data-view="cal" aria-pressed="false">Calendar</button>
     <button type="button" class="lab-only" data-view="mach" aria-pressed="false">Machines</button>
+    <button type="button" class="lab-only" data-view="fa" aria-pressed="false">FA Schedule</button>
     <button type="button" class="lab-only" data-view="mat" aria-pressed="false">Materials</button>
     <button type="button" class="lab-only" data-view="ship" aria-pressed="false">Shipping</button>
     <button type="button" class="lab-only admin-only" data-view="rep" aria-pressed="false">Reports</button>
@@ -844,7 +848,7 @@ html[data-ui="new"].modal-open body{overflow:hidden}
   function saveDrafts() { try { localStorage.setItem("hotlist.drafts", JSON.stringify(drafts)); } catch {} }
   let groupBy = "location", statusFilter = "all", locFilter = "", search = "";
   let sortKey = "dueDate", sortDir = 1;
-  let cust = null, custList = []; const AS_Q = new URLSearchParams(location.search).get("as"); // customer view: {key,name,preview}
+  let cust = null, custList = [], shipReady = {}, portalNames = new Set(); const shipDrafts = {}; const AS_Q = new URLSearchParams(location.search).get("as"); // customer view: {key,name,preview}
   let me = "", session = null, feedOk = true, isEditor = false, isAdmin = false, dueSaving = null, locSaving = null, sosLocs = null; const dueDrafts = {}, locDrafts = {};
   let tvTimer = null, pollTimer = null, channel = null;
   try {
@@ -1143,14 +1147,36 @@ html[data-ui="new"].modal-open body{overflow:hidden}
   function shipBox(j) { const s = j.details?.ship; if (!s || !(s.company || s.lines?.length || s.cityLine)) return "";
     const rows = [s.company, s.contact && s.contact !== s.company ? s.contact : "", ...(s.lines || []), s.cityLine, s.country && !/^(us|usa|united states)$/i.test(s.country) ? s.country : "", s.phone].filter(Boolean);
     return `<div class="od-ship${isDropShip(j) ? " drop" : ""}"><div class="od-ship-h"><span>Ship to</span>${isDropShip(j) ? `<span class="drop-tag">Drop ship</span>` : ""}</div><address>${rows.map((r, i) => `<span${i === 0 ? ' class="co"' : ""}>${esc(r)}</span>`).join("")}</address></div>`; }
+  // "Shipping ready": dims and weights the plant enters for orders of customers that have a portal login. Staff edit it, the customer reads it.
+  function shipReadyHtml(j) {
+    if (cust) { const r = j.shipReady; return r && r.body ? `<div class="shiprdy"><div class="shiprdy-h"><b>Shipping ready</b><span>Dimensions and weights from Husky${r.at ? ` · updated ${esc(stamp(r.at))}` : ""}</span></div><pre>${esc(r.body)}</pre></div>` : ""; }
+    if (!portalNames.has(j.customer)) return "";
+    const r = shipReady[j.orderNum], id = esc(j.orderNum), val = shipDrafts[j.orderNum] ?? r?.body ?? "", meta = r && r.updated_at ? `Last saved by ${esc(r.updated_by || "")} · ${esc(stamp(r.updated_at))}` : "Not filled in yet";
+    if (!isEditor) return r && r.body ? `<div class="shiprdy"><div class="shiprdy-h"><b>Shipping ready</b><span>The customer sees this · ${meta}</span></div><pre>${esc(r.body)}</pre></div>` : "";
+    return `<div class="shiprdy"><div class="shiprdy-h"><b>Shipping ready</b><span>Dimensions, weights, and pallet or carton count. ${esc(j.customer)} sees this on their board. It is separate from the notes.</span></div>
+      <textarea data-shiprdy aria-label="Shipping ready" placeholder="Example: 2 pallets, 48 x 40 x 36 in, 410 lb each">${esc(val)}</textarea>
+      <div class="row"><button type="button" class="btn" data-shiprdy-save>Save</button><span class="pin-help" style="margin:0">${meta}</span></div></div>`;
+  }
+  async function saveShipReady(id, body) {
+    if (!isEditor) return; const row = { order_num: id, body: String(body || "").trim(), updated_by: me, updated_at: new Date().toISOString() };
+    const { error } = await sb.from("hotlist_ship_ready").upsert(row);
+    if (error) { toast("Couldn't save the shipping details"); return; }
+    shipReady[id] = row; delete shipDrafts[id]; toast(row.body ? `Shipping details saved for ${shortNum(id)}` : `Shipping details cleared for ${shortNum(id)}`); renderRows();
+  }
+  // Every shipment (release) on the order with its own ship-to and tracking. Sent only with the customer view.
+  function releasesHtml(j) {
+    const a = j.releases || []; if (!cust || !a.length) return "";
+    const to = r => { const s = r.shipTo; if (!s) return ""; return [s.company, s.contact && s.contact !== s.company ? s.contact : "", ...(s.lines || []), s.cityLine].filter(Boolean).map(esc).join("<br>"); };
+    return `<table class="rel-t"><thead><tr><th>Shipment</th><th>Ship to</th><th>Service</th><th>Status</th><th>Tracking</th></tr></thead><tbody>${a.map(r => `<tr><td><b>${esc(r.number)}</b></td><td>${to(r)}</td><td>${esc(r.method || "")}</td><td class="st">${r.shipDate ? `Shipped ${md(r.shipDate)}` : r.tracking ? "Shipped" : "Not shipped yet"}</td><td>${esc(r.tracking || "")}</td></tr>`).join("")}</tbody></table>`;
+  }
   function orderDetails(j) {
     const d = j.details; if (!d) return `<div class="field od"><label>Order details</label><p class="ro-note">Order details load with the next SOS sync.</p></div>`;
     const qty = v => (Number(v) || 0).toLocaleString("en-US");
-    const facts = [["Customer PO", j.customerPO], ["Type", d.cls], ...(d.fields || []).map(f => [f.name, f.value]), ["Ship to", NEWUI && d.ship ? "" : d.shipTo], ["Shipments", (d.shipments || []).join(", ")], [NEWUI ? "Quantity mismatch" : "Quantity short", qtyShort(j)]].filter(f => f[1]);
+    const facts = [["Customer PO", j.customerPO], ["Type", d.cls], ...(d.fields || []).map(f => [f.name, f.value]), ["Ship to", NEWUI && d.ship ? "" : d.shipTo], ["Shipments", cust && (j.releases || []).length ? "" : (d.shipments || []).join(", ")], [NEWUI ? "Quantity mismatch" : "Quantity short", qtyShort(j)]].filter(f => f[1]);
     const lines = (d.lines || []).map(l => `<tr><td class="od-item"><b>${esc(l.item)}</b>${l.cls ? `<span class="od-cls">${esc(l.cls)}</span>` : ""}</td><td class="od-desc">${NEWUI ? specHtml(l.desc, j) : `<span class="od-raw">${esc(l.desc)}</span>`}</td><td class="r num">${qty(l.qty)}</td><td class="r num">${money(l.amt)}</td></tr>`).join("");
     return `<div class="field od"><label>Order details${cust ? "" : " · from SOS"}</label>
       ${facts.length ? `<dl class="od-facts">${facts.map(f => `<div><dt>${esc(f[0])}</dt><dd>${esc(f[1])}</dd></div>`).join("")}</dl>` : ""}
-      ${NEWUI ? shipBox(j) : ""}
+      ${shipReadyHtml(j)}${NEWUI && !(cust && (j.releases || []).length > 1) ? shipBox(j) : ""}${releasesHtml(j)}
       ${lines ? `<table class="od-lines"><thead><tr><th>Item</th><th>Description</th><th class="r">Qty</th><th class="r">Amount</th></tr></thead><tbody>${lines}</tbody></table>` : `<p class="ro-note">No line items on this order.</p>`}
       ${d.message ? `<p class="od-msg"><b>Customer message:</b> ${esc(d.message)}</p>` : ""}${d.comment && !cust ? `<p class="od-msg"><b>Comment:</b> ${esc(d.comment)}</p>` : ""}</div>`;
   }
@@ -1288,9 +1314,9 @@ html[data-ui="new"].modal-open body{overflow:hidden}
     if (v === "tv") { enterTV(); return; }
     if (v === "rep" && !isAdmin) v = "hot"; // Reports are back to admins only while the on-time and dollar numbers are reworked
     view = v; openJob = null;
-    { const isLab = v === "cal" || v === "ship" || v === "mach" || v === "rep" || v === "mat"; $("#wrap").hidden = isLab; $("#labWrap").hidden = !isLab; document.body.classList.toggle("labview", isLab); document.body.dataset.view = v; }
+    { const isLab = v === "cal" || v === "fa" || v === "ship" || v === "mach" || v === "rep" || v === "mat"; $("#wrap").hidden = isLab; $("#labWrap").hidden = !isLab; document.body.classList.toggle("labview", isLab); document.body.dataset.view = v; }
     for (const b of document.querySelectorAll("#viewSeg button")) b.setAttribute("aria-pressed", String(b.dataset.view === v));
-    $("#ownerFilterWrap").hidden = v !== "mine"; $("#allBar").hidden = v !== "all" && v !== "held" && v !== "ready"; $("#soonWrap").hidden = v === "all" || v === "held" || v === "ready" || v === "recent" || v === "cal" || v === "ship" || v === "mach" || v === "rep" || v === "mat";
+    $("#ownerFilterWrap").hidden = v !== "mine"; $("#allBar").hidden = v !== "all" && v !== "held" && v !== "ready"; $("#soonWrap").hidden = v === "all" || v === "held" || v === "ready" || v === "recent" || v === "cal" || v === "fa" || v === "ship" || v === "mach" || v === "rep" || v === "mat";
     $("#recentWrap").hidden = v !== "recent";
     if (v === "mine" && !ownerFilter) { ownerFilter = PEOPLE.includes(me) ? me : PEOPLE[0]; of.value = ownerFilter; }
     if (v === "recent") { if (sortKey !== "closedAt") { sortKey = "closedAt"; sortDir = -1; } }
@@ -1471,7 +1497,7 @@ html[data-ui="new"].modal-open body{overflow:hidden}
   setInterval(() => { if (session) render(); }, 60000);
 
   // ---------- data ----------
-  const rowToJob = r => ({ orderNum: r.order_num, customer: r.customer, rep: r.rep, orderDate: r.order_date, dueDate: r.due_date, amount: Number(r.amount), location: r.location, isReceipt: !!r.is_receipt, stage: r.location === "READY TO SHIP" && (!r.stage || r.stage === "production") ? "ready" : (r.stage || "production"), closedAt: r.closed_at || null, locationSince: r.location_since || null, customerPO: r.customer_po || "", details: r.details || null });
+  const rowToJob = r => ({ orderNum: r.order_num, customer: r.customer, rep: r.rep, orderDate: r.order_date, dueDate: r.due_date, amount: Number(r.amount), location: r.location, isReceipt: !!r.is_receipt, stage: r.location === "READY TO SHIP" && (!r.stage || r.stage === "production") ? "ready" : (r.stage || "production"), closedAt: r.closed_at || null, locationSince: r.location_since || null, customerPO: r.customer_po || "", details: r.details || null, shipReady: r.shipReady || null, releases: Array.isArray(r.releases) ? r.releases : null });
   async function loadAll(manual) {
     if (cust) { // customer boards come from one server function that only ever returns that customer's orders
       const { data, error } = await sb.rpc("hotlist_customer_board", { p_key: cust.key });
@@ -1494,6 +1520,7 @@ html[data-ui="new"].modal-open body{overflow:hidden}
     { const live = new Set([...jobs, ...closedJobs].map(x => x.orderNum)); let changed = false; for (const k of Object.keys(drafts)) if (!live.has(k)) { delete drafts[k]; changed = true; } if (changed) saveDrafts(); }
     const nn = {}; for (const r of n.data) nn[r.order_num] = { owner: r.owner || "", shippedPending: !!r.shipped_pending, pinned: !!r.pinned, notes: r.notes || [] }; notes = nn;
     meta = m.data ? m.data.value : null;
+    if (!cust && portalNames.size) { try { const { data: sr } = await sb.from("hotlist_ship_ready").select("order_num,body,updated_by,updated_at"); shipReady = {}; for (const r of sr || []) shipReady[r.order_num] = r; } catch {} }
     if (lab) { const { data: sc } = await sb.from("hotlist_schedule").select("order_num,sched_date"); sched = {}; for (const r of sc || []) sched[r.order_num] = r.sched_date; }
     render(); if (manual) toast("Board refreshed");
   }
@@ -1574,6 +1601,7 @@ html[data-ui="new"].modal-open body{overflow:hidden}
       try { const { data: ed } = await sb.from("hotlist_editors").select("email").eq("email", (s.user?.email || "").toLowerCase()).maybeSingle(); isEditor = !!ed; } catch { isEditor = false; }
       if (isEditor && NEWUI && !sosLocs) sosCall({ locations: true }).then(o => { if (Array.isArray(o.locations) && o.locations.length) { sosLocs = o.locations; if (openJob) renderRows(); } }).catch(() => {});
       try { const { data } = await sb.rpc("hotlist_customer_list"); custList = Array.isArray(data) ? data : []; } catch { custList = []; }
+      portalNames = new Set(custList.flatMap(c => c.names || []));
       try { const { data } = await sb.rpc("hotlist_is_lab"); lab = data === true; } catch { lab = false; }
       try { const { data } = await sb.rpc("hotlist_is_admin"); isAdmin = data === true; } catch { isAdmin = false; }
       let want = AS_Q; try { want = want || sessionStorage.getItem("hl.as"); } catch {}
@@ -1631,22 +1659,24 @@ html[data-ui="new"].modal-open body{overflow:hidden}
   let machSel = "ON EPSON 1", machStats = null;
   // Jobs at a machine now, plus (for the two presses) jobs waiting in READY FOR PRESS that are headed to it.
   const machJobs = m => jobs.filter(j => j.stage !== "shipped" && (j.location === m.loc || (m.cls && j.location === "READY FOR PRESS" && j.details?.cls === m.cls)));
-  function calHtml(list, title0, hint, extra) {
+  function calHtml(list, title0, hint, extra, spanOf) {
     const today = todayISO(), week = calMode === "week"; let start, rows, title;
     if (week) { start = isoAdd(calAnchor, -mon0(calAnchor)); rows = 1; title = `Week of ${longDate(start).replace(/^\w+, /, "")}`; }
     else { const first = calAnchor.slice(0, 8) + "01", last = isoAdd(isoAdd(first, 32).slice(0, 8) + "01", -1);
       start = mon0(first) > 4 ? isoAdd(first, 7 - mon0(first)) : isoAdd(first, -mon0(first)); rows = Math.floor((new Date(isoAdd(wk(last), -mon0(wk(last))) + "T12:00:00Z") - new Date(start + "T12:00:00Z")) / 6048e5) + 1;
       title = new Date(first + "T12:00:00Z").toLocaleDateString("en-US", { timeZone: "UTC", month: "long", year: "numeric" }); }
     const end = isoAdd(start, rows * 7 - 3), by = {}, before = [];
-    for (const j of list) { if (!matchesSearch(j)) continue; const d = wk(planDate(j)); if (d < start) { if (d < today) before.push(j); } else if (d <= end) (by[d] = by[d] || []).push(j); }
+    for (const j of list) { if (!matchesSearch(j)) continue;
+      if (spanOf) { const [a, b] = spanOf(j); for (let d = a, n = 0; d <= b && n < 120; d = isoAdd(d, 1), n++) if (mon0(d) < 5 && d >= start && d <= end) (by[d] = by[d] || []).push(j); continue; }
+      const d = wk(planDate(j)); if (d < start) { if (d < today) before.push(j); } else if (d <= end) (by[d] = by[d] || []).push(j); }
     const counts = Object.values(by).map(a => a.length).sort((a, b) => a - b), median = counts.length ? counts[Math.floor(counts.length / 2)] : 0;
     let cells = ["Mon","Tue","Wed","Thu","Fri"].map(d => `<div class="cal-dow">${d}</div>`).join("");
     for (let r = 0; r < rows; r++) for (let i = 0; i < 5; i++) {
       const d = isoAdd(start, r * 7 + i), a = (by[d] || []).sort((x, y) => (x.dueDate < y.dueDate ? -1 : x.dueDate > y.dueDate ? 1 : x.orderNum.localeCompare(y.orderNum))), cap = week ? 99 : 5;
       const sum = a.reduce((t, j) => t + (+j.amount || 0), 0), heavy = a.length >= 4 && a.length >= median * 2;
       cells += `<div class="cal-day${d === today ? " today" : ""}${!week && d.slice(0, 7) !== calAnchor.slice(0, 7) ? " dim" : ""}" data-day="${d}">
-        <div class="cal-h"><b>${week ? md(d) : +d.slice(8)}</b>${a.length ? `<span class="cal-sum${heavy ? " heavy" : ""}">${a.length} · ${money0(sum)}</span>` : ""}</div>
-        ${a.slice(0, cap).map(j => calChip(j, week)).join("")}${a.length > cap ? `<button type="button" class="cal-more" data-week="${d}">+${a.length - cap} more</button>` : ""}</div>`;
+        <div class="cal-h"><b>${week ? md(d) : +d.slice(8)}</b>${a.length ? `<span class="cal-sum${heavy ? " heavy" : ""}">${spanOf ? `${a.length} job${a.length === 1 ? "" : "s"}` : `${a.length} · ${money0(sum)}`}</span>` : ""}</div>
+        ${a.slice(0, cap).map(j => spanOf ? faChip(j, d, week) : calChip(j, week)).join("")}${a.length > cap ? `<button type="button" class="cal-more" data-week="${d}">+${a.length - cap} more</button>` : ""}</div>`;
     }
     return `<div class="lab-bar"><h3>${esc(title0 ? title0 + " · " : "")}${esc(title)}${title0 ? "" : ``}</h3>
         <button type="button" class="btn" data-cal-nav="-1" aria-label="Previous">‹</button><button type="button" class="btn" data-cal-nav="0">Today</button><button type="button" class="btn" data-cal-nav="1" aria-label="Next">›</button>
@@ -1654,6 +1684,19 @@ html[data-ui="new"].modal-open body{overflow:hidden}
         <span class="spacer"></span><span class="hint">${canSched() ? (hint || "Drag an order to the day you plan to finish it. The due date in SOS does not change.") : (hint || "").replace(/\s*Drag[^.]*\./g, "").replace(/\s*The SOS due date does not change\./, "").trim()}</span></div>
       ${extra || ""}${before.length ? `<div class="cal-over"><b>Overdue, not rescheduled (${before.length})</b>${before.sort((x, y) => x.dueDate < y.dueDate ? -1 : 1).map(j => calChip(j, false)).join("")}</div>` : ""}
       <div class="cal-grid${week ? " week" : ""}">${cells}</div>`;
+  }
+  // FA Schedule: every job scanned to the FA, shown on each working day from the day it got there through its due date (or through today when it is past due and still on the press).
+  const FA_LOC = "ON FA", etDay = t => t ? fmtET.format(new Date(t)) : todayISO();
+  const faSpan = j => { const a = etDay(j.locationSince), t = todayISO(), due = j.dueDate || a; return [a, due > t ? due : (t > a ? t : a)]; };
+  function faChip(j, d, wide) {
+    const c = classify(j), [a] = faSpan(j), cls = c.cls === "late" || c.cls === "today" ? c.cls : "", feet = feetOf(j);
+    const tip = `${j.orderNum} · ${j.customer} · on the FA since ${md(a)} · due ${md(j.dueDate)}${feet ? ` · ${Math.round(feet).toLocaleString("en-US")} ft` : ""} · ${money(j.amount)}`;
+    return `<button type="button" class="cal-chip ${cls}" draggable="false" data-cal="${esc(j.orderNum)}" title="${esc(tip)}"><b>${esc(shortNum(j.orderNum))}</b> ${esc(j.customer)}<span class="fa-span">${[d === a ? "On press" : "", !j.dueDate ? "" : d === j.dueDate ? "Due this day" : d > j.dueDate ? `Was due ${md(j.dueDate)}` : `Due ${md(j.dueDate)}`, wide && feet ? `${Math.round(feet).toLocaleString("en-US")} ft` : ""].filter(Boolean).join(" · ")}</span></button>`;
+  }
+  function renderFA() {
+    const list = jobs.filter(j => j.location === FA_LOC && !j.closedAt), late = list.filter(j => j.dueDate && j.dueDate < todayISO()).length, feet = list.reduce((t, j) => t + (feetOf(j) || 0), 0);
+    const head = `<p class="range-note" style="margin:0 0 10px"><b>${list.length}</b> job${list.length === 1 ? "" : "s"} on the FA now${late ? ` · <b>${late}</b> past due` : ""}${feet ? ` · ${Math.round(feet).toLocaleString("en-US")} total feet` : ""}. Each job shows on every working day from the day it was scanned to the FA through its due date. A job that is past due stays on today until it leaves the press.</p>`;
+    labEl.innerHTML = calHtml(list, "FA Schedule", " ", head, faSpan);
   }
   function renderCal() { // production only: holds and order entry can't be run, and ready-to-ship orders live on the Shipping tab
     labEl.innerHTML = calHtml(jobs.filter(j => j.stage === "production"), "", "Orders in production only. Drag one to the day you plan to finish it. The SOS due date does not change.");
@@ -1703,7 +1746,7 @@ html[data-ui="new"].modal-open body{overflow:hidden}
     labEl.innerHTML = `<div class="lab-bar"><h3>Shipping report</h3>
         <label class="ctl">Show <select data-ship-days>${RANGES.map(([v, t]) => `<option value="${v}"${v === shipDays ? " selected" : ""}>${t}</option>`).join("")}</select></label>
         <span class="spacer"></span><span class="hint">${shipErr ? "Couldn't load shipments." : "Every label shipped through ShipStation. Click a shipment to open its order. Search and Export CSV work on this list."}</span></div>
-      <div class="ship-stats"><div><b>${money0(orderValue)}</b><span>order value shipped, ${esc(rangeLbl.toLowerCase())} (${ov.size} order${ov.size === 1 ? "" : "s"})</span></div><div><b>${list.length}</b><span>shipments</span></div><div><b>${money(cost)}</b><span>carrier cost</span></div><div><b>${judged.length ? Math.round(ontime / judged.length * 100) + "%" : "—"}</b><span>first shipments on or before due date</span></div><div><b>${judged.length - ontime}</b><span>shipped late</span></div></div>
+      <div class="ship-stats"><div><b>${money0(orderValue)}</b><span>order value shipped by parcel (ShipStation only), ${esc(rangeLbl.toLowerCase())} (${ov.size} order${ov.size === 1 ? "" : "s"})</span></div><div><b>${list.length}</b><span>shipments</span></div><div><b>${money(cost)}</b><span>carrier cost</span></div><div><b>${judged.length ? Math.round(ontime / judged.length * 100) + "%" : "—"}</b><span>first shipments on or before due date</span></div><div><b>${judged.length - ontime}</b><span>shipped late</span></div></div>
       ${(() => { const q = search.toLowerCase(), today = todayISO(), r = jobs.filter(j => j.stage === "ready" && matchesSearch(j)).sort((x, y) => x.dueDate < y.dueDate ? -1 : 1); if (!r.length) return "";
         return `<h4 class="ship-h">Ready to ship <span class="mut">${r.length} order${r.length === 1 ? "" : "s"} made and waiting · ${money0(r.reduce((t, j) => t + (+j.amount || 0), 0))}</span></h4>
         <table class="ship-t ship-ready"><thead><tr><th>Job #</th><th>Customer</th><th>PO #</th><th>Ship to</th><th>Due</th><th>Status</th><th class="r">Amount</th></tr></thead><tbody>${r.map(j => { const c = classify(j); return `<tr class="ship-row" data-ready-job="${esc(j.orderNum)}" tabindex="0"><td><b>${esc(shortNum(j.orderNum))}</b></td><td>${esc(j.customer)}</td><td class="mut">${esc(j.customerPO || "")}</td><td class="mut">${esc(j.details?.shipTo || "")}</td><td>${md(j.dueDate)}</td><td><span class="pill ${pillCls(c)}">${esc(c.label)}</span></td><td class="r">${money(j.amount)}</td></tr>`; }).join("")}</tbody></table>
@@ -1946,7 +1989,7 @@ html[data-ui="new"].modal-open body{overflow:hidden}
   const tipMove = e => { const t = e.target.closest ? e.target.closest("[data-tip]") : null; if (!t) { tipEl.hidden = true; return; } if (tipEl._for !== t) { tipEl.innerHTML = t.dataset.tip; tipEl._for = t; } tipEl.hidden = false;
     const w = tipEl.offsetWidth, h = tipEl.offsetHeight; tipEl.style.left = Math.max(8, Math.min(window.innerWidth - w - 8, e.clientX + 14)) + "px"; tipEl.style.top = Math.max(8, e.clientY - h - 12 < 8 ? e.clientY + 16 : e.clientY - h - 12) + "px"; };
   labEl.addEventListener("mousemove", tipMove); pop.addEventListener("mousemove", tipMove); labEl.addEventListener("mouseleave", () => { tipEl.hidden = true; tipEl._for = null; }); pop.addEventListener("mouseleave", () => { tipEl.hidden = true; });
-  function renderLab() { tipEl.hidden = true; tipEl._for = null; if (!lab || cust) return; if (view === "cal") renderCal(); else if (view === "mach") renderMach(); else if (view === "ship") renderShip(); else if (view === "rep") renderRep(); else if (view === "mat") renderMat(); }
+  function renderLab() { tipEl.hidden = true; tipEl._for = null; if (!lab || cust) return; if (view === "cal") renderCal(); else if (view === "fa") renderFA(); else if (view === "mach") renderMach(); else if (view === "ship") renderShip(); else if (view === "rep") renderRep(); else if (view === "mat") renderMat(); }
   labEl.addEventListener("click", e => {
     { const sc = e.target.closest("[data-sales-csv]"); if (sc) { salesExport(sc.dataset.salesCsv); return; } const sj = e.target.closest(".sales [data-pop-job]"); if (sj) { openJob = sj.dataset.popJob; renderRows(); return; } }
     const nav = e.target.closest("[data-cal-nav]"), mode = e.target.closest("[data-cal-mode]"), more = e.target.closest("[data-week]"), chip = e.target.closest("[data-cal]");
@@ -1966,6 +2009,8 @@ html[data-ui="new"].modal-open body{overflow:hidden}
   labEl.addEventListener("dragover", e => { const d = e.target.closest("[data-day]"); if (!d) return; e.preventDefault(); for (const x of labEl.querySelectorAll(".cal-day.drop")) if (x !== d) x.classList.remove("drop"); d.classList.add("drop"); });
   labEl.addEventListener("dragleave", e => { if (!labEl.contains(e.relatedTarget)) for (const x of labEl.querySelectorAll(".cal-day.drop")) x.classList.remove("drop"); });
   labEl.addEventListener("drop", e => { const d = e.target.closest("[data-day]"); if (!d) return; e.preventDefault(); const id = e.dataTransfer.getData("text/plain"); if (id) setSched(id, d.dataset.day); });
+  onDetail("input", e => { const t = e.target.closest("[data-shiprdy]"); if (t) shipDrafts[t.closest("[data-for]").dataset.for] = t.value; });
+  onDetail("click", e => { const b = e.target.closest("[data-shiprdy-save]"); if (!b) return; const box = b.closest("[data-for]"); saveShipReady(box.dataset.for, box.querySelector("[data-shiprdy]").value); });
   onDetail("click", e => { const b = e.target.closest("[data-sched-save],[data-sched-clear]"); if (!b) return; const box = b.closest("[data-for]"); setSched(box.dataset.for, b.matches("[data-sched-clear]") ? "" : box.querySelector("[data-sched]").value); });
   // ---------- Account: your login, password, and who can do what ----------
   const ROLES = {
