@@ -163,15 +163,15 @@ body.labview:not([data-view="ship"]) #csvBtn{display:none}
 .rep-card .ship-t th{position:static}
 .kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-bottom:14px}
 .shiprdy{background:color-mix(in srgb,var(--accent) 6%,var(--panel));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 22%,transparent);border-radius:11px;padding:12px 14px;margin:0 0 16px} .shiprdy-h{font-size:12px;color:var(--muted);margin-bottom:6px;display:flex;gap:10px;align-items:center} .shiprdy-h b{color:var(--ink);font-size:13px;white-space:nowrap} .shiprdy-h span{min-width:0}
-.sr-box{display:grid;grid-template-columns:54px repeat(3,minmax(0,1fr)) auto;gap:10px;align-items:end;padding:10px 0;border-top:1px solid var(--line)} .sr-box:first-of-type{border-top:0;padding-top:2px} .sr-n{font-weight:650;font-size:13px;padding-bottom:9px} .shiprdy label{display:flex;flex-direction:column;gap:4px;font-size:11.5px;color:var(--muted);font-weight:600} .shiprdy input[type=text]{font:inherit;font-weight:400;padding:8px 10px;border:1px solid var(--line-strong);border-radius:9px;background:var(--panel);color:var(--ink);min-width:0;width:100%} .sr-act{display:flex;gap:6px;padding-bottom:2px} .sr-c{margin-top:12px} .sr-c textarea{font-weight:400;min-height:58px} [data-sr-add]{margin-top:6px}
-@media (max-width:900px){.sr-box{grid-template-columns:1fr 1fr} .sr-n{grid-column:1/-1;padding:0} .sr-act{grid-column:1/-1}} .shiprdy pre{margin:0;font:inherit;white-space:pre-wrap;word-break:break-word} .shiprdy textarea{width:100%;min-height:74px;resize:vertical;font:inherit;padding:8px 10px;border:1px solid var(--line-strong);border-radius:9px;background:var(--panel);color:var(--ink)} .shiprdy .row{display:flex;gap:10px;align-items:center;margin-top:8px}
+.sr-box{display:grid;grid-template-columns:54px repeat(3,minmax(0,1fr)) minmax(0,1.5fr) auto;gap:10px;align-items:end;padding:10px 0;border-top:1px solid var(--line)} .sr-box:first-of-type{border-top:0;padding-top:2px} .sr-n{font-weight:650;font-size:13px;padding-bottom:9px} .shiprdy label{display:flex;flex-direction:column;gap:4px;font-size:11.5px;color:var(--muted);font-weight:600} .shiprdy input[type=text]{font:inherit;font-weight:400;padding:8px 10px;border:1px solid var(--line-strong);border-radius:9px;background:var(--panel);color:var(--ink);min-width:0;width:100%} .sr-act{display:flex;gap:6px;padding-bottom:2px} .sr-c{margin-top:12px} .sr-c textarea{font-weight:400;min-height:58px} [data-sr-add]{margin-top:6px}
+@media (max-width:1700px){.sr-box{grid-template-columns:54px repeat(3,minmax(0,1fr)) auto} .sr-box .sr-notes{grid-column:2/5;grid-row:2} .sr-box .sr-act{grid-column:5;grid-row:1}} @media (max-width:900px){.sr-box{grid-template-columns:1fr 1fr} .sr-box .sr-notes,.sr-box .sr-act{grid-column:1/-1;grid-row:auto} .sr-n{grid-column:1/-1;padding:0} .sr-act{grid-column:1/-1}} .shiprdy pre{margin:0;font:inherit;white-space:pre-wrap;word-break:break-word} .shiprdy textarea{width:100%;min-height:74px;resize:vertical;font:inherit;padding:8px 10px;border:1px solid var(--line-strong);border-radius:9px;background:var(--panel);color:var(--ink)} .shiprdy .row{display:flex;gap:10px;align-items:center;margin-top:8px}
 .rel-t{width:100%;border-collapse:collapse;margin:0 0 16px} .rel-t th{text-align:left;font-size:11.5px;color:var(--muted);font-weight:600;padding:6px 8px;border-bottom:1px solid var(--line)} .rel-t td{padding:8px;border-bottom:1px solid var(--line);font-size:13px;vertical-align:top} .rel-t .st{font-weight:600}
 .fa-plan{margin-top:18px;border-top:1px solid var(--line);padding-top:14px} .fa-plan h4{margin:0 0 2px;font-size:16px;font-weight:650} .fa-plan h5{margin:16px 0 6px;font-size:13.5px;font-weight:650} .fa-t th{position:static} .fa-t td{vertical-align:middle} .fa-t input[type=date]{font:inherit;padding:6px 8px;border:1px solid var(--line-strong);border-radius:8px;background:var(--panel);color:var(--ink)} .fa-act{white-space:nowrap} .fa-act .btn+.btn{margin-left:6px} .linkish{background:none;border:0;padding:0;font:inherit;color:var(--accent);cursor:pointer} .gap-pos{color:var(--late,#b42318);font-weight:600}
 .rep-card .hb[data-item],.rep-card [data-item]{cursor:pointer} .rep-card .hb[data-item]:hover .hb-l{text-decoration:underline}
 .fa-need{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:16px;background:color-mix(in srgb,var(--accent) 4%,var(--panel))} .fa-need-h{display:flex;align-items:center;gap:10px;margin-bottom:6px} .fa-need h4{margin:0;font-size:16px;font-weight:650} .fa-need-s{overflow:visible}
-html[data-ui="new"] .modal-card.fa-pop{width:min(860px,100%);height:auto;max-height:90vh} .fp-est{margin:0 0 12px;font-size:13px;color:var(--muted);line-height:1.5} .fp-est b{color:var(--ink)}
+html[data-ui="new"] .modal-card.fa-pop{width:min(1180px,96vw);height:auto;max-height:95vh} .fa-pop .modal-body{overflow:auto} .fp-est{margin:0 0 12px;font-size:13px;color:var(--muted);line-height:1.5} .fp-est b{color:var(--ink)}
 .fp-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px} .fp-grid .cal-dow{border:0;background:none;padding:2px 4px}
-.fp-day{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-height:62px;padding:7px 9px;border:1px solid var(--line);border-radius:9px;background:var(--panel);color:var(--ink);font:inherit;font-size:12.5px;cursor:pointer;text-align:left} .fp-day span{font-size:11px;color:var(--muted)} .fp-day i{font-style:normal;font-size:11px;color:var(--muted);margin-top:auto}
+.fp-day{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-height:clamp(52px,8.5vh,92px);padding:7px 9px;border:1px solid var(--line);border-radius:9px;background:var(--panel);color:var(--ink);font:inherit;font-size:12.5px;cursor:pointer;text-align:left} .fp-day span{font-size:11px;color:var(--muted)} .fp-day i{font-style:normal;font-size:11px;color:var(--muted);margin-top:auto}
 .fp-day:hover:not(:disabled){border-color:var(--accent)} .fp-day.past{background:color-mix(in srgb,var(--ink) 3%,var(--panel))} .fp-day.today{box-shadow:inset 0 0 0 1px var(--accent)} .fp-day.due{border-color:var(--late)} .fp-day.due span{color:var(--late);font-weight:600}
 .fp-day.sel{background:color-mix(in srgb,var(--accent) 18%,var(--panel));border-color:var(--accent)} .fp-day.s,.fp-day.e{background:color-mix(in srgb,var(--accent) 34%,var(--panel))} .fp-day.after:not(.sel){color:var(--muted);background:repeating-linear-gradient(135deg,transparent 0 6px,color-mix(in srgb,var(--ink) 5%,transparent) 6px 12px)} .fp-day.after.sel{border-color:var(--late);background:color-mix(in srgb,var(--late) 14%,var(--panel))}
 .fp-warn{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px;padding:12px 14px;border-radius:10px;border:1px solid color-mix(in srgb,var(--late) 45%,transparent);background:color-mix(in srgb,var(--late) 8%,var(--panel));font-size:13px;line-height:1.45} .fp-warn>div{flex:1 1 320px}
@@ -226,7 +226,7 @@ html[data-ui="new"] .modal-card.fa-pop{width:min(860px,100%);height:auto;max-hei
 .custbar[hidden]{display:none} .custbar .spacer{flex:1} .custbar .btn{padding:4px 12px}
 body.tv .custbar{display:none}
 body.cust .detail-grid{display:block}
-body:not(.cust) .cust-only{display:none!important} .c-trk{font-size:12.5px;line-height:1.45;white-space:nowrap} .c-trk a,.rel-t a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+body:not(.cust) .cust-only{display:none!important} body:not([data-view="recent"]) .c-shd,body:not([data-view="recent"]) .h-shd{display:none!important} .c-shd{font-size:12.5px;line-height:1.45;white-space:nowrap} .c-trk{font-size:12.5px;line-height:1.45;white-space:nowrap} .c-trk a,.rel-t a{color:inherit;text-decoration:underline;text-underline-offset:2px}
 .feed-box input{font-family:ui-monospace,Menlo,monospace}
 body.cust .c-notes,body.cust .h-notes,body.cust .c-own,body.cust #refreshBtn,body.cust #viewSeg [data-view="tv"],body.cust #viewSeg [data-view="mine"],body.cust #viewSeg [data-view="hot"],body.cust #soonWrap,body.cust #groupBy option[value="owner"]{display:none!important}
 
@@ -807,6 +807,7 @@ html[data-ui="new"].modal-open body{overflow:hidden}
       <th class="sortable r" data-sort="amount">Amount</th>
       <th class="sortable c-own" data-sort="owner">Owner</th>
       <th class="h-notes">Notes</th>
+      <th class="cust-only h-shd">Shipped</th>
       <th class="cust-only h-trk">Tracking</th>
       <th class="print-only">Initials / Done</th>
       <th class="caret"></th>
@@ -905,7 +906,8 @@ html[data-ui="new"].modal-open body{overflow:hidden}
   const trkUrl = (t, c) => { const x = String(t || "").replace(/\s+/g, ""), k = String(c || "").toLowerCase(); if (/^1Z/i.test(x) || k.includes("ups")) return "https://www.ups.com/track?tracknum=" + encodeURIComponent(x); if (k.includes("fedex") || /^(\d{12}|\d{15})$/.test(x)) return "https://www.fedex.com/fedextrack/?trknbr=" + encodeURIComponent(x); if (k.includes("usps") || k.includes("stamps") || /^9\d{21}$/.test(x)) return "https://tools.usps.com/go/TrackConfirmAction?tLabels=" + encodeURIComponent(x); return ""; };
   const relShipped = r => r.shipped ?? !!(r.shipDate || r.tracking);
   const trkHtml = r => { if (!r.tracking) return relShipped(r) ? `<span class="mut">No tracking number on file</span>` : ""; const u = trkUrl(r.tracking, r.carrier); return u ? `<a href="${esc(u)}" target="_blank" rel="noopener" data-trk title="Track this shipment">${esc(r.tracking)}</a>` : esc(r.tracking); };
-  const trkCell = j => { const a = (j.releases || []).filter(relShipped); if (!a.length) return ""; return a.slice(0, 2).map(r => `<div>${r.tracking ? trkHtml(r) : `<span class="mut">Shipped${r.shipDate ? " " + md(r.shipDate) : ""}, no tracking on file</span>`}</div>`).join("") + (a.length > 2 ? `<div class="mut">+${a.length - 2} more</div>` : ""); };
+  const trkCell = j => { const a = (j.releases || []).filter(relShipped); if (!a.length) return ""; return a.slice(0, 2).map(r => `<div>${r.tracking ? trkHtml(r) : `<span class="mut">${view === "recent" ? "No tracking on file" : `Shipped${r.shipDate ? " " + md(r.shipDate) : ""}, no tracking on file`}</span>`}</div>`).join("") + (a.length > 2 ? `<div class="mut">+${a.length - 2} more</div>` : ""); };
+  const shdCell = j => { const a = (j.releases || []).filter(relShipped); return a.slice(0, 2).map(r => `<div>${r.shipDate ? `<b>${md(r.shipDate)}</b>` : `<span class="mut">date not on file</span>`}</div>`).join("") + (a.length > 2 ? `<div class="mut">&nbsp;</div>` : ""); }; // one line per shipment, lined up with the tracking column
   document.addEventListener("click", e => { if (e.target.closest && e.target.closest("a[data-trk]")) e.stopPropagation(); }, true); // a tracking link opens the carrier, not the order
   function classify(j) {
     const t = dayNum(todayISO()), d = dayNum(j.dueDate), n = notes[j.orderNum] || {};
@@ -1088,6 +1090,7 @@ html[data-ui="new"].modal-open body{overflow:hidden}
       <td class="r num">${tvMoney(j.amount)}</td>
       <td class="c-own">${n.owner ? `<span class="owner-chip">${esc(n.owner)}</span>` : `<span class="owner-chip none">unassigned</span>`}</td>
       <td class="c-notes">${SHOW_QTY_FLAG && j.details?.short && NEWUI ? `<span class="pin-tag short" title="${qtyShort(j)}">Qty mismatch</span>` : ""}${NEWUI && !cust && faLate(j) ? `<span class="pin-tag short" title="${esc(faLate(j))}">Scheduled late</span>` : ""}${notePreview(n)}</td>
+      <td class="cust-only c-shd">${cust ? shdCell(j) : ""}</td>
       <td class="cust-only c-trk">${cust ? trkCell(j) : ""}</td>
       <td class="print-only"></td>
       <td class="caret">${isOpen ? "▲" : "▼"}</td></tr>`;
@@ -1104,7 +1107,7 @@ html[data-ui="new"].modal-open body{overflow:hidden}
       const k = groupKey(j);
       if (k !== null && k !== lastKey) {
         const grp = list.filter(x => groupKey(x) === k); const gs = grp.reduce((s, x) => s + (+x.amount || 0), 0);
-        h += `<tr class="group"><td colspan="15">${esc(groupLabel(k))}<span class="n">${grp.length} job${grp.length === 1 ? "" : "s"} · ${money(gs)}</span></td></tr>`;
+        h += `<tr class="group"><td colspan="16">${esc(groupLabel(k))}<span class="n">${grp.length} job${grp.length === 1 ? "" : "s"} · ${money(gs)}</span></td></tr>`;
         lastKey = k;
       }
       const isOpen = openJob === j.orderNum && !tv && !NEWUI;
@@ -1113,7 +1116,7 @@ html[data-ui="new"].modal-open body{overflow:hidden}
     }
     // On the TV five columns are hidden, so the totals row has to span the eight that are left or it pads the table with empty columns
     if (list.length && tv) h += `<tr class="total"><td class="stripe"></td><td colspan="5">${list.length} job${list.length === 1 ? "" : "s"}</td><td class="r num">${tvMoney(sum)}</td><td></td></tr>`;
-    else if (list.length) h += `<tr class="total"><td class="stripe"></td><td colspan="8">${list.length} job${list.length === 1 ? "" : "s"}</td><td class="r num">${money(sum)}</td><td colspan="5"></td></tr>`;
+    else if (list.length) h += `<tr class="total"><td class="stripe"></td><td colspan="8">${list.length} job${list.length === 1 ? "" : "s"}</td><td class="r num">${money(sum)}</td><td colspan="6"></td></tr>`;
     // A sync (or anyone else's note) redraws the rows. Keep a half-typed note and the cursor where they were.
     const act = document.activeElement, keep = act && act.id && act.id.startsWith("note_") ? { id: act.id, s: act.selectionStart, e: act.selectionEnd } : null;
     const g2 = $("#grid2"), r2 = $("#rows2");
@@ -1187,7 +1190,7 @@ html[data-ui="new"].modal-open body{overflow:hidden}
     return `<div class="od-ship${isDropShip(j) ? " drop" : ""}"><div class="od-ship-h"><span>Ship to</span>${isDropShip(j) ? `<span class="drop-tag">Drop ship</span>` : ""}</div><address>${rows.map((r, i) => `<span${i === 0 ? ' class="co"' : ""}>${esc(r)}</span>`).join("")}</address></div>`; }
   // "Shipping ready": dims and weights the plant enters for orders of customers that have a portal login. Staff edit it, the customer reads it.
   function shipReadyHtml(j) {
-    const boxT = (boxes) => boxes.length ? `<table class="rel-t" style="margin:0 0 8px"><thead><tr><th>Box</th><th>Dimensions</th><th>Weight</th><th>Pallet and carton count</th></tr></thead><tbody>${boxes.map((b, i) => `<tr><td><b>${i + 1}</b></td><td>${esc(b.dims || "")}</td><td>${esc(b.weight || "")}</td><td>${esc(b.count || "")}</td></tr>`).join("")}</tbody></table>` : "";
+    const boxT = (boxes) => boxes.length ? `<table class="rel-t" style="margin:0 0 8px"><thead><tr><th>Box</th><th>Dimensions</th><th>Weight</th><th>Pallet and carton count</th>${boxes.some(b => b.notes) ? "<th>What's in this box</th>" : ""}</tr></thead><tbody>${boxes.map((b, i) => `<tr><td><b>${i + 1}</b></td><td>${esc(b.dims || "")}</td><td>${esc(b.weight || "")}</td><td>${esc(b.count || "")}</td>${boxes.some(x => x.notes) ? `<td>${esc(b.notes || "")}</td>` : ""}</tr>`).join("")}</tbody></table>` : "";
     const view = (r, sub) => { const bx = Array.isArray(r?.boxes) ? r.boxes : []; return r && (bx.length || r.body) ? `<div class="shiprdy"><div class="shiprdy-h"><b>Shipping ready</b><span>${sub}</span></div>${boxT(bx)}${r.body ? `<pre>${esc(r.body)}</pre>` : ""}</div>` : ""; };
     if (cust) return view(j.shipReady, `Dimensions and weights from Husky${j.shipReady?.at ? ` · updated ${esc(stamp(j.shipReady.at))}` : ""}`);
     if (!portalNames.has(j.customer)) return "";
@@ -1199,16 +1202,17 @@ html[data-ui="new"].modal-open body{overflow:hidden}
         <label>Dimensions<input type="text" data-sr="dims" value="${esc(b.dims || "")}" placeholder="48 x 40 x 36 in"></label>
         <label>Weight<input type="text" data-sr="weight" value="${esc(b.weight || "")}" placeholder="410 lb"></label>
         <label>Pallet and carton count<input type="text" data-sr="count" value="${esc(b.count || "")}" placeholder="1 pallet, 12 cartons"></label>
+        <label class="sr-notes"><span style="white-space:nowrap">What's in this box <span style="font-weight:400">(optional)</span></span><input type="text" data-sr="notes" value="${esc(b.notes || "")}" placeholder="SKU 1042 x 6 rolls, SKU 1043 x 4 rolls" maxlength="300"></label>
         <div class="sr-act"><button type="button" class="btn quiet" data-sr-dup title="Add another box with these same details">Duplicate</button><button type="button" class="btn quiet" data-sr-del title="Remove this box">Remove</button></div></div>`).join("")}
       <button type="button" class="btn quiet" data-sr-add>+ Add ${d.boxes.length ? "another " : "a "}box</button>
       <label class="sr-c">Comments<textarea data-sr-body aria-label="Shipping comments" placeholder="Anything else they need to know to schedule the shipment">${esc(d.body || "")}</textarea></label>
       <div class="row"><button type="button" class="btn" data-shiprdy-save>Save</button><span class="pin-help" style="margin:0">${dirty ? "You have changes that are not saved yet" : meta}</span></div></div>`;
   }
   // Working copy of an order's shipping details while it is being edited; boxes are copied so editing one never changes another.
-  function shipDraft(id, make) { if (shipDrafts[id]) return shipDrafts[id]; const r = shipReady[id], d = { boxes: (Array.isArray(r?.boxes) ? r.boxes : []).map(b => ({ dims: b.dims || "", weight: b.weight || "", count: b.count || "" })), body: r?.body || "" }; if (make) shipDrafts[id] = d; return d; }
+  function shipDraft(id, make) { if (shipDrafts[id]) return shipDrafts[id]; const r = shipReady[id], d = { boxes: (Array.isArray(r?.boxes) ? r.boxes : []).map(b => ({ dims: b.dims || "", weight: b.weight || "", count: b.count || "", notes: b.notes || "" })), body: r?.body || "" }; if (make) shipDrafts[id] = d; return d; }
   async function saveShipReady(id) {
     if (!isEditor) return; const d = shipDraft(id), clean = v => String(v || "").trim();
-    const boxes = d.boxes.map(b => ({ dims: clean(b.dims), weight: clean(b.weight), count: clean(b.count) })).filter(b => b.dims || b.weight || b.count);
+    const boxes = d.boxes.map(b => ({ dims: clean(b.dims), weight: clean(b.weight), count: clean(b.count), notes: clean(b.notes).slice(0, 300) })).filter(b => b.dims || b.weight || b.count || b.notes);
     const row = { order_num: id, boxes, body: clean(d.body), updated_by: me, updated_at: new Date().toISOString() };
     const { error } = await sb.from("hotlist_ship_ready").upsert(row);
     if (error) { toast("Couldn't save the shipping details"); return; }
@@ -1232,7 +1236,7 @@ html[data-ui="new"].modal-open body{overflow:hidden}
       ${d.message ? `<p class="od-msg"><b>Customer message:</b> ${esc(d.message)}</p>` : ""}${d.comment && !cust ? `<p class="od-msg"><b>Comment:</b> ${esc(d.comment)}</p>` : ""}</div>`;
   }
   function detailRow(j, n) {
-    return `<tr class="detail" data-for="${esc(j.orderNum)}"><td colspan="15">${detailInner(j, n)}</td></tr>`;
+    return `<tr class="detail" data-for="${esc(j.orderNum)}"><td colspan="16">${detailInner(j, n)}</td></tr>`;
   }
   const locChoices = j => { const set = new Set((sosLocs || LOC_ORDER).map(x => String(x).toUpperCase()).filter(x => x !== "TESTING" && x !== "CANCELLED")); set.add(j.location); const rank = k => { const i = LOC_ORDER.indexOf(k); return i < 0 ? 99 : i; }; return [...set].sort((a, b) => (rank(a) - rank(b)) || a.localeCompare(b)); };
   function ctlNew(j, n) {
@@ -1812,7 +1816,7 @@ html[data-ui="new"].modal-open body{overflow:hidden}
       <h5>Flexo jobs not at the press yet (${up.length})</h5>${up.length ? `<table class="ship-t fa-t">${th}<tbody>${up.sort(sortDue).map(rowOf).join("")}</tbody></table>` : `<p class="mut">No flexo jobs are waiting in order entry, on hold or in Ready for Press.</p>`}</section>`;
     const need = faNeeds(), est = j => { const e = faEst(j); return e.ok ? hm(e.min) : `<span class="mut" title="No footage in SOS, so this is make ready only">${hm(e.min)} *</span>`; };
     const needHtml = `<section class="fa-need"><div class="fa-need-h"><h4>Needs scheduling <span class="mut">(${need.length})</span></h4><span class="spacer"></span>${isEditor && need.length ? `<button type="button" class="btn" data-fa-suggest>Suggest a schedule</button>` : ""}${isAdmin ? `<button type="button" class="btn quiet" data-fa-settings>Press settings</button>` : ""}</div>
-      ${need.length ? `<div class="fa-need-s"><table class="ship-t fa-t"><thead><tr><th>Job</th><th>Customer</th><th>Now at</th><th>Due</th><th class="r">Feet</th><th class="r">Est. press time</th><th></th></tr></thead><tbody>${need.map(j => { const c = classify(j), f = feetOf(j), id = esc(j.orderNum); return `<tr><td><button type="button" class="linkish" data-cal="${id}"><b>${esc(shortNum(j.orderNum))}</b></button></td><td>${esc(j.customer)}</td><td>${esc(j.location)}</td><td><span class="pill ${pillCls(c)}">${md(j.dueDate)}</span></td><td class="r num">${f ? Math.round(f).toLocaleString("en-US") : ""}</td><td class="r num">${est(j)}</td><td class="fa-act">${isEditor ? `<button type="button" class="btn" data-fa-edit="${id}">Schedule</button>` : ""}</td></tr>`; }).join("")}</tbody></table></div>` : `<p class="mut" style="margin:4px 0 0">Every job on the FA and every flexo job waiting for it has a planned run.</p>`}</section>`;
+      ${need.length ? `<div class="fa-need-s"><table class="ship-t fa-t"><thead><tr><th>Job</th><th>Customer</th><th>Now at</th><th>Due</th><th class="r">Feet</th><th class="r">Est. press time</th><th></th></tr></thead><tbody>${need.map(j => { const c = classify(j), f = feetOf(j), id = esc(j.orderNum); return `<tr class="ship-row" data-ready-job="${id}" tabindex="0" title="Open the order details"><td><b>${esc(shortNum(j.orderNum))}</b></td><td>${esc(j.customer)}</td><td>${esc(j.location)}</td><td><span class="pill ${pillCls(c)}">${md(j.dueDate)}</span></td><td class="r num">${f ? Math.round(f).toLocaleString("en-US") : ""}</td><td class="r num">${est(j)}</td><td class="fa-act">${isEditor ? `<button type="button" class="btn" data-fa-edit="${id}">Schedule</button>` : ""}</td></tr>`; }).join("")}</tbody></table></div>` : `<p class="mut" style="margin:4px 0 0">Every job on the FA and every flexo job waiting for it has a planned run.</p>`}</section>`;
     faFit(); labEl.innerHTML = needHtml + faCalHtml(cal, head) + table;
   }
   // Scheduler popup for one job: pick the days on a small calendar. Days after the SOS due date are blocked unless the job is already past due.
@@ -2215,6 +2219,7 @@ html[data-ui="new"].modal-open body{overflow:hidden}
     else if (e.target.closest("[data-ship-order]")) { openOrder(e.target.closest("[data-ship-order]").dataset.shipOrder); }
   });
   labEl.addEventListener("change", e => { const mz = e.target.closest("[data-mat-zero]"); if (mz) { matZero = mz.checked; renderMat(); return; } const mc = e.target.closest("[data-mat-cat]"); if (mc) { matCat = mc.value; renderMat(); return; } const s = e.target.closest("[data-ship-days]"); if (s) { shipDays = +s.value || 90; ships = null; renderLab(); } });
+  labEl.addEventListener("keydown", e => { const r = e.target.closest("tr[data-ready-job]"); if (r && e.target === r && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); r.click(); } });
   labEl.addEventListener("dragstart", e => { const c = e.target.closest("[data-cal]"); if (!c) return; e.dataTransfer.setData("text/plain", c.dataset.cal); e.dataTransfer.effectAllowed = "move"; });
   labEl.addEventListener("dragover", e => { const d = e.target.closest("[data-day]"); if (!d) return; e.preventDefault(); for (const x of labEl.querySelectorAll(".cal-day.drop")) if (x !== d) x.classList.remove("drop"); d.classList.add("drop"); });
   labEl.addEventListener("dragleave", e => { if (!labEl.contains(e.relatedTarget)) for (const x of labEl.querySelectorAll(".cal-day.drop")) x.classList.remove("drop"); });
@@ -2224,7 +2229,7 @@ html[data-ui="new"].modal-open body{overflow:hidden}
   onDetail("click", e => { const b = e.target.closest("[data-shiprdy-save],[data-sr-add],[data-sr-dup],[data-sr-del]"); if (!b) return; const id = b.closest("[data-for]").dataset.for;
     if (b.matches("[data-shiprdy-save]")) { saveShipReady(id); return; }
     const d = shipDraft(id, true), i = b.closest("[data-sr-box]") ? +b.closest("[data-sr-box]").dataset.srBox : -1;
-    if (b.matches("[data-sr-add]")) d.boxes.push({ dims: "", weight: "", count: "" }); else if (b.matches("[data-sr-dup]")) d.boxes.splice(i + 1, 0, { ...d.boxes[i] }); else d.boxes.splice(i, 1);
+    if (b.matches("[data-sr-add]")) d.boxes.push({ dims: "", weight: "", count: "", notes: "" }); else if (b.matches("[data-sr-dup]")) d.boxes.splice(i + 1, 0, { ...d.boxes[i] }); else d.boxes.splice(i, 1);
     renderRows(); });
   onDetail("click", e => { const b = e.target.closest("[data-sched-save],[data-sched-clear]"); if (!b) return; const box = b.closest("[data-for]"); setSched(box.dataset.for, b.matches("[data-sched-clear]") ? "" : box.querySelector("[data-sched]").value); });
   // ---------- Account: your login, password, and who can do what ----------
