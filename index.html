@@ -256,6 +256,7 @@ body.cust .tile:has(#tAllN){order:1} body.cust .tile.today{order:2} body.cust .t
 html[data-ui="new"] #jobModal .modal-card{width:min(1480px,100%)} html[data-ui="new"] #jobModal .modal-body .detail-grid{grid-template-columns:minmax(0,2fr) minmax(320px,1fr)}
 .gt-legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin:10px 0 0} .gt-legend i{display:inline-block;width:18px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--accent)}
 .shipcol{display:none} body.cust .h-trk,body.cust .c-trk,body[data-view="recent"] .shipcol{display:table-cell} body.tv .shipcol{display:none!important} body[data-view="recent"]:not(.cust) .c-notes,body[data-view="recent"]:not(.cust) .h-notes,body[data-view="recent"]:not(.cust) .c-own,body[data-view="recent"]:not(.cust) th[data-sort="owner"]{display:none!important}
+.navbar{margin-bottom:14px} body.cust #locFilterWrap,body.cust label:has(#locFilter){display:none!important}
 body:not(.cust) .cust-only{display:none!important} body.cust .c-rep,body.cust .tile.paper{display:none!important} body:not([data-view="recent"]) .c-shd,body:not([data-view="recent"]) .h-shd{display:none!important} .c-shd{font-size:12.5px;line-height:1.45;white-space:nowrap} .c-trk{font-size:12.5px;line-height:1.45;white-space:nowrap} .c-trk a,.rel-t a{color:inherit;text-decoration:underline;text-underline-offset:2px}
 .feed-box input{font-family:ui-monospace,Menlo,monospace}
 body.cust .c-notes,body.cust .h-notes,body.cust .c-own,body.cust #refreshBtn,body.cust #viewSeg [data-view="tv"],body.cust #viewSeg [data-view="mine"],body.cust #viewSeg [data-view="hot"],body.cust #soonWrap,body.cust #groupBy option[value="owner"]{display:none!important}
@@ -751,19 +752,7 @@ html[data-ui="new"].modal-open body{overflow:hidden}
 </header>
 <div class="custbar" id="custBar" hidden></div>
 
-<section class="strip" aria-label="Totals">
-  <button type="button" class="tile late" data-jump="late"><span class="lbl">Overdue</span><span class="big num" id="tLateN">–</span><span class="sub num" id="tLateD">&nbsp;</span></button>
-  <button type="button" class="tile today" data-jump="today"><span class="lbl">Due today</span><span class="big num" id="tTodayN">–</span><span class="sub num" id="tTodayD">&nbsp;</span></button>
-  <button type="button" class="tile soon" data-jump="soon"><span class="lbl">Next 2 days</span><span class="big num" id="tSoonN">–</span><span class="sub num" id="tSoonD">&nbsp;</span></button>
-  <button type="button" class="tile paper" data-jump="paper" title="Orders waiting on material (ON HOLD - NEED PAPER). Click to list them."><span class="lbl">On hold for paper</span><span class="big num" id="tPaperN">–</span><span class="sub num" id="tPaperD">&nbsp;</span></button>
-  <button type="button" class="tile" data-jump="all"><span class="lbl">In production</span><span class="big num" id="tAllN">–</span><span class="sub num" id="tAllD">&nbsp;</span></button>
-  <button type="button" class="tile ready" data-jump="ready" title="Finished and waiting to go out. Click to open the Ready to ship view."><span class="lbl">Ready to ship</span><span class="big num" id="tReadyN">–</span><span class="sub num" id="tReadyD">&nbsp;</span></button>
-  <button type="button" class="tile hold" data-jump="held" title="Entered but not released to production yet. Click to open the Held view."><span class="lbl">Order entry</span><span class="big num" id="tOeN">–</span><span class="sub num" id="tOeD">&nbsp;</span></button>
-  <button type="button" class="tile hold" data-jump="held" title="On hold. Click to open the Held view."><span class="lbl">On hold</span><span class="big num" id="tHoldN">–</span><span class="sub num" id="tHoldD">&nbsp;</span></button>
-</section>
-<section class="locstrip" id="locStrip" aria-label="Open orders by location"></section>
-
-<div class="bar" role="toolbar" aria-label="Views">
+<div class="bar navbar" id="navBar" role="navigation" aria-label="Sections and views">
   <div class="seg main-seg" id="mainSeg" role="group" aria-label="Sections">
     <button type="button" data-group="orders" aria-pressed="true">Orders</button>
     <button type="button" class="lab-only" data-group="schedule" aria-pressed="false">Schedule</button>
@@ -786,6 +775,20 @@ html[data-ui="new"].modal-open body{overflow:hidden}
     <button type="button" class="lab-only" data-view="ship" aria-pressed="false">Shipping</button>
     <button type="button" class="lab-only admin-only" data-view="rep" aria-pressed="false">Reports</button>
   </div>
+</div>
+<section class="strip" aria-label="Totals">
+  <button type="button" class="tile late" data-jump="late"><span class="lbl">Overdue</span><span class="big num" id="tLateN">–</span><span class="sub num" id="tLateD">&nbsp;</span></button>
+  <button type="button" class="tile today" data-jump="today"><span class="lbl">Due today</span><span class="big num" id="tTodayN">–</span><span class="sub num" id="tTodayD">&nbsp;</span></button>
+  <button type="button" class="tile soon" data-jump="soon"><span class="lbl">Next 2 days</span><span class="big num" id="tSoonN">–</span><span class="sub num" id="tSoonD">&nbsp;</span></button>
+  <button type="button" class="tile paper" data-jump="paper" title="Orders waiting on material (ON HOLD - NEED PAPER). Click to list them."><span class="lbl">On hold for paper</span><span class="big num" id="tPaperN">–</span><span class="sub num" id="tPaperD">&nbsp;</span></button>
+  <button type="button" class="tile" data-jump="all"><span class="lbl">In production</span><span class="big num" id="tAllN">–</span><span class="sub num" id="tAllD">&nbsp;</span></button>
+  <button type="button" class="tile ready" data-jump="ready" title="Finished and waiting to go out. Click to open the Ready to ship view."><span class="lbl">Ready to ship</span><span class="big num" id="tReadyN">–</span><span class="sub num" id="tReadyD">&nbsp;</span></button>
+  <button type="button" class="tile hold" data-jump="held" title="Entered but not released to production yet. Click to open the Held view."><span class="lbl">Order entry</span><span class="big num" id="tOeN">–</span><span class="sub num" id="tOeD">&nbsp;</span></button>
+  <button type="button" class="tile hold" data-jump="held" title="On hold. Click to open the Held view."><span class="lbl">On hold</span><span class="big num" id="tHoldN">–</span><span class="sub num" id="tHoldD">&nbsp;</span></button>
+</section>
+<section class="locstrip" id="locStrip" aria-label="Open orders by location"></section>
+
+<div class="bar" role="toolbar" aria-label="Views">
   <label class="ctl" id="ownerFilterWrap" hidden>Jobs for
     <select id="ownerFilter"></select>
   </label>
