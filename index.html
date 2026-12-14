@@ -226,6 +226,8 @@ html[data-ui="new"] .modal-card.fa-pop{width:min(860px,100%);height:auto;max-hei
 .custbar[hidden]{display:none} .custbar .spacer{flex:1} .custbar .btn{padding:4px 12px}
 body.tv .custbar{display:none}
 body.cust .detail-grid{display:block}
+body:not(.cust) .cust-only{display:none!important} .c-trk{font-size:12.5px;line-height:1.45;white-space:nowrap} .c-trk a,.rel-t a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.feed-box input{font-family:ui-monospace,Menlo,monospace}
 body.cust .c-notes,body.cust .h-notes,body.cust .c-own,body.cust #refreshBtn,body.cust #viewSeg [data-view="tv"],body.cust #viewSeg [data-view="mine"],body.cust #viewSeg [data-view="hot"],body.cust #soonWrap,body.cust #groupBy option[value="owner"]{display:none!important}
 
 /* Toolbar */
@@ -737,6 +739,7 @@ html[data-ui="new"].modal-open body{overflow:hidden}
     <button type="button" data-view="all" aria-pressed="false">All open</button>
     <button type="button" data-view="ready" aria-pressed="false">Ready to ship</button>
     <button type="button" data-view="held" aria-pressed="false">Held</button>
+    <button type="button" class="cust-only" data-view="recent" aria-pressed="false">Shipped</button>
     <button type="button" data-view="mine" aria-pressed="false">My jobs</button>
     <button type="button" data-view="tv" aria-pressed="false">TV mode</button>
     <button type="button" class="lab-only" data-view="cal" aria-pressed="false">Calendar</button>
@@ -804,6 +807,7 @@ html[data-ui="new"].modal-open body{overflow:hidden}
       <th class="sortable r" data-sort="amount">Amount</th>
       <th class="sortable c-own" data-sort="owner">Owner</th>
       <th class="h-notes">Notes</th>
+      <th class="cust-only h-trk">Tracking</th>
       <th class="print-only">Initials / Done</th>
       <th class="caret"></th>
     </tr></thead>
@@ -897,9 +901,16 @@ html[data-ui="new"].modal-open body{overflow:hidden}
   const shortNum = s => /^\d{8}/.test(s) ? s.slice(4) : s; // 20261640 -> 1640; web orders (1010096) stay as is
 
   // ---------- classify ----------
+  // Tracking: a shipment is "shipped" from the server's flag, never from whether a tracking number happens to be on file
+  const trkUrl = (t, c) => { const x = String(t || "").replace(/\s+/g, ""), k = String(c || "").toLowerCase(); if (/^1Z/i.test(x) || k.includes("ups")) return "https://www.ups.com/track?tracknum=" + encodeURIComponent(x); if (k.includes("fedex") || /^(\d{12}|\d{15})$/.test(x)) return "https://www.fedex.com/fedextrack/?trknbr=" + encodeURIComponent(x); if (k.includes("usps") || k.includes("stamps") || /^9\d{21}$/.test(x)) return "https://tools.usps.com/go/TrackConfirmAction?tLabels=" + encodeURIComponent(x); return ""; };
+  const relShipped = r => r.shipped ?? !!(r.shipDate || r.tracking);
+  const trkHtml = r => { if (!r.tracking) return relShipped(r) ? `<span class="mut">No tracking number on file</span>` : ""; const u = trkUrl(r.tracking, r.carrier); return u ? `<a href="${esc(u)}" target="_blank" rel="noopener" data-trk title="Track this shipment">${esc(r.tracking)}</a>` : esc(r.tracking); };
+  const trkCell = j => { const a = (j.releases || []).filter(relShipped); if (!a.length) return ""; return a.slice(0, 2).map(r => `<div>${r.tracking ? trkHtml(r) : `<span class="mut">Shipped${r.shipDate ? " " + md(r.shipDate) : ""}, no tracking on file</span>`}</div>`).join("") + (a.length > 2 ? `<div class="mut">+${a.length - 2} more</div>` : ""); };
+  document.addEventListener("click", e => { if (e.target.closest && e.target.closest("a[data-trk]")) e.stopPropagation(); }, true); // a tracking link opens the carrier, not the order
   function classify(j) {
     const t = dayNum(todayISO()), d = dayNum(j.dueDate), n = notes[j.orderNum] || {};
     if (n.pinned) { j = { ...j, stage: "production", closedAt: null }; }
+    if (j.closedAt && cust) { const sd = (j.releases || []).map(r => r.shipDate).filter(Boolean).sort().pop(); return { cls: "closed", extra: "", label: j.location === "CANCELLED" ? "Cancelled" : sd ? `Shipped ${md(sd)}` : `Closed ${md(fmtET.format(new Date(j.closedAt)))}`, daysLate: 0, delta: d - t }; }
     if (j.closedAt) { // history: how did it land against its due date?
       if (j.details?.backfill && j.details.closedFrom && j.details.closedFrom !== "shipment") return { cls: "closed", extra: "", label: "Closed in SOS · no ship date on record", daysLate: 0, delta: d - t };
       const c = dayNum(fmtET.format(new Date(j.closedAt))), diff = c - d;
@@ -931,7 +942,7 @@ html[data-ui="new"].modal-open body{overflow:hidden}
     for (const j of pool()) {
       const c = classify(j); if (!matchesSearch(j)) continue;
       if (view === "recent") {
-        if (j.closedAt && (Date.now() - new Date(j.closedAt).getTime()) > recentDays * 86400000) continue;
+        if (j.closedAt && (Date.now() - new Date(j.closedAt).getTime()) > (cust ? 45 : recentDays) * 86400000) continue;
       } else if (view === "all" || view === "held" || view === "ready") {
         if (statusFilter === "late" && c.cls !== "late") continue;
         if (statusFilter === "today" && c.cls !== "today") continue;
@@ -974,7 +985,7 @@ html[data-ui="new"].modal-open body{overflow:hidden}
     return out;
   }
   function groupKey(j) {
-    if (view === "recent") return j.closedAt ? "Closed in SOS" : "Shipped, not yet billed in SOS";
+    if (view === "recent") return cust ? "Shipped in the last 45 days" : j.closedAt ? "Closed in SOS" : "Shipped, not yet billed in SOS";
     if ((view !== "all" && view !== "held" && view !== "ready") || groupBy === "none") return null;
     if (groupBy === "location") return j.location || "No location";
     if (groupBy === "due") return j.dueDate;
@@ -1077,6 +1088,7 @@ html[data-ui="new"].modal-open body{overflow:hidden}
       <td class="r num">${tvMoney(j.amount)}</td>
       <td class="c-own">${n.owner ? `<span class="owner-chip">${esc(n.owner)}</span>` : `<span class="owner-chip none">unassigned</span>`}</td>
       <td class="c-notes">${SHOW_QTY_FLAG && j.details?.short && NEWUI ? `<span class="pin-tag short" title="${qtyShort(j)}">Qty mismatch</span>` : ""}${NEWUI && !cust && faLate(j) ? `<span class="pin-tag short" title="${esc(faLate(j))}">Scheduled late</span>` : ""}${notePreview(n)}</td>
+      <td class="cust-only c-trk">${cust ? trkCell(j) : ""}</td>
       <td class="print-only"></td>
       <td class="caret">${isOpen ? "▲" : "▼"}</td></tr>`;
   }
@@ -1084,7 +1096,7 @@ html[data-ui="new"].modal-open body{overflow:hidden}
     renderLab();
     const list = visibleJobs(), tv = document.body.classList.contains("tv");
     emptyEl.hidden = list.length > 0; $("#grid").hidden = list.length === 0;
-    $("#emptyText").textContent = search ? "No jobs match that search." : view === "mine" ? `No late or due jobs assigned to ${ownerFilter || "nobody"}.` : view === "all" || view === "held" || view === "ready" ? "No jobs match these filters." : view === "recent" ? "Nothing has shipped or closed in this window yet. History starts collecting from the first sync after this update." : "The floor is clear for today.";
+    $("#emptyText").textContent = search ? "No jobs match that search." : view === "mine" ? `No late or due jobs assigned to ${ownerFilter || "nobody"}.` : view === "all" || view === "held" || view === "ready" ? "No jobs match these filters." : view === "recent" && cust ? "Nothing has shipped in the last 45 days." : view === "recent" ? "Nothing has shipped or closed in this window yet. History starts collecting from the first sync after this update." : "The floor is clear for today.";
     let h = "", lastKey = null, sum = 0, h2 = "";
     const twoCol = tv && list.length >= 8, half = twoCol ? Math.ceil(list.length / 2) : Infinity; let idx = 0;
     for (const j of list) {
@@ -1092,7 +1104,7 @@ html[data-ui="new"].modal-open body{overflow:hidden}
       const k = groupKey(j);
       if (k !== null && k !== lastKey) {
         const grp = list.filter(x => groupKey(x) === k); const gs = grp.reduce((s, x) => s + (+x.amount || 0), 0);
-        h += `<tr class="group"><td colspan="14">${esc(groupLabel(k))}<span class="n">${grp.length} job${grp.length === 1 ? "" : "s"} · ${money(gs)}</span></td></tr>`;
+        h += `<tr class="group"><td colspan="15">${esc(groupLabel(k))}<span class="n">${grp.length} job${grp.length === 1 ? "" : "s"} · ${money(gs)}</span></td></tr>`;
         lastKey = k;
       }
       const isOpen = openJob === j.orderNum && !tv && !NEWUI;
@@ -1101,7 +1113,7 @@ html[data-ui="new"].modal-open body{overflow:hidden}
     }
     // On the TV five columns are hidden, so the totals row has to span the eight that are left or it pads the table with empty columns
     if (list.length && tv) h += `<tr class="total"><td class="stripe"></td><td colspan="5">${list.length} job${list.length === 1 ? "" : "s"}</td><td class="r num">${tvMoney(sum)}</td><td></td></tr>`;
-    else if (list.length) h += `<tr class="total"><td class="stripe"></td><td colspan="8">${list.length} job${list.length === 1 ? "" : "s"}</td><td class="r num">${money(sum)}</td><td colspan="4"></td></tr>`;
+    else if (list.length) h += `<tr class="total"><td class="stripe"></td><td colspan="8">${list.length} job${list.length === 1 ? "" : "s"}</td><td class="r num">${money(sum)}</td><td colspan="5"></td></tr>`;
     // A sync (or anyone else's note) redraws the rows. Keep a half-typed note and the cursor where they were.
     const act = document.activeElement, keep = act && act.id && act.id.startsWith("note_") ? { id: act.id, s: act.selectionStart, e: act.selectionEnd } : null;
     const g2 = $("#grid2"), r2 = $("#rows2");
@@ -1206,7 +1218,7 @@ html[data-ui="new"].modal-open body{overflow:hidden}
   function releasesHtml(j) {
     const a = j.releases || []; if (!cust || !a.length) return "";
     const to = r => { const s = r.shipTo; if (!s) return ""; return [s.company, s.contact && s.contact !== s.company ? s.contact : "", ...(s.lines || []), s.cityLine].filter(Boolean).map(esc).join("<br>"); };
-    return `<table class="rel-t"><thead><tr><th>Shipment</th><th>Ship to</th><th>Service</th><th>Status</th><th>Tracking</th></tr></thead><tbody>${a.map(r => `<tr><td><b>${esc(r.number)}</b></td><td>${to(r)}</td><td>${esc(r.method || "")}</td><td class="st">${r.shipDate ? `Shipped ${md(r.shipDate)}` : r.tracking ? "Shipped" : "Not shipped yet"}</td><td>${esc(r.tracking || "")}</td></tr>`).join("")}</tbody></table>`;
+    return `<table class="rel-t"><thead><tr><th>Shipment</th><th>Ship to</th><th>Service</th><th>Status</th><th>Tracking</th></tr></thead><tbody>${a.map(r => `<tr><td><b>${esc(r.number)}</b></td><td>${to(r)}</td><td>${esc(r.method || "")}</td><td class="st">${relShipped(r) ? (r.shipDate ? `Shipped ${md(r.shipDate)}` : "Shipped") : "Not shipped yet"}</td><td>${trkHtml(r)}</td></tr>`).join("")}</tbody></table>`;
   }
   function orderDetails(j) {
     const d = j.details; if (!d) return `<div class="field od"><label>Order details</label><p class="ro-note">Order details load with the next SOS sync.</p></div>`;
@@ -1220,7 +1232,7 @@ html[data-ui="new"].modal-open body{overflow:hidden}
       ${d.message ? `<p class="od-msg"><b>Customer message:</b> ${esc(d.message)}</p>` : ""}${d.comment && !cust ? `<p class="od-msg"><b>Comment:</b> ${esc(d.comment)}</p>` : ""}</div>`;
   }
   function detailRow(j, n) {
-    return `<tr class="detail" data-for="${esc(j.orderNum)}"><td colspan="14">${detailInner(j, n)}</td></tr>`;
+    return `<tr class="detail" data-for="${esc(j.orderNum)}"><td colspan="15">${detailInner(j, n)}</td></tr>`;
   }
   const locChoices = j => { const set = new Set((sosLocs || LOC_ORDER).map(x => String(x).toUpperCase()).filter(x => x !== "TESTING" && x !== "CANCELLED")); set.add(j.location); const rank = k => { const i = LOC_ORDER.indexOf(k); return i < 0 ? 99 : i; }; return [...set].sort((a, b) => (rank(a) - rank(b)) || a.localeCompare(b)); };
   function ctlNew(j, n) {
@@ -2223,10 +2235,12 @@ html[data-ui="new"].modal-open body{overflow:hidden}
     client_portal: ["Client Portal", "A customer login. Sees only that customer's orders, view only. No notes, no internal information."],
     none: ["No access", "This login has not been given access."] };
   const acct = document.createElement("div"); acct.className = "modal"; acct.id = "acctPop"; acct.hidden = true; document.body.appendChild(acct);
-  let team = null, acctMsg = "", acctBusy = false, resetBox = null;
-  const closeAcct = () => { acct.hidden = true; acct.innerHTML = ""; acctMsg = ""; resetBox = null; };
+  let team = null, acctMsg = "", acctBusy = false, resetBox = null, feedKeys = null, feedBox = null;
+  const FEED_URL = "https://tavjvbxxqolmryszxxos.supabase.co/functions/v1/customer-feed";
+  const loadFeedKeys = async () => { try { const { data } = await sb.rpc("hotlist_feed_key_list"); feedKeys = Array.isArray(data) ? data : []; } catch { feedKeys = []; } };
+  const closeAcct = () => { acct.hidden = true; acct.innerHTML = ""; acctMsg = ""; resetBox = null; feedBox = null; };
   async function openAcct() { acct.hidden = false; acct.innerHTML = `<div class="modal-card lab-pop acct-card"><div class="modal-head"><div><h2>Account</h2></div><button type="button" class="modal-x" data-acct-close aria-label="Close">✕</button></div><div class="modal-body"><p class="mut">Loading…</p></div></div>`;
-    const { data, error } = await sb.rpc("hotlist_team"); team = error ? null : data; renderAcct(); }
+    const { data, error } = await sb.rpc("hotlist_team"); team = error ? null : data; if (team?.me?.admin && custList.length) await loadFeedKeys(); renderAcct(); }
   function renderAcct() {
     if (acct.hidden) return; const t = team, m = t && t.me;
     if (!m) { acct.querySelector(".modal-body").innerHTML = `<p class="mut">Couldn't load your account. Close this and try again.</p>`; return; }
@@ -2251,11 +2265,20 @@ html[data-ui="new"].modal-open body{overflow:hidden}
         <form data-acct-add class="acct-add"><input type="text" name="name" placeholder="Full name" required maxlength="80"><input type="email" name="email" placeholder="name@huskylabels.com" required><select name="role">${opts("sales_viewer")}</select><button type="submit" class="btn primary" ${acctBusy ? "disabled" : ""}>Add user</button></form>
         <p class="mut">No email is sent. Tell the person to open the board and click "Forgot your password?" to set their password. If they already have a die library login, this only sets their access level here.</p>` : ""}
       ${custRows ? `<div class="det-h"><h4>Customer logins</h4></div><table class="ship-t acct-t"><thead><tr><th>Customer</th><th>Email</th><th>Access level</th><th>Status</th></tr></thead><tbody>${custRows}</tbody></table>` : ""}
+      ${m.admin && custList.length ? `<div class="det-h"><h4>Customer data feeds <span class="mut">read-only order data for a customer's own software</span></h4></div>
+        <p class="mut">A feed key lets a customer's system read that customer's open orders, shipments, tracking and box details as data, without a login. Each key works for one customer only and cannot change anything. Creating a key turns the feed on for that customer, so only make one when they are ready for it.</p>
+        <form data-feed-add class="acct-add"><select name="customer">${custList.map(c => `<option value="${esc(c.key)}">${esc(c.name)}</option>`).join("")}</select><input type="text" name="label" placeholder="What is it for? For example: ERP agent" maxlength="80"><button type="submit" class="btn primary" ${acctBusy ? "disabled" : ""}>Create feed key</button></form>
+        ${feedBox ? `<div class="reset-box feed-box"><b>Feed key for ${esc(feedBox.name)}</b>Copy it now. It is shown only this once, and the board keeps no copy of it. Send it to them the way you would send a password.
+          <div class="row"><input type="text" readonly value="${esc(feedBox.key)}" data-feed-key onfocus="this.select()"><button type="button" class="btn" data-feed-copy>Copy key</button></div>
+          <span class="mut">Feed address: ${esc(FEED_URL)} · they send the key in a header named x-api-key.</span></div>` : ""}
+        ${(feedKeys || []).length ? `<table class="ship-t acct-t"><thead><tr><th>Customer</th><th>For</th><th>Key ends in</th><th>Created</th><th>Last used</th><th class="r">Times used</th><th></th></tr></thead><tbody>${feedKeys.map(k => `<tr><td><b>${esc((custList.find(c => c.key === k.customer) || {}).name || k.customer)}</b></td><td class="mut">${esc(k.label || "")}</td><td class="mut">…${esc(k.hint || "")}</td><td class="mut">${esc(ago(k.created_at))}${k.created_by ? " · " + esc(String(k.created_by).split("@")[0]) : ""}</td><td class="mut">${esc(ago(k.last_used_at))}</td><td class="r">${k.uses || 0}</td><td>${k.revoked_at ? `<span class="pill soon">Turned off</span>` : `<button type="button" class="acct-link" data-feed-off="${k.id}">Turn off</button>`}</td></tr>`).join("")}</tbody></table>` : `<p class="mut">No feed keys yet.</p>`}` : ""}
       ${m.role === "client_portal" ? "" : `<div class="det-h"><h4>What each access level can do</h4></div>
         <table class="ship-t acct-t"><thead><tr><th>Level</th><th>What it allows</th></tr></thead><tbody>${["global_admin", "internal_ops", "sales_viewer", "client_portal"].map(k => `<tr><td><b>${ROLES[k][0]}</b></td><td class="wrap-td">${ROLES[k][1]}</td></tr>`).join("")}</tbody></table>`}`;
   }
   acct.addEventListener("mousedown", e => { acct._down = e.target === acct; });
   acct.addEventListener("click", async e => { if ((e.target === acct && acct._down) || e.target.closest("[data-acct-close]")) { closeAcct(); return; }
+    const fc = e.target.closest("[data-feed-copy]"); if (fc && feedBox) { try { await navigator.clipboard.writeText(feedBox.key); toast("Key copied"); } catch (x) { acct.querySelector("[data-feed-key]")?.select(); toast("Press Ctrl+C or Cmd+C to copy"); } return; }
+    const fo = e.target.closest("[data-feed-off]"); if (fo && !acctBusy) { acctBusy = true; const { error } = await sb.rpc("hotlist_feed_key_revoke", { p_id: +fo.dataset.feedOff }); acctBusy = false; acctMsg = error ? `Couldn't turn that key off: ${error.message}` : "That feed key is turned off. Anything using it stops getting data right away."; await loadFeedKeys(); renderAcct(); return; }
     const cp = e.target.closest("[data-reset-copy]"); if (cp && resetBox) { try { await navigator.clipboard.writeText(resetBox.url); toast("Link copied"); } catch (x) { acct.querySelector("[data-reset-url]")?.select(); toast("Press Ctrl+C or Cmd+C to copy"); } return; }
     const rb = e.target.closest("[data-reset-for]"); if (!rb || acctBusy) return; acctBusy = true; const email = rb.dataset.resetFor, first = rb.dataset.resetName || "there";
     const { data, error } = await sb.rpc("hotlist_admin_reset_link", { p_email: email }); acctBusy = false;
@@ -2269,6 +2292,9 @@ html[data-ui="new"].modal-open body{overflow:hidden}
     acctMsg = error ? `Couldn't change that: ${error.message}` : `${s.dataset.roleFor} is now ${ROLES[s.value][0]}. It takes effect the next time they load the board.`;
     const r = await sb.rpc("hotlist_team"); if (!r.error) team = r.data; renderAcct(); });
   acct.addEventListener("submit", async e => { e.preventDefault(); const f = e.target;
+    if (f.matches("[data-feed-add]")) { if (acctBusy) return; acctBusy = true; const ck = f.customer.value, { data, error } = await sb.rpc("hotlist_feed_key_create", { p_customer: ck, p_label: f.label.value }); acctBusy = false;
+      if (error || !data?.key) { acctMsg = `Couldn't create a feed key: ${error ? error.message : "no response"}`; feedBox = null; } else { acctMsg = ""; feedBox = { key: data.key, name: (custList.find(c => c.key === ck) || {}).name || ck }; }
+      await loadFeedKeys(); renderAcct(); return; }
     if (f.matches("[data-acct-pw]")) { const a = f.p1.value, b = f.p2.value; if (a !== b) { acctMsg = "Those two passwords don't match. Nothing was changed."; renderAcct(); return; }
       const { error } = await sb.auth.updateUser({ password: a }); acctMsg = error ? `Couldn't save the password: ${error.message}` : "Your password is changed."; renderAcct(); }
     else if (f.matches("[data-acct-add]") && !acctBusy) { acctBusy = true; const email = f.email.value.trim().toLowerCase(), role = f.role.value;
