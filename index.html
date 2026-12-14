@@ -1324,7 +1324,9 @@ html[data-ui="new"].modal-open body{overflow:hidden}
   const NEWUI = document.documentElement.getAttribute("data-ui") === "new";
   const FINISH_LOCS = ["ON LASER", "ON ABG", "ON SHEETER", "ON ROTOFLEX", "ON KITTING", "ON SHRINKWRAP"], PRESS_LOCS = ["ON EPSON 1", "ON FA"];
   const locName = l => String(l || "").replace(/^ON (?!HOLD)/, "").toLowerCase().replace(/[a-z]+/g, w => w.length <= 3 && !/^(on|for|to|die)$/.test(w) ? w.toUpperCase() : w[0].toUpperCase() + w.slice(1)).replace(/\bOn Hold\b/, "On hold");
-  const hasFoil = j => j.location === "ON FOIL EMBOSS" || /hot\s*foil|foil\s*stamp|cold\s*foil|\bfoil\b|emboss/i.test([...(j.details?.fields || []).map(f => f.value), ...(j.details?.lines || []).map(l => `${l.item} ${l.desc}`)].join(" "));
+  // Foil stamping / embossing is called out in the Ink part of a line ("Ink, CMYK, Black, Foil, Emboss"). A stock such as "Shiny Gold Foil" or "Dull Gold Foil" sits before "Ink" and is NOT foil stamping.
+  const foilInText = t => { t = String(t || ""); if (/foil\s*stamp|hot\s*foil|cold\s*foil|hot\s*stamp/i.test(t)) return true; const m = /\bInk\b[,:]?([\s\S]*?)(\bRewind\b|$)/i.exec(t); return !!m && /\b(foil|emboss\w*|deboss\w*)\b/i.test(m[1]); };
+  const hasFoil = j => j.location === "ON FOIL EMBOSS" || (j.details?.lines || []).some(l => foilInText(l.desc));
   function stepsHtml(j) {
     const loc = j.location || ""; if (loc === "CANCELLED" || j.details?.removed) return "";
     const foil = hasFoil(j), cls = j.details?.cls || "", press = /flexo/i.test(cls) && !/digital/i.test(cls) ? "FA" : /digital/i.test(cls) && !/flexo/i.test(cls) ? "Epson" : "Press", hold = j.stage === "hold" && !j.closedAt;
