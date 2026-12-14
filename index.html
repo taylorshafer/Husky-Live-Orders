@@ -256,7 +256,7 @@ body.cust .tile:has(#tAllN){order:1} body.cust .tile.today{order:2} body.cust .t
 html[data-ui="new"] #jobModal .modal-card{width:min(1480px,100%)} html[data-ui="new"] #jobModal .modal-body .detail-grid{grid-template-columns:minmax(0,2fr) minmax(320px,1fr)}
 .gt-legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin:10px 0 0} .gt-legend i{display:inline-block;width:18px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--accent)}
 .shipcol{display:none} body.cust .h-trk,body.cust .c-trk,body[data-view="recent"] .shipcol{display:table-cell} body.tv .shipcol{display:none!important} body[data-view="recent"]:not(.cust) .c-notes,body[data-view="recent"]:not(.cust) .h-notes,body[data-view="recent"]:not(.cust) .c-own,body[data-view="recent"]:not(.cust) th[data-sort="owner"]{display:none!important} body[data-view="recent"]:not(.cust) .c-ord{display:none!important}
-.navbar{margin-bottom:14px} body.cust #locFilterWrap,body.cust label:has(#locFilter){display:none!important}
+.navbar{margin-bottom:14px} body.cust #locFilterWrap,body.cust label:has(#locFilter){display:none!important} body.cust #allBar{display:none!important}
 body:not(.cust) .cust-only{display:none!important} body.cust .c-rep,body.cust .tile.paper{display:none!important} body:not([data-view="recent"]) .c-shd,body:not([data-view="recent"]) .h-shd{display:none!important} .c-shd{font-size:12.5px;line-height:1.45;white-space:nowrap} .c-trk{font-size:12.5px;line-height:1.45;white-space:nowrap} .c-trk a,.rel-t a{color:inherit;text-decoration:underline;text-underline-offset:2px}
 .feed-box input{font-family:ui-monospace,Menlo,monospace}
 body.cust .c-notes,body.cust .h-notes,body.cust .c-own,body.cust #refreshBtn,body.cust #viewSeg [data-view="tv"],body.cust #viewSeg [data-view="mine"],body.cust #viewSeg [data-view="hot"],body.cust #soonWrap,body.cust #groupBy option[value="owner"]{display:none!important}
@@ -1693,6 +1693,8 @@ html[data-ui="new"].modal-open body{overflow:hidden}
   function applyCust() {
     document.body.classList.toggle("cust", !!cust); document.body.classList.toggle("pv", PV && !cust);
     $("#search").placeholder = cust ? "Search job #, PO, item" : "Search job #, customer, PO, item";
+    if (cust) { groupBy = "due"; statusFilter = "all"; } else { let g = "location"; try { g = localStorage.getItem("hl.group") || "location"; } catch {} groupBy = g; }
+    { const gb = $("#groupBy"); if (gb) gb.value = groupBy; for (const b of document.querySelectorAll("#statusChips button")) b.setAttribute("aria-pressed", String(b.dataset.status === statusFilter)); }
     try { if (cust && !cust.preview) { localStorage.setItem("hl.portal", JSON.stringify({ key: cust.key, name: cust.name })); document.title = `${cust.name} · Husky Labels orders`; } else if (!cust && session) localStorage.removeItem("hl.portal"); } catch {}
     const bar = $("#custBar"); bar.hidden = !cust;
     bar.innerHTML = !cust ? "" : cust.preview ? `<span><b>Customer preview.</b> This is what ${esc(cust.name)} sees when they sign in: their orders only, view only, no notes.</span><span class="spacer"></span><button type="button" class="btn" id="custExit">Back to Husky view</button>` : `<span><b>${esc(cust.name)}</b> · Your orders with Husky Labels · View only</span>`;
