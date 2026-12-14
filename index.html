@@ -233,6 +233,27 @@ body.pv:not(.cust) #viewSeg button:not([data-ing]){display:none!important} body.
 .rep-tabs{margin:0 0 14px;flex-wrap:wrap} .rep-grid>[hidden],.kpis[hidden],.sales[hidden],.range-note[hidden]{display:none!important}
 .gate-links{margin:8px 0 0;display:flex;flex-direction:column;gap:6px} .gate-links div{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13px} .gate-links code{font-size:12px;background:color-mix(in srgb,var(--ink) 5%,var(--panel));padding:4px 8px;border-radius:6px;word-break:break-all}
 body.portal-gate .gate .card h2{font-size:22px} .gate .card .gate-sub{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:650;margin:2px 0 -4px}
+/* order progress: small monochrome steps (after Etsy / Urban Outfitters order trackers) */
+#modalHead .m-id{flex:1 1 auto;min-width:0} .steps{display:flex;margin:18px 0 0;width:min(860px,100%)} .step{flex:1;position:relative;display:flex;flex-direction:column;align-items:center;gap:7px;font-size:12px;line-height:1.25;color:var(--muted);text-align:center;min-width:0;padding:0 4px}
+.step::before{content:"";position:absolute;top:9px;right:50%;width:100%;height:1.5px;background:var(--line-strong)} .step:first-child::before{display:none}
+.step i{position:relative;z-index:1;width:20px;height:20px;border-radius:50%;border:1.5px solid var(--line-strong);background:var(--panel);display:grid;place-items:center;font-style:normal;font-size:11px;font-weight:700;line-height:1;color:transparent}
+.step.done i{background:var(--ink);border-color:var(--ink);color:var(--panel)} .step.done::before,.step.cur::before{background:var(--ink)}
+.step.cur i{border-color:var(--accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 16%,transparent)} .step.cur i::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent)} .step.cur span{color:var(--ink);font-weight:650}
+.steps.hold .step.cur i{border-color:var(--today);box-shadow:0 0 0 4px color-mix(in srgb,var(--today) 20%,transparent)} .steps.hold .step.cur i::after{background:var(--today)}
+.steps-note{margin:10px 0 0;font-size:13px;color:var(--today-ink);background:var(--today-bg);border-radius:8px;padding:7px 11px;display:inline-block} .steps-note.plain{color:var(--muted);background:none;padding:0}
+/* customer tiles: their order, no dollars, smaller */
+body.cust .strip .tile .sub{display:none} body.cust .strip .tile{padding-top:10px;padding-bottom:10px} body.cust .strip .tile .big{font-size:22px}
+body.cust .tile:has(#tAllN){order:1} body.cust .tile.today{order:2} body.cust .tile.soon{order:3} body.cust .tile.ready{order:4} body.cust .tile:has(#tOeN){order:5} body.cust .tile:has(#tHoldN){order:6} body.cust .tile.late{order:7}
+/* FA timeline */
+.fa-view{margin:0 0 12px} .gt{width:100%;border-collapse:collapse;table-layout:fixed} .gt th,.gt td{padding:0;border-bottom:1px solid var(--line);vertical-align:middle} .gt .gt-l{width:230px;padding:8px 12px 8px 2px;text-align:left;font-size:13px}
+.gt .gt-l small{display:block;color:var(--muted);font-size:11.5px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis} .gt .gt-l b{margin-right:6px}
+.gt-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))} .gt-dh{padding:8px 8px;border-left:1px solid var(--line);font-size:12px;text-align:left;font-weight:500} .gt-dh b{display:block;font-size:12.5px} .gt-dh span{color:var(--muted)} .gt-dh.today b{color:var(--accent)} .gt-dh.full span{color:var(--late)}
+.gt-d{position:relative;height:40px;border-left:1px solid var(--line);background-image:linear-gradient(to right,color-mix(in srgb,var(--ink) 5%,transparent) 1px,transparent 1px);background-size:calc(100% / var(--h,10)) 100%} .gt-d.today{background-color:color-mix(in srgb,var(--accent) 5%,transparent)} .gt-d.off{background:color-mix(in srgb,var(--ink) 4%,transparent)}
+.gt-b{font-style:normal;position:absolute;top:8px;bottom:8px;border-radius:5px;background:var(--accent);min-width:3px} .gt-b.auto{background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--accent) 55%,transparent) 0 6px,color-mix(in srgb,var(--accent) 30%,transparent) 6px 12px)} .gt-b.late{background:var(--late)} .gt-b.mr{opacity:.55;border-radius:5px 0 0 5px}
+.gt-hours{position:relative;height:16px;margin-top:6px} .gt-hours em{position:absolute;font-style:normal;font-size:10.5px;color:var(--muted);transform:translateX(-1px);white-space:nowrap;border-left:1px solid var(--line-strong);padding-left:4px}
+.gt-b b{display:block;font-size:11px;font-weight:600;color:#fff;line-height:24px;padding:0 7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis} .gt-b.auto b{color:var(--ink)}
+.rel-wrap{overflow-x:auto;max-width:100%} .rel-wrap .rel-t{width:100%;min-width:0} .rel-t td{overflow-wrap:anywhere}
+.gt-legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin:10px 0 0} .gt-legend i{display:inline-block;width:18px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--accent)}
 body:not(.cust) .cust-only{display:none!important} body.cust .c-rep,body.cust .tile.paper{display:none!important} body:not([data-view="recent"]) .c-shd,body:not([data-view="recent"]) .h-shd{display:none!important} .c-shd{font-size:12.5px;line-height:1.45;white-space:nowrap} .c-trk{font-size:12.5px;line-height:1.45;white-space:nowrap} .c-trk a,.rel-t a{color:inherit;text-decoration:underline;text-underline-offset:2px}
 .feed-box input{font-family:ui-monospace,Menlo,monospace}
 body.cust .c-notes,body.cust .h-notes,body.cust .c-own,body.cust #refreshBtn,body.cust #viewSeg [data-view="tv"],body.cust #viewSeg [data-view="mine"],body.cust #viewSeg [data-view="hot"],body.cust #soonWrap,body.cust #groupBy option[value="owner"]{display:none!important}
@@ -894,7 +915,7 @@ html[data-ui="new"].modal-open body{overflow:hidden}
   let groupBy = "location", statusFilter = "all", locFilter = "", search = "";
   let sortKey = "dueDate", sortDir = 1;
   let cust = null, custList = [], shipReady = {}, portalNames = new Set(); const shipDrafts = {}; const AS_Q = new URLSearchParams(location.search).get("as"); // customer view: {key,name,preview}
-  const QS0 = new URLSearchParams(location.search); let PV = false; try { const pv = QS0.get("preview"); if (pv === "1" || pv === "0") localStorage.setItem("hl.preview", pv); PV = localStorage.getItem("hl.preview") === "1"; } catch {} // PV: a per-browser preview of the new layout, nobody else is affected
+  const QS0 = new URLSearchParams(location.search); let PV = false; try { const pv = QS0.get("preview"); if (pv === "1" || pv === "0") localStorage.setItem("hl.preview", pv); PV = localStorage.getItem("hl.preview") !== "0"; } catch {} // PV: a per-browser preview of the new layout, nobody else is affected
   const PORTAL_Q = (QS0.get("portal") || "").toLowerCase().replace(/[^a-z0-9-]/g, ""); let portalInfo = null; try { portalInfo = JSON.parse(localStorage.getItem("hl.portal") || "null"); } catch {}
   // Customer sign-in page: reached with ?portal=<key>, or remembered on a device a customer has signed in on before
   async function portalGate() { let nm = ""; if (PORTAL_Q) { try { const { data } = await sb.rpc("hotlist_portal_name", { p_key: PORTAL_Q }); nm = data || ""; } catch {} } else if (portalInfo && portalInfo.name) nm = portalInfo.name; else return;
@@ -1007,7 +1028,7 @@ html[data-ui="new"].modal-open body{overflow:hidden}
       if (!r) r = a.dueDate < b.dueDate ? -1 : a.dueDate > b.dueDate ? 1 : a.orderDate < b.orderDate ? -1 : a.orderDate > b.orderDate ? 1 : a.orderNum.localeCompare(b.orderNum);
       return r;
     });
-    return out;
+    return view === "hot" && document.body.classList.contains("tv") ? out.slice(0, 20) : out; // TV board: Glenn wants the top 20 and no more
   }
   function groupKey(j) {
     if (view === "recent") return cust ? "Shipped in the last 45 days" : j.closedAt ? "Closed in SOS" : "Shipped, not yet billed in SOS";
@@ -1217,7 +1238,7 @@ html[data-ui="new"].modal-open body{overflow:hidden}
     const boxT = (boxes) => boxes.length ? `<table class="rel-t" style="margin:0 0 8px"><thead><tr><th>Box</th><th>Dimensions</th><th>Weight</th><th>Pallet and carton count</th>${boxes.some(b => b.notes) ? "<th>What's in this box</th>" : ""}</tr></thead><tbody>${boxes.map((b, i) => `<tr><td><b>${i + 1}</b></td><td>${esc(b.dims || "")}</td><td>${esc(b.weight || "")}</td><td>${esc(b.count || "")}</td>${boxes.some(x => x.notes) ? `<td>${esc(b.notes || "")}</td>` : ""}</tr>`).join("")}</tbody></table>` : "";
     const view = (r, sub) => { const bx = Array.isArray(r?.boxes) ? r.boxes : []; return r && (bx.length || r.body) ? `<div class="shiprdy"><div class="shiprdy-h"><b>Shipping ready</b><span>${sub}</span></div>${boxT(bx)}${r.body ? `<pre>${esc(r.body)}</pre>` : ""}</div>` : ""; };
     if (cust) return view(j.shipReady, `Dimensions and weights from Husky${j.shipReady?.at ? ` · updated ${esc(stamp(j.shipReady.at))}` : ""}`);
-    if (!portalNames.has(j.customer)) return "";
+    if (!portalNames.has(j.customerRaw || j.customer)) return "";
     const r = shipReady[j.orderNum], meta = r && r.updated_at ? `Last saved by ${esc(r.updated_by || "")} · ${esc(stamp(r.updated_at))}` : "Not filled in yet";
     if (!isEditor) return view(r, `The customer sees this · ${meta}`);
     const d = shipDraft(j.orderNum), dirty = !!shipDrafts[j.orderNum];
@@ -1244,14 +1265,14 @@ html[data-ui="new"].modal-open body{overflow:hidden}
   }
   // Every shipment (release) on the order with its own ship-to and tracking. Sent only with the customer view.
   function releasesHtml(j) {
-    const a = j.releases || []; if (!cust || !a.length) return "";
+    const a = j.releases || relCache[j.orderNum] || []; if (!a.length) return "";
     const to = r => { const s = r.shipTo; if (!s) return ""; return [s.company, s.contact && s.contact !== s.company ? s.contact : "", ...(s.lines || []), s.cityLine].filter(Boolean).map(esc).join("<br>"); };
-    return `<table class="rel-t"><thead><tr><th>Shipment</th><th>Ship to</th><th>Service</th><th>Status</th><th>Tracking</th></tr></thead><tbody>${a.map(r => `<tr><td><b>${esc(r.number)}</b></td><td>${to(r)}</td><td>${esc(r.method || "")}</td><td class="st">${relShipped(r) ? (r.shipDate ? `Shipped ${md(r.shipDate)}` : "Shipped") : "Not shipped yet"}</td><td>${trkHtml(r)}</td></tr>`).join("")}</tbody></table>`;
+    return `${cust ? "" : `<div class="od-ship-h" style="margin:14px 0 4px"><span>Shipments and tracking</span></div>`}<div class="rel-wrap"><table class="rel-t"><thead><tr><th>Shipment</th><th>Ship to</th><th>Service</th><th>Status</th><th>Tracking</th></tr></thead><tbody>${a.map(r => `<tr><td><b>${esc(r.number)}</b></td><td>${to(r)}</td><td>${esc(r.method || "")}</td><td class="st">${relShipped(r) ? (r.shipDate ? `Shipped ${md(r.shipDate)}` : "Shipped") : "Not shipped yet"}</td><td>${trkHtml(r)}</td></tr>`).join("")}</tbody></table></div>`;
   }
   function orderDetails(j) {
     const d = j.details; if (!d) return `<div class="field od"><label>Order details</label><p class="ro-note">Order details load with the next SOS sync.</p></div>`;
     const qty = v => (Number(v) || 0).toLocaleString("en-US");
-    const facts = [["Customer PO", j.customerPO], ["Type", d.cls], ...(d.fields || []).map(f => [f.name, f.value]), ["Ship to", NEWUI && d.ship ? "" : d.shipTo], ["Shipments", cust && (j.releases || []).length ? "" : (d.shipments || []).join(", ")], [NEWUI ? "Quantity mismatch" : "Quantity short", qtyShort(j)]].filter(f => f[1]);
+    const facts = [["Customer PO", j.customerPO], ["Type", d.cls], ...(d.fields || []).map(f => [f.name, f.value]), ["Ship to", NEWUI && d.ship ? "" : d.shipTo], ["Shipments", (j.releases || relCache[j.orderNum] || []).length ? "" : (d.shipments || []).join(", ")], [NEWUI ? "Quantity mismatch" : "Quantity short", qtyShort(j)]].filter(f => f[1]);
     const lines = (d.lines || []).map(l => `<tr><td class="od-item"><b>${esc(l.item)}</b>${l.cls ? `<span class="od-cls">${esc(l.cls)}</span>` : ""}</td><td class="od-desc">${NEWUI ? specHtml(l.desc, j) : `<span class="od-raw">${esc(l.desc)}</span>`}</td><td class="r num">${qty(l.qty)}</td><td class="r num">${money(l.amt)}</td></tr>`).join("");
     return `<div class="field od"><label>Order details${cust ? "" : " · from SOS"}</label>
       ${facts.length ? `<dl class="od-facts">${facts.map(f => `<div><dt>${esc(f[0])}</dt><dd>${esc(f[1])}</dd></div>`).join("")}</dl>` : ""}
@@ -1301,15 +1322,29 @@ html[data-ui="new"].modal-open body{overflow:hidden}
   }
   // New look: a job opens as a popup over a dimmed board instead of an inline dropdown
   const NEWUI = document.documentElement.getAttribute("data-ui") === "new";
+  const FINISH_LOCS = ["ON LASER", "ON ABG", "ON SHEETER", "ON ROTOFLEX", "ON KITTING", "ON SHRINKWRAP"], PRESS_LOCS = ["ON EPSON 1", "ON FA"];
+  const locName = l => String(l || "").replace(/^ON (?!HOLD)/, "").toLowerCase().replace(/[a-z]+/g, w => w.length <= 3 && !/^(on|for|to|die)$/.test(w) ? w.toUpperCase() : w[0].toUpperCase() + w.slice(1)).replace(/\bOn Hold\b/, "On hold");
+  const hasFoil = j => j.location === "ON FOIL EMBOSS" || /hot\s*foil|foil\s*stamp|cold\s*foil|\bfoil\b|emboss/i.test([...(j.details?.fields || []).map(f => f.value), ...(j.details?.lines || []).map(l => `${l.item} ${l.desc}`)].join(" "));
+  function stepsHtml(j) {
+    const loc = j.location || ""; if (loc === "CANCELLED" || j.details?.removed) return "";
+    const foil = hasFoil(j), cls = j.details?.cls || "", press = /flexo/i.test(cls) && !/digital/i.test(cls) ? "FA" : /digital/i.test(cls) && !/flexo/i.test(cls) ? "Epson" : "Press", hold = j.stage === "hold" && !j.closedAt;
+    const phase = j.closedAt || loc === "SHIPPED" ? "done" : loc === "ORDER ENTRY" ? "oe" : PRESS_LOCS.includes(loc) ? "print" : loc === "ON FOIL EMBOSS" ? "foil" : FINISH_LOCS.includes(loc) ? "finish" : loc === "READY TO SHIP" || loc === "SHIPPING HOLD" || /^PARTIAL/.test(loc) ? "ready" : "rfp";
+    const steps = cust ? [["oe", "Order received"], ["print", "Printing"], ...(foil ? [["foil", "Foil and embossing"]] : []), ["finish", "Finishing"], ["ready", "Ready to ship"], ["ship", "Shipped"]]
+      : [["oe", "Order Entry"], ["rfp", "Ready for Press"], ["print", PRESS_LOCS.includes(loc) ? locName(loc) : press], ...(foil ? [["foil", "Foil Emboss"]] : []), ["finish", FINISH_LOCS.includes(loc) ? locName(loc) : "Finishing"], ["ready", "Ready to Ship"], ["ship", "Shipped"]];
+    let cur = phase === "done" ? steps.length : steps.findIndex(x => x[0] === (cust && phase === "rfp" ? "print" : phase === "foil" && !foil ? "finish" : phase)); if (cur < 0) cur = 0;
+    const note = hold ? `<div class="steps-note"><b>On hold</b>${/^ON HOLD - /.test(loc) ? ` · ${esc(locName(loc.replace(/^ON HOLD - /, "")))}` : loc === "ON PRESS HOLD" ? " · Press hold" : loc === "SHIPPING HOLD" ? " · Shipping hold" : ""}${cust ? ". Production is paused on this order." : ""}</div>` : /^PARTIAL/.test(loc) ? `<div class="steps-note plain">Part of this order has shipped.</div>` : cust && phase === "rfp" ? `<div class="steps-note plain">In line for the press.</div>` : "";
+    return `<div class="steps${hold ? " hold" : ""}" role="list" aria-label="Order progress">${steps.map((x, i) => `<div class="step ${i < cur ? "done" : i === cur ? "cur" : "todo"}" role="listitem"><i>${i < cur ? "✓" : ""}</i><span>${esc(x[1])}</span></div>`).join("")}</div>${note}`;
+  }
   const modal = $("#jobModal"), modalBody = $("#modalBody");
   function renderModal(tv) {
     const j = NEWUI && !tv && openJob ? [...jobs, ...closedJobs].find(x => x.orderNum === openJob) : null;
     if (!j) { if (!modal.hidden) { modal.hidden = true; modalBody.innerHTML = ""; document.documentElement.classList.remove("modal-open"); } return; }
     const n = notes[j.orderNum] || {}, c = j._c || classify(j), stageCls = c.extra || "";
+    if (!cust && !j.releases && relCache[j.orderNum] === undefined) { relCache[j.orderNum] = null; const oid = j.orderNum; sb.rpc("hotlist_order_releases", { p_order: oid }).then(({ data }) => { relCache[oid] = Array.isArray(data) ? data : []; if (openJob === oid && relCache[oid].length) renderModal(); }, () => { relCache[oid] = []; }); }
     const top = modalBody.scrollTop, due = modalBody.querySelector("[data-due]"), dueFocus = due && document.activeElement === due;
     $("#modalHead").innerHTML = `<div class="m-id"><div class="m-eyebrow">Order ${esc(j.orderNum)}${j.isReceipt ? " · Web order" : ""}${j.customerPO ? ` · PO ${esc(j.customerPO)}` : ""}</div>
       <h2 id="modalTitle"><span class="num">${esc(shortNum(j.orderNum))}</span>${esc(j.customer)}</h2>
-      <div class="m-chips"><span class="loc">${esc(j.location)}</span><span class="pill ${pillCls(c)}">${esc(c.label)}</span>${isDropShip(j) ? `<span class="drop-tag">Drop ship</span>` : ""}${sizeOf(j) ? `<span class="m-fact">Size <b>${esc(sizeOf(j))}</b></span>` : ""}<span class="m-fact">Due <b>${longDate(j.dueDate)}</b></span><span class="m-fact num"><b>${money(j.amount)}</b></span>${j.rep ? `${cust ? "" : `<span class="m-fact">${esc(j.rep)}</span>`}` : ""}</div></div>
+      <div class="m-chips"><span class="loc">${esc(j.location)}</span><span class="pill ${pillCls(c)}">${esc(c.label)}</span>${isDropShip(j) ? `<span class="drop-tag">Drop ship</span>` : ""}${sizeOf(j) ? `<span class="m-fact">Size <b>${esc(sizeOf(j))}</b></span>` : ""}<span class="m-fact">Due <b>${longDate(j.dueDate)}</b></span><span class="m-fact num"><b>${money(j.amount)}</b></span>${j.rep ? `${cust ? "" : `<span class="m-fact">${esc(j.rep)}</span>`}` : ""}</div>${stepsHtml(j)}</div>
       <button type="button" class="modal-x" data-close aria-label="Close">✕</button>`;
     modalBody.dataset.for = j.orderNum; modalBody.innerHTML = detailInner(j, n);
     modal.hidden = false; document.documentElement.classList.add("modal-open"); modalBody.scrollTop = top;
@@ -1467,7 +1502,7 @@ html[data-ui="new"].modal-open body{overflow:hidden}
   //   ?tvinset=4   keep a 4% margin on every edge (TVs that overscan and clip the edges, e.g. Insignia)
   //   ?tvzoom=0.9  scale the fitted board by 0.9 on top (a manual nudge if a TV browser still clips)
   let TVQ = new URLSearchParams(location.search);
-  const TV_AUTO = TVQ.get("tv") === "1", TV_MIN = Math.min(60, Math.max(0, parseInt(TVQ.get("tvmin")) || 20)); // ?tvmin=25 to change the floor
+  const TV_AUTO = TVQ.get("tv") === "1", TV_MIN = Math.min(20, Math.max(0, parseInt(TVQ.get("tvmin")) || 20)); // ?tvmin=25 to change the floor
   const tvMode = () => document.body.classList.contains("tv");
   const tvInset = () => Math.min(15, Math.max(0, parseFloat(TVQ.get("tvinset")) || 0)), tvZoom = () => Math.min(1.5, Math.max(0.5, parseFloat(TVQ.get("tvzoom")) || 1));
   // The TV Mode button writes the TV address into the address bar (and Exit takes it back out), so a bookmark or a
@@ -1577,7 +1612,15 @@ html[data-ui="new"].modal-open body{overflow:hidden}
   setInterval(() => { if (session) render(); }, 60000);
 
   // ---------- data ----------
-  const rowToJob = r => ({ orderNum: r.order_num, customer: r.customer, rep: r.rep, orderDate: r.order_date, dueDate: r.due_date, amount: Number(r.amount), location: r.location, isReceipt: !!r.is_receipt, stage: r.location === "READY TO SHIP" && (!r.stage || r.stage === "production") ? "ready" : (r.stage || "production"), closedAt: r.closed_at || null, locationSince: r.location_since || null, customerPO: r.customer_po || "", details: r.details || null, shipReady: r.shipReady || null, releases: Array.isArray(r.releases) ? r.releases : null });
+  const tcase = x => x.toLowerCase().replace(/[a-z][a-z']*/g, w => /^(llc|inc|dba|usa|ii|iii|bj|cam)$/.test(w) ? w.toUpperCase() : w.length <= 3 && !/^(the|and|of|co|for|by|at|on|in|a|to)$/.test(w) ? w.toUpperCase() : w[0].toUpperCase() + w.slice(1));
+  const cleanCust = c => { let x = String(c || "").trim(); if (!x) return x; if (/^colson ent dba ae global$/i.test(x)) return "AE Global (Colson Ent)";
+    const u = /\*use\s+(.+?)(\s*\(deleted\))?$/i.exec(x); if (u) x = u[1].trim();
+    for (let i = 0; i < 2; i++) x = x.replace(/\s*\((deleted|c|\d+)\)\s*$/i, ""); x = x.replace(/^Guest\s+/i, "").replace(/\s+\d{5}(-\d{4})?$/, "").replace(/\s+\d{4}$/, "");
+    const pr = x.split(":"); if (pr.length === 2) { const par = pr[0].trim(), sub = pr[1].trim(), first = par.split(/\s+/)[0]; x = sub.toLowerCase().startsWith(first.toLowerCase()) ? `${first} · ${sub.slice(first.length).replace(/^[\s,–-]+/, "") || sub}` : `${par} · ${sub}`; }
+    if (x.length > 6 && x === x.toUpperCase() && /[A-Z]{4}/.test(x)) x = tcase(x); return x; };
+  const cleanRep = r => { let x = String(r || "").trim(); if (!x) return "No rep"; x = x.replace(/\s+over$/i, "").replace(/\s+term dont use$/i, " (former)").replace(/-$/, ""); const m = /^([A-Za-z]+)-([A-Za-z]+) ([A-Za-z]+)-([A-Za-z]+)$/.exec(x); if (m) x = `${m[1]} ${m[3]} / ${m[2]} ${m[4]}`; return x; };
+  const relCache = {}; // shipments (with tracking) for an order, fetched when a Husky user opens it
+  const rowToJob = r => ({ orderNum: r.order_num, customerRaw: r.customer, customer: cleanCust(r.customer), rep: cleanRep(r.rep), orderDate: r.order_date, dueDate: r.due_date, amount: Number(r.amount), location: r.location, isReceipt: !!r.is_receipt, stage: r.location === "READY TO SHIP" && (!r.stage || r.stage === "production") ? "ready" : (r.stage || "production"), closedAt: r.closed_at || null, locationSince: r.location_since || null, customerPO: r.customer_po || "", details: r.details || null, shipReady: r.shipReady || null, releases: Array.isArray(r.releases) ? r.releases : null });
   const extraJobs = new Map(); // older orders opened from Shipping or Reports; the board only loads the newest closed orders up front
   async function openOrder(id) {
     const has = () => [...jobs, ...closedJobs].some(x => x.orderNum === id);
@@ -1778,7 +1821,7 @@ html[data-ui="new"].modal-open body{overflow:hidden}
   }
   // FA Schedule: every job scanned to the FA, shown on each working day from the day it got there through its due date (or through today when it is past due and still on the press).
   const FA_LOC = "ON FA", etDay = t => t ? fmtET.format(new Date(t)) : todayISO();
-  let faPlan = {}, faSet = { fpm: 187.5, max_fpm: 656, setup_min: 30, cleanup_min: 0, waste_pct: 7, hours_mon_thu: 10, hours_fri_sun: 12 }, faEdit = null, faSug = null; const faDrafts = {};
+  let faPlan = {}, faSet = { fpm: 187.5, max_fpm: 656, setup_min: 30, cleanup_min: 0, waste_pct: 7, hours_mon_thu: 10, hours_fri_sun: 12, day_start: 6 }, faEdit = null, faSug = null; const faDrafts = {};
   // Press time estimate from the SOS footage and the press settings. These are planning assumptions until the plant confirms real speeds.
   const faEst = j => { const f = feetOf(j) || 0, run = f ? f / (1 - Math.min(faSet.waste_pct, 50) / 100) / Math.max(faSet.fpm, 1) : 0; return { feet: f, run, min: faSet.setup_min + run + faSet.cleanup_min, ok: f > 0 }; };
   const hm = m => { m = Math.round(m); return m >= 60 ? `${Math.floor(m / 60)} hr${m % 60 ? ` ${m % 60} min` : ""}` : `${m} min`; };
@@ -1830,6 +1873,26 @@ html[data-ui="new"].modal-open body{overflow:hidden}
   // Size the FA calendar block (heading, key and month grid) to the visible height of the panel, so a whole month shows without scrolling inside it.
   function faFit() { const h = labEl.clientHeight - 30; if (h > 200) labEl.style.setProperty("--labh", h + "px"); }
   window.addEventListener("resize", () => { if (view === "fa") faFit(); });
+  let faView = "cal", gtAnchor = null, gtZoom = "day";
+  const clock = m => { const h = Math.floor(m / 60) % 24, mm = Math.round(m % 60); return `${((h + 11) % 12) + 1}${mm ? ":" + String(mm).padStart(2, "0") : ""} ${h < 12 ? "AM" : "PM"}`; };
+  // Timeline: every job is laid out one after another in press time. A job starts on its planned start day (or today if that has passed, or today for a job on the FA with no plan),
+  // takes its estimated press time, and runs into the next press day when the day is full. It is an estimate from footage and the press settings, not a record of what ran.
+  function faTimeline(list) { const t = todayISO(), used = {}, out = [];
+    const q = list.filter(matchesSearch).map(j => { const p = faPlan[j.orderNum]; return { j, p, start: asWd(p && p.start_date > t ? p.start_date : t), est: Math.max(1, faEst(j).min) }; })
+      .sort((x, y) => x.start < y.start ? -1 : x.start > y.start ? 1 : (y.j.location === FA_LOC) - (x.j.location === FA_LOC) || ((x.j.dueDate || "9") < (y.j.dueDate || "9") ? -1 : 1));
+    for (const it of q) { let d = it.start, left = it.est, guard = 0; const segs = [];
+      while (left > 0.5 && guard++ < 60) { const cap = faCap(d), u = used[d] || 0; if (cap - u < 1) { d = nextWd(d); continue; } const take = Math.min(left, cap - u); segs.push({ d, a: u, b: u + take }); used[d] = u + take; left -= take; if (left > 0.5) d = nextWd(d); }
+      out.push({ ...it, segs, end: segs.length ? segs[segs.length - 1].d : it.start }); }
+    return { rows: out, used }; }
+  function faGanttHtml(list, head) { const t = todayISO(), one = gtZoom === "day", ws = one ? (gtAnchor || t) : isoAdd(gtAnchor || t, -mon0(gtAnchor || t)), days = one ? [ws] : [0, 1, 2, 3, 4, 5, 6].map(i => isoAdd(ws, i)), cols = `style="grid-template-columns:repeat(${one ? 1 : 7},minmax(0,1fr))"`, { rows, used } = faTimeline(list), st = (faSet.day_start ?? 6) * 60;
+    const vis = rows.filter(r => r.segs.some(g => g.d >= days[0] && g.d <= days[days.length - 1]));
+    const dh = days.map(d => { const cap = faCap(d), u = used[d] || 0; return `<div class="gt-dh${d === t ? " today" : ""}${cap && u >= cap - 1 ? " full" : ""}"><b>${esc(longDate(d))}</b><span>${cap ? `${hm(u)} booked of ${cap / 60} hr${cap && u >= cap - 1 ? " · full" : ""}` : "Not running"}</span>${one && cap ? `<div class="gt-hours">${Array.from({ length: Math.ceil(cap / 60) }, (_, h) => `<em style="left:${(h * 60 / cap * 100).toFixed(2)}%">${clock(st + h * 60)}</em>`).join("")}</div>` : ""}</div>`; }).join("");
+    const body = vis.map(r => { const j = r.j, id = esc(j.orderNum), late = j.dueDate && r.end > j.dueDate, auto = !r.p;
+      const cells = days.map(d => { const cap = faCap(d); return `<div class="gt-d${d === t ? " today" : ""}${cap ? "" : " off"}" style="--h:${Math.max(1, cap / 60)}">${r.segs.filter(g => g.d === d).map(g => `<i class="gt-b${late ? " late" : ""}${auto ? " auto" : ""}" style="left:${(g.a / cap * 100).toFixed(2)}%;width:${((g.b - g.a) / cap * 100).toFixed(2)}%" data-tip="${esc(`<b>${esc(shortNum(j.orderNum))} · ${esc(j.customer)}</b>${esc(longDate(d))}, about ${clock(st + g.a)} to ${clock(st + g.b)}<i>${hm(r.est)} press time in all${late ? " · finishes after the due date" : ""}${auto ? " · not planned yet" : ""}</i>`)}">${one && (g.b - g.a) / cap > 0.09 ? `<b>${clock(st + g.a)} to ${clock(st + g.b)}</b>` : ""}</i>`).join("")}</div>`; }).join("");
+      return `<tr class="ship-row" data-row-job="${id}" title="Open the order details"><td class="gt-l"><b>${esc(shortNum(j.orderNum))}</b>${esc(j.customer)}<small>${hm(r.est)} · due ${md(j.dueDate)}${late ? ` · <span class="gap-pos">late</span>` : ""} · ${esc(locName(j.location))}</small></td><td><div class="gt-days" ${cols}>${cells}</div></td>${isEditor ? `<td style="width:96px;text-align:right"><button type="button" class="btn" data-fa-edit="${id}">${r.p ? "Change" : "Schedule"}</button></td>` : ""}</tr>`; }).join("");
+    return `<section class="fa-cal-wrap"><div class="lab-bar"><h3>FA timeline · ${one ? esc(longDate(ws)) : `week of ${esc(longDate(ws).replace(/^\w+, /, ""))}`}</h3><button type="button" class="btn" data-gt-nav="-1" aria-label="Earlier">‹</button><button type="button" class="btn" data-gt-nav="0">${one ? "Today" : "This week"}</button><button type="button" class="btn" data-gt-nav="1" aria-label="Later">›</button><div class="seg"><button type="button" data-gt-zoom="day" aria-pressed="${one}">Day</button><button type="button" data-gt-zoom="week" aria-pressed="${!one}">Week</button></div><span class="spacer"></span><span class="hint">${one ? "One press day, hour by hour." : `Each column is one press day, starting at ${clock(st)}.`} Hover a bar for its times.</span></div>${head}
+      ${vis.length ? `<table class="gt"><thead><tr><th class="gt-l">Job</th><th><div class="gt-days" ${cols}>${dh}</div></th>${isEditor ? `<th style="width:96px"></th>` : ""}</tr></thead><tbody>${body}</tbody></table>` : `<table class="gt"><thead><tr><th class="gt-l">Job</th><th><div class="gt-days" ${cols}>${dh}</div></th></tr></thead></table><p class="mut" style="margin:14px 2px">No FA press time falls ${one ? "on this day" : "in this week"}.</p>`}
+      <div class="gt-legend"><span><i></i>Planned run</span><span><i style="background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--accent) 55%,transparent) 0 6px,color-mix(in srgb,var(--accent) 30%,transparent) 6px 12px)"></i>On the FA, not planned yet</span><span><i style="background:var(--late)"></i>Finishes after the due date</span><span>Bars are estimates from footage and the press settings, laid end to end. They are not a record of what actually ran.</span></div></section>`; }
   function renderFA() {
     const t = todayISO(), onFA = jobs.filter(j => j.location === FA_LOC && !j.closedAt), up = jobs.filter(faUpcoming), late = onFA.filter(j => j.dueDate && j.dueDate < t).length, feet = onFA.reduce((x, j) => x + (feetOf(j) || 0), 0);
     const cal = [...onFA, ...up.filter(j => faPlan[j.orderNum])], planned = cal.filter(j => faPlan[j.orderNum]).length;
@@ -1845,7 +1908,7 @@ html[data-ui="new"].modal-open body{overflow:hidden}
     const need = faNeeds(), est = j => { const e = faEst(j); return e.ok ? hm(e.min) : `<span class="mut" title="No footage in SOS, so this is make ready only">${hm(e.min)} *</span>`; };
     const needHtml = `<section class="fa-need"><div class="fa-need-h"><h4>Needs scheduling <span class="mut">(${need.length})</span></h4><span class="spacer"></span>${isEditor && need.length ? `<button type="button" class="btn" data-fa-suggest>Suggest a schedule</button>` : ""}${isAdmin ? `<button type="button" class="btn quiet" data-fa-settings>Press settings</button>` : ""}</div>
       ${need.length ? `<div class="fa-need-s"><table class="ship-t fa-t"><thead><tr><th>Job</th><th>Customer</th><th>Now at</th><th>Due</th><th class="r">Feet</th><th class="r">Est. press time</th><th></th></tr></thead><tbody>${need.map(j => { const c = classify(j), f = feetOf(j), id = esc(j.orderNum); return `<tr class="ship-row" data-ready-job="${id}" tabindex="0" title="Open the order details"><td><b>${esc(shortNum(j.orderNum))}</b></td><td>${esc(j.customer)}</td><td>${esc(j.location)}</td><td><span class="pill ${pillCls(c)}">${md(j.dueDate)}</span></td><td class="r num">${f ? Math.round(f).toLocaleString("en-US") : ""}</td><td class="r num">${est(j)}</td><td class="fa-act">${isEditor ? `<button type="button" class="btn" data-fa-edit="${id}">Schedule</button>` : ""}</td></tr>`; }).join("")}</tbody></table></div>` : `<p class="mut" style="margin:4px 0 0">Every job on the FA and every flexo job waiting for it has a planned run.</p>`}</section>`;
-    faFit(); labEl.innerHTML = needHtml + faCalHtml(cal, head) + table;
+    faFit(); labEl.innerHTML = needHtml + `<div class="seg fa-view" role="group" aria-label="Schedule view"><button type="button" data-fa-view="cal" aria-pressed="${faView === "cal"}">Calendar</button><button type="button" data-fa-view="gantt" aria-pressed="${faView === "gantt"}">Timeline</button></div>` + (faView === "gantt" ? faGanttHtml(cal, head) : faCalHtml(cal, head)) + table;
   }
   // Scheduler popup for one job: pick the days on a small calendar. Days after the SOS due date are blocked unless the job is already past due.
   function openFaPop(id) { const p = faPlan[id], t = todayISO(), a = p?.start_date || t; faEdit = { id, start: p?.start_date || "", end: p?.end_date || "", anchor: isoAdd(a < t ? a : t, -mon0(a < t ? a : t)) }; faSug = null; renderFaPop(); }
@@ -1887,7 +1950,7 @@ html[data-ui="new"].modal-open body{overflow:hidden}
   function openFaSettings() { faEdit = null; faSug = null; const f = (k, label, unit, step) => `<label>${label}<span><input type="number" data-fset="${k}" value="${esc(faSet[k])}" min="0" step="${step || 1}"> ${unit}</span></label>`;
     pop.innerHTML = `<div class="modal-card lab-pop fa-pop" role="dialog" aria-modal="true" style="width:min(560px,100%)"><div class="modal-head"><div><h2>FA press settings</h2><div class="mut">Used for estimated press time and the suggested schedule</div></div><button type="button" class="modal-x" data-pop-close aria-label="Close">✕</button></div>
       <div class="modal-body"><p class="fp-est">Running speed and setup start from Husky's estimating numbers: 250 ft/min counted at 75% of an hour for breaks, lunches and splices, which is 187.5 ft/min, and 30 minutes of make ready per job. Make ready includes cleanup, so cleanup is 0. Planned waste is 7% of footage. The FA runs 10 hour days Monday to Thursday and 12 hour days Friday to Sunday; because the speed already allows for breaks, these are full shift lengths. Real speed runs from about 100 ft/min on short runs to 350 on long ones.</p>
-        <div class="fset">${f("fpm", "Running speed", "ft/min", 0.5)}${f("setup_min", "Make ready per job", "min")}${f("cleanup_min", "Extra cleanup per job", "min")}${f("waste_pct", "Planned waste", "%", 0.5)}${f("hours_mon_thu", "Press hours, Mon to Thu", "hours", 0.5)}${f("hours_fri_sun", "Press hours, Fri to Sun", "hours", 0.5)}</div>
+        <div class="fset">${f("fpm", "Running speed", "ft/min", 0.5)}${f("setup_min", "Make ready per job", "min")}${f("cleanup_min", "Extra cleanup per job", "min")}${f("waste_pct", "Planned waste", "%", 0.5)}${f("hours_mon_thu", "Press hours, Mon to Thu", "hours", 0.5)}${f("hours_fri_sun", "Press hours, Fri to Sun", "hours", 0.5)}${f("day_start", "Press day starts at (24 hour clock)", "o'clock", 0.5)}</div>
         <div class="fp-foot"><span class="spacer"></span><button type="button" class="btn quiet" data-pop-close>Cancel</button><button type="button" class="btn primary" data-fset-save>Save settings</button></div></div></div>`;
     pop.hidden = false; }
   async function saveFaSettings() { if (!isAdmin) return; const next = { ...faSet }; for (const i of pop.querySelectorAll("[data-fset]")) { const v = parseFloat(i.value); if (!(v >= 0)) { toast("Each setting needs a number"); return; } next[i.dataset.fset] = v; }
@@ -1934,7 +1997,7 @@ html[data-ui="new"].modal-open body{overflow:hidden}
     if (error) { if (prev) sched[id] = prev; else delete sched[id]; renderRows(); toast("Couldn't save the scheduled date"); return; }
     toast(clear ? `${shortNum(id)} is back on its due date (${md(j.dueDate)})` : day > j.dueDate ? `${shortNum(id)} scheduled ${md(day)}, which is after its due date (${md(j.dueDate)})` : `${shortNum(id)} scheduled to finish ${md(day)} (due ${md(j.dueDate)})`);
   }
-  async function loadShips() { const { data, error } = await sb.rpc("hotlist_shipping", { p_days: shipDays }); shipErr = !!error; ships = Array.isArray(data) ? data : []; if (view === "ship" || view === "rep") renderLab(); }
+  async function loadShips() { const { data, error } = await sb.rpc("hotlist_shipping", { p_days: shipDays }); shipErr = !!error; ships = (Array.isArray(data) ? data : []).map(x => ({ ...x, customerRaw: x.customer, customer: x.customer ? cleanCust(x.customer) : x.customer, rep: x.rep == null ? x.rep : cleanRep(x.rep) })); if (view === "ship" || view === "rep") renderLab(); }
   const shipList = () => { const q = search.toLowerCase(); return (ships || []).filter(s => !q || [s.num, s.order_num, s.customer, s.tracking, s.carrier, s.service, s.customer_po].some(v => String(v || "").toLowerCase().includes(q))); };
   const pretty = v => String(v || "").replace(/_/g, " ").replace(/\b(ups|usps|fedex|dhl)\b/gi, m => m.toUpperCase());
   function renderShip() {
@@ -2130,7 +2193,7 @@ html[data-ui="new"].modal-open body{overflow:hidden}
     const stopRows = Object.keys(machStats).filter(l => machStats[l].n >= 3).sort((x, y) => machStats[y].median_h - machStats[x].median_h).map(l => [l, +(machStats[l].median_h / 24).toFixed(2), machStats[l].n]);
     const openJobs = jobs.filter(j => j.stage !== "shipped"), fSvc = first.filter(s => +s.amount > 0 && s.cost != null);
     // Shipped sales: the full order amount, counted once on the day the order's first shipment left
-    const acctOf = s => String(s.customer || "").split(":")[0].trim() || "No customer", sumAmt = a => a.reduce((t, s) => t + (+s.amount || 0), 0);
+    const acctOf = s => cleanCust(String(s.customerRaw ?? s.customer ?? "").split(":")[0].trim()) || "No customer", sumAmt = a => a.reduce((t, s) => t + (+s.amount || 0), 0);
     const sold = [...grp(ships.filter(s => s.order_num && +s.amount > 0 && !/-\d+$/.test(s.num)), s => s.order_num).values()].map(a => a.slice().sort((x, y) => x.ship_date < y.ship_date ? -1 : 1)[0]), soldTot = sumAmt(sold);
     const repSales = [...grp(sold, s => s.rep || "No rep on order")].map(([k, a]) => ({ label: k, value: sumAmt(a), n: a.length, note: `${a.length} order${a.length === 1 ? "" : "s"} · ${pct(sumAmt(a), soldTot)} of shipped sales` })).sort((x, y) => y.value - x.value);
     const acctAll = [...grp(sold, acctOf)].map(([k, a]) => { const sc = a.filter(s => s.due_date), reps = [...grp(a, s => s.rep || "No rep on order")].map(([r, l]) => [r, sumAmt(l)]).sort((x, y) => y[1] - x[1]);
@@ -2240,6 +2303,7 @@ html[data-ui="new"].modal-open body{overflow:hidden}
     if (t.dataset.fa === "start" && t.value) { const en = t.closest("tr").querySelector('[data-fa="end"]'); if (en && (!en.value || en.value < t.value)) { en.value = t.value; faDrafts[id].end = t.value; } } });
   labEl.addEventListener("click", e => {
     { const rj = e.target.closest("tr[data-row-job]"); if (rj && !e.target.closest("button,input,select,a,label,textarea")) { openOrder(rj.dataset.rowJob); return; } }
+    { const fv = e.target.closest("[data-fa-view]"); if (fv) { faView = fv.dataset.faView; renderFA(); return; } const gn = e.target.closest("[data-gt-nav]"); if (gn) { const n = +gn.dataset.gtNav; gtAnchor = n ? isoAdd(gtAnchor || todayISO(), (gtZoom === "day" ? 1 : 7) * n) : null; renderFA(); return; } const gz = e.target.closest("[data-gt-zoom]"); if (gz) { gtZoom = gz.dataset.gtZoom; renderFA(); return; } }
     { const rt = e.target.closest("[data-rep-tab]"); if (rt) { repTab = rt.dataset.repTab; renderRep(); return; } }
     { const fe = e.target.closest("[data-fa-edit]"); if (fe) { openFaPop(fe.dataset.faEdit); return; } if (e.target.closest("[data-fa-suggest]")) { openFaSuggest(); return; } if (e.target.closest("[data-fa-settings]")) { openFaSettings(); return; } }
     { const fb = e.target.closest("[data-fa-save],[data-fa-clear]"); if (fb) { const tr = fb.closest("[data-fa-row]"), id = tr.dataset.faRow; if (fb.matches("[data-fa-clear]")) clearFaPlan(id); else saveFaPlan(id, tr.querySelector('[data-fa="start"]').value, tr.querySelector('[data-fa="end"]').value); return; } }
@@ -2312,7 +2376,7 @@ html[data-ui="new"].modal-open body{overflow:hidden}
       <div class="acct-grid">
         <section class="rep-card"><h4>Your account</h4>
           <dl class="acct-dl"><dt>Name</dt><dd>${esc(m.name || me)}</dd><dt>Email</dt><dd>${esc(m.email)}</dd>${m.customer ? `<dt>Company</dt><dd>${esc(m.customer)}</dd>` : ""}<dt>Access level</dt><dd><b>${R[0]}</b><span class="mut">${R[1]}</span></dd></dl>
-          ${m.role === "client_portal" ? "" : `<p class="mut" style="margin:10px 0 0"><button type="button" class="acct-link" data-preview-toggle>${PV ? "Turn off the new layout preview" : "Preview the new layout"}</button> ${PV ? "You are seeing the new layout." : "Fewer tabs and calendars that start at this week."} Only you see it, and only in this browser.</p>`}</section>
+          ${m.role === "client_portal" ? "" : `<p class="mut" style="margin:10px 0 0"><button type="button" class="acct-link" data-preview-toggle>${PV ? "Switch to the old tab layout" : "Switch to the new tab layout"}</button> Only changes this browser.</p>`}</section>
         <section class="rep-card"><h4>Change your password</h4>
           <form data-acct-pw class="acct-form"><label>New password<input type="password" name="p1" autocomplete="new-password" minlength="8" required></label><label>Type it again<input type="password" name="p2" autocomplete="new-password" minlength="8" required></label>
           <button type="submit" class="btn primary">Save password</button><p class="mut">At least 8 characters. You stay signed in on this device.</p></form></section>
