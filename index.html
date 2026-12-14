@@ -252,8 +252,10 @@ body.cust .tile:has(#tAllN){order:1} body.cust .tile.today{order:2} body.cust .t
 .gt-b{font-style:normal;position:absolute;top:8px;bottom:8px;border-radius:5px;background:var(--accent);min-width:3px} .gt-b.auto{background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--accent) 55%,transparent) 0 6px,color-mix(in srgb,var(--accent) 30%,transparent) 6px 12px)} .gt-b.late{background:var(--late)} .gt-b.mr{opacity:.55;border-radius:5px 0 0 5px}
 .gt-hours{position:relative;height:16px;margin-top:6px} .gt-hours em{position:absolute;font-style:normal;font-size:10.5px;color:var(--muted);transform:translateX(-1px);white-space:nowrap;border-left:1px solid var(--line-strong);padding-left:4px}
 .gt-b b{display:block;font-size:11px;font-weight:600;color:#fff;line-height:24px;padding:0 7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis} .gt-b.auto b{color:var(--ink)}
-.rel-wrap{overflow-x:auto;max-width:100%} .rel-wrap .rel-t{width:100%;min-width:0} .rel-t td{overflow-wrap:anywhere}
+.rel-wrap{overflow-x:auto;max-width:100%} .rel-wrap .rel-t{width:100%;min-width:0} .rel-t th{white-space:nowrap} .rel-t td:first-child,.rel-t td.st,.rel-t td:last-child{white-space:nowrap} .rel-t td:nth-child(2){min-width:180px}
+html[data-ui="new"] #jobModal .modal-card{width:min(1480px,100%)} html[data-ui="new"] #jobModal .modal-body .detail-grid{grid-template-columns:minmax(0,2fr) minmax(320px,1fr)}
 .gt-legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin:10px 0 0} .gt-legend i{display:inline-block;width:18px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--accent)}
+.shipcol{display:none} body.cust .h-trk,body.cust .c-trk,body[data-view="recent"] .shipcol{display:table-cell} body.tv .shipcol{display:none!important} body[data-view="recent"]:not(.cust) .c-notes,body[data-view="recent"]:not(.cust) .h-notes,body[data-view="recent"]:not(.cust) .c-own,body[data-view="recent"]:not(.cust) th[data-sort="owner"]{display:none!important}
 body:not(.cust) .cust-only{display:none!important} body.cust .c-rep,body.cust .tile.paper{display:none!important} body:not([data-view="recent"]) .c-shd,body:not([data-view="recent"]) .h-shd{display:none!important} .c-shd{font-size:12.5px;line-height:1.45;white-space:nowrap} .c-trk{font-size:12.5px;line-height:1.45;white-space:nowrap} .c-trk a,.rel-t a{color:inherit;text-decoration:underline;text-underline-offset:2px}
 .feed-box input{font-family:ui-monospace,Menlo,monospace}
 body.cust .c-notes,body.cust .h-notes,body.cust .c-own,body.cust #refreshBtn,body.cust #viewSeg [data-view="tv"],body.cust #viewSeg [data-view="mine"],body.cust #viewSeg [data-view="hot"],body.cust #soonWrap,body.cust #groupBy option[value="owner"]{display:none!important}
@@ -774,7 +776,7 @@ html[data-ui="new"].modal-open body{overflow:hidden}
     <button type="button" data-view="all" aria-pressed="false">All open</button>
     <button type="button" data-view="ready" aria-pressed="false">Ready to ship</button>
     <button type="button" data-view="held" aria-pressed="false">Held</button>
-    <button type="button" class="cust-only" data-view="recent" aria-pressed="false">Shipped</button>
+    <button type="button" data-view="recent" aria-pressed="false">Shipped</button>
     <button type="button" data-view="mine" aria-pressed="false">My jobs</button>
     <button type="button" data-view="tv" aria-pressed="false">TV mode</button>
     <button type="button" class="lab-only" data-view="cal" aria-pressed="false">Calendar</button>
@@ -842,8 +844,8 @@ html[data-ui="new"].modal-open body{overflow:hidden}
       <th class="sortable r" data-sort="amount">Amount</th>
       <th class="sortable c-own" data-sort="owner">Owner</th>
       <th class="h-notes">Notes</th>
-      <th class="cust-only h-shd">Shipped</th>
-      <th class="cust-only h-trk">Tracking</th>
+      <th class="shipcol h-shd">Ship date</th>
+      <th class="shipcol h-trk">Tracking</th>
       <th class="print-only">Initials / Done</th>
       <th class="caret"></th>
     </tr></thead>
@@ -950,8 +952,8 @@ html[data-ui="new"].modal-open body{overflow:hidden}
   const trkUrl = (t, c) => { const x = String(t || "").replace(/\s+/g, ""), k = String(c || "").toLowerCase(); if (/^1Z/i.test(x) || k.includes("ups")) return "https://www.ups.com/track?tracknum=" + encodeURIComponent(x); if (k.includes("fedex") || /^(\d{12}|\d{15})$/.test(x)) return "https://www.fedex.com/fedextrack/?trknbr=" + encodeURIComponent(x); if (k.includes("usps") || k.includes("stamps") || /^9\d{21}$/.test(x)) return "https://tools.usps.com/go/TrackConfirmAction?tLabels=" + encodeURIComponent(x); return ""; };
   const relShipped = r => r.shipped ?? !!(r.shipDate || r.tracking);
   const trkHtml = r => { if (!r.tracking) return relShipped(r) ? `<span class="mut">No tracking number on file</span>` : ""; const u = trkUrl(r.tracking, r.carrier); return u ? `<a href="${esc(u)}" target="_blank" rel="noopener" data-trk title="Track this shipment">${esc(r.tracking)}</a>` : esc(r.tracking); };
-  const trkCell = j => { const a = (j.releases || []).filter(relShipped); if (!a.length) return ""; return a.slice(0, 2).map(r => `<div>${r.tracking ? trkHtml(r) : `<span class="mut">${view === "recent" ? "No tracking on file" : `Shipped${r.shipDate ? " " + md(r.shipDate) : ""}, no tracking on file`}</span>`}</div>`).join("") + (a.length > 2 ? `<div class="mut">+${a.length - 2} more</div>` : ""); };
-  const shdCell = j => { const a = (j.releases || []).filter(relShipped); return a.slice(0, 2).map(r => `<div>${r.shipDate ? `<b>${md(r.shipDate)}</b>` : `<span class="mut">date not on file</span>`}</div>`).join("") + (a.length > 2 ? `<div class="mut">&nbsp;</div>` : ""); }; // one line per shipment, lined up with the tracking column
+  const trkCell = j => { const a = (j.releases || relCache[j.orderNum] || []).filter(relShipped); if (!a.length) return ""; return a.slice(0, 2).map(r => `<div>${r.tracking ? trkHtml(r) : `<span class="mut">${view === "recent" ? "No tracking on file" : `Shipped${r.shipDate ? " " + md(r.shipDate) : ""}, no tracking on file`}</span>`}</div>`).join("") + (a.length > 2 ? `<div class="mut">+${a.length - 2} more</div>` : ""); };
+  const shdCell = j => { const a = (j.releases || relCache[j.orderNum] || []).filter(relShipped); return a.slice(0, 2).map(r => `<div>${r.shipDate ? `<b>${md(r.shipDate)}</b>` : `<span class="mut">date not on file</span>`}</div>`).join("") + (a.length > 2 ? `<div class="mut">&nbsp;</div>` : ""); }; // one line per shipment, lined up with the tracking column
   document.addEventListener("click", e => { if (e.target.closest && e.target.closest("a[data-trk]")) e.stopPropagation(); }, true); // a tracking link opens the carrier, not the order
   function classify(j) {
     const t = dayNum(todayISO()), d = dayNum(j.dueDate), n = notes[j.orderNum] || {};
@@ -981,14 +983,14 @@ html[data-ui="new"].modal-open body{overflow:hidden}
   // e.g. an order that part-shipped and moved to READY TO SHIP or SHIPPED while the rest is still being made.
   const isPinned = j => !!(notes[j.orderNum] && notes[j.orderNum].pinned);
   const isHeld = j => !isPinned(j) && (j.stage === "hold" || j.stage === "order_entry" || j.stage === "other");
-  const pool = () => view === "recent" ? [...jobs.filter(j => j.stage === "shipped" && !isPinned(j)), ...closedJobs.filter(j => !isPinned(j))] : view === "held" ? jobs.filter(isHeld) : view === "ready" ? jobs.filter(j => j.stage === "ready" && !isPinned(j)) : cust && view === "all" ? jobs.filter(j => j.stage !== "shipped") : [...jobs.filter(j => j.stage === "production" || isPinned(j)), ...closedJobs.filter(isPinned)];
+  const pool = () => view === "recent" ? [...jobs.filter(j => j.stage === "shipped" && !isPinned(j)), ...closedJobs.filter(j => !isPinned(j) && !j.details?.removed)] : view === "held" ? jobs.filter(isHeld) : view === "ready" ? jobs.filter(j => j.stage === "ready" && !isPinned(j)) : cust && view === "all" ? jobs.filter(j => j.stage !== "shipped") : [...jobs.filter(j => j.stage === "production" || isPinned(j)), ...closedJobs.filter(isPinned)];
   const matchesSearch = j => { if (!search) return true; const q = search.toLowerCase(); return j.orderNum.toLowerCase().includes(q) || j.customer.toLowerCase().includes(q) || j.rep.toLowerCase().includes(q) || (j.customerPO || "").toLowerCase().includes(q) || (j.details?.lines || []).some(l => (l.item || "").toLowerCase().includes(q)) || (notes[j.orderNum]?.owner || "").toLowerCase().includes(q); };
   function visibleJobs() {
     const out = [], extra = [];
     for (const j of pool()) {
       const c = classify(j); if (!matchesSearch(j)) continue;
       if (view === "recent") {
-        if (j.closedAt && (Date.now() - new Date(j.closedAt).getTime()) > (cust ? 45 : recentDays) * 86400000) continue;
+        if (j.closedAt && (Date.now() - new Date(j.closedAt).getTime()) > 45 * 86400000) continue;
       } else if (view === "all" || view === "held" || view === "ready") {
         if (statusFilter === "late" && c.cls !== "late") continue;
         if (statusFilter === "today" && c.cls !== "today") continue;
@@ -1012,7 +1014,7 @@ html[data-ui="new"].modal-open body{overflow:hidden}
     const statusRank = c => ({ late: 0, today: 1, soon: 2, later: 3, shipped: 4 }[c.cls]);
     const gcmp = (a, b) => { // grouped views sort by the group first so each group appears once
       const ka = groupKey(a), kb = groupKey(b); if (ka === null || ka === kb) return 0;
-      if (view === "recent") return ka.startsWith("Shipped") ? -1 : 1;
+      if (view === "recent") return ka.startsWith("Shipped, not") ? -1 : 1;
       if (groupBy === "location") return (LOC_ORDER.indexOf(ka) - LOC_ORDER.indexOf(kb)) || ka.localeCompare(kb);
       if (groupBy === "owner") { const ia = PEOPLE.indexOf(ka), ib = PEOPLE.indexOf(kb); return ((ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib)) || ka.localeCompare(kb); }
       return ka < kb ? -1 : 1;
@@ -1031,7 +1033,7 @@ html[data-ui="new"].modal-open body{overflow:hidden}
     return view === "hot" && document.body.classList.contains("tv") ? out.slice(0, 20) : out; // TV board: Glenn wants the top 20 and no more
   }
   function groupKey(j) {
-    if (view === "recent") return cust ? "Shipped in the last 45 days" : j.closedAt ? "Closed in SOS" : "Shipped, not yet billed in SOS";
+    if (view === "recent") return cust ? "Shipped in the last 45 days" : j.closedAt ? "Shipped and closed in SOS, last 45 days" : "Shipped, not yet billed in SOS";
     if ((view !== "all" && view !== "held" && view !== "ready") || groupBy === "none") return null;
     if (groupBy === "location") return j.location || "No location";
     if (groupBy === "due") return j.dueDate;
@@ -1134,8 +1136,8 @@ html[data-ui="new"].modal-open body{overflow:hidden}
       <td class="r num">${tvMoney(j.amount)}</td>
       <td class="c-own">${n.owner ? `<span class="owner-chip">${esc(n.owner)}</span>` : `<span class="owner-chip none">unassigned</span>`}</td>
       <td class="c-notes">${SHOW_QTY_FLAG && j.details?.short && NEWUI ? `<span class="pin-tag short" title="${qtyShort(j)}">Qty mismatch</span>` : ""}${NEWUI && !cust && faLate(j) ? `<span class="pin-tag short" title="${esc(faLate(j))}">Scheduled late</span>` : ""}${notePreview(n)}</td>
-      <td class="cust-only c-shd">${cust ? shdCell(j) : ""}</td>
-      <td class="cust-only c-trk">${cust ? trkCell(j) : ""}</td>
+      <td class="shipcol c-shd">${view === "recent" ? shdCell(j) : ""}</td>
+      <td class="shipcol c-trk">${cust || view === "recent" ? trkCell(j) : ""}</td>
       <td class="print-only"></td>
       <td class="caret">${isOpen ? "▲" : "▼"}</td></tr>`;
   }
@@ -1144,7 +1146,7 @@ html[data-ui="new"].modal-open body{overflow:hidden}
     const list = visibleJobs(), tv = document.body.classList.contains("tv");
     emptyEl.hidden = list.length > 0; $("#grid").hidden = list.length === 0;
     document.querySelector("#empty b").textContent = firstLoadDone ? "Nothing here." : "Loading orders…";
-    $("#emptyText").textContent = !firstLoadDone ? "Getting the latest from SOS." : search ? "No jobs match that search." : view === "mine" ? `No late or due jobs assigned to ${ownerFilter || "nobody"}.` : view === "all" || view === "held" || view === "ready" ? "No jobs match these filters." : view === "recent" && cust ? "Nothing has shipped in the last 45 days." : view === "recent" ? "Nothing has shipped or closed in this window yet. History starts collecting from the first sync after this update." : "The floor is clear for today.";
+    $("#emptyText").textContent = !firstLoadDone ? "Getting the latest from SOS." : search ? "No jobs match that search." : view === "mine" ? `No late or due jobs assigned to ${ownerFilter || "nobody"}.` : view === "all" || view === "held" || view === "ready" ? "No jobs match these filters." : view === "recent" ? "Nothing has shipped in the last 45 days." : view === "recent" ? "Nothing has shipped or closed in this window yet. History starts collecting from the first sync after this update." : "The floor is clear for today.";
     let h = "", lastKey = null, sum = 0, h2 = "";
     const twoCol = tv && list.length >= 8, half = twoCol ? Math.ceil(list.length / 2) : Infinity; let idx = 0;
     for (const j of list) {
@@ -1435,6 +1437,7 @@ html[data-ui="new"].modal-open body{overflow:hidden}
     if (v === "tv") { enterTV(); return; }
     if (v === "rep" && !isAdmin) v = "hot"; // Reports are back to admins only while the on-time and dollar numbers are reworked
     view = v; openJob = null; syncGroups(v);
+    if (v === "recent" && !cust && Date.now() - shippedRelAt > 5 * 60000) { shippedRelAt = Date.now(); sb.rpc("hotlist_shipped_releases").then(({ data }) => { if (data && typeof data === "object") { for (const k of Object.keys(data)) relCache[k] = Array.isArray(data[k]) ? data[k] : []; if (view === "recent") renderRows(); } else shippedRelAt = 0; }, () => { shippedRelAt = 0; }); }
     { const isLab = v === "cal" || v === "fa" || v === "ship" || v === "mach" || v === "rep" || v === "mat"; $("#wrap").hidden = isLab; $("#labWrap").hidden = !isLab; document.body.classList.toggle("labview", isLab); document.body.dataset.view = v; }
     for (const b of document.querySelectorAll("#viewSeg button")) b.setAttribute("aria-pressed", String(b.dataset.view === v));
     $("#ownerFilterWrap").hidden = v !== "mine"; $("#allBar").hidden = v !== "all" && v !== "held" && v !== "ready"; $("#soonWrap").hidden = v === "all" || v === "held" || v === "ready" || v === "recent" || v === "cal" || v === "fa" || v === "ship" || v === "mach" || v === "rep" || v === "mat";
@@ -1467,11 +1470,11 @@ html[data-ui="new"].modal-open body{overflow:hidden}
     if (view === "ship") { exportShips(); return; }
     const list = visibleJobs(); if (!list.length) { toast("Nothing to export in this view"); return; }
     const grouped = groupKey(list[0]) !== null;
-    const head = [...(grouped ? ["Group"] : []), "Job #", "Order #", "Location", "Status", "Days late", "Customer", "Customer PO", "Rep", "Ordered", "Due", "Amount", "Owner", "Stage", "On list", "Shipped pending SOS", "Type", "Items", "Notes"];
+    const head = [...(grouped ? ["Group"] : []), "Job #", "Order #", "Location", "Status", "Days late", "Customer", "Customer PO", "Rep", "Ordered", "Due", "Amount", "Owner", "Stage", "On list", "Shipped pending SOS", "Type", "Items", "Notes", "Ship date", "Tracking"];
     const q = v => { const t = String(v ?? ""); return /[",\n\r]/.test(t) ? '"' + t.replace(/"/g, '""') + '"' : t; };
     const rows = list.map(j => { const n = notes[j.orderNum] || {}, c = j._c;
       const noteTxt = (n.notes || []).map(x => `${x.text} (${x.by || ""} ${stamp(x.at)})`).join(" | ");
-      return [...(grouped ? [groupLabel(groupKey(j))] : []), shortNum(j.orderNum), j.orderNum, j.location, c.label, c.daysLate || 0, j.customer, j.customerPO || "", cust ? "" : j.rep, j.orderDate, j.dueDate, (Number(j.amount) || 0).toFixed(2), n.owner || "", STAGE_LABEL[isPinned(j) ? "production" : j.stage] || j.stage, isPinned(j) ? "yes" : "", n.shippedPending ? "yes" : "", j.details?.cls || "", (j.details?.lines || []).map(l => `${l.item} x ${l.qty}`).join(" | "), noteTxt].map(q).join(",");
+      return [...(grouped ? [groupLabel(groupKey(j))] : []), shortNum(j.orderNum), j.orderNum, j.location, c.label, c.daysLate || 0, j.customer, j.customerPO || "", cust ? "" : j.rep, j.orderDate, j.dueDate, (Number(j.amount) || 0).toFixed(2), n.owner || "", STAGE_LABEL[isPinned(j) ? "production" : j.stage] || j.stage, isPinned(j) ? "yes" : "", n.shippedPending ? "yes" : "", j.details?.cls || "", (j.details?.lines || []).map(l => `${l.item} x ${l.qty}`).join(" | "), noteTxt, ...(() => { const a = (j.releases || relCache[j.orderNum] || []).filter(relShipped); return [a.map(r => r.shipDate || "").filter(Boolean).join(" | "), a.map(r => r.tracking || "").filter(Boolean).join(" | ")]; })()].map(q).join(",");
     });
     const csv = "\uFEFF" + [head.join(","), ...rows].join("\r\n"); // BOM so Excel reads accents and the $ column cleanly
     const name = `husky-${view === "hot" ? "hot-list" : view === "all" ? "all-open" : view === "ready" ? "ready-to-ship" : view === "held" ? "held" : view === "mine" ? (ownerFilter || "unassigned").toLowerCase() + "-jobs" : view}-${todayISO()}.csv`;
@@ -1625,7 +1628,7 @@ html[data-ui="new"].modal-open body{overflow:hidden}
     const pr = x.split(":"); if (pr.length === 2) { const par = pr[0].trim(), sub = pr[1].trim(), first = par.split(/\s+/)[0]; x = sub.toLowerCase().startsWith(first.toLowerCase()) ? `${first} · ${sub.slice(first.length).replace(/^[\s,–-]+/, "") || sub}` : `${par} · ${sub}`; }
     if (x.length > 6 && x === x.toUpperCase() && /[A-Z]{4}/.test(x)) x = tcase(x); return x; };
   const cleanRep = r => { let x = String(r || "").trim(); if (!x) return "No rep"; x = x.replace(/\s+over$/i, "").replace(/\s+term dont use$/i, " (former)").replace(/-$/, ""); const m = /^([A-Za-z]+)-([A-Za-z]+) ([A-Za-z]+)-([A-Za-z]+)$/.exec(x); if (m) x = `${m[1]} ${m[3]} / ${m[2]} ${m[4]}`; return x; };
-  const relCache = {}; // shipments (with tracking) for an order, fetched when a Husky user opens it
+  let shippedRelAt = 0; const relCache = {}; // shipments (with tracking) for an order, fetched when a Husky user opens it
   const rowToJob = r => ({ orderNum: r.order_num, customerRaw: r.customer, customer: cleanCust(r.customer), rep: cleanRep(r.rep), orderDate: r.order_date, dueDate: r.due_date, amount: Number(r.amount), location: r.location, isReceipt: !!r.is_receipt, stage: r.location === "READY TO SHIP" && (!r.stage || r.stage === "production") ? "ready" : (r.stage || "production"), closedAt: r.closed_at || null, locationSince: r.location_since || null, customerPO: r.customer_po || "", details: r.details || null, shipReady: r.shipReady || null, releases: Array.isArray(r.releases) ? r.releases : null });
   const extraJobs = new Map(); // older orders opened from Shipping or Reports; the board only loads the newest closed orders up front
   async function openOrder(id) {
