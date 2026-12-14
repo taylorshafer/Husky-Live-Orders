@@ -995,7 +995,9 @@ html[data-ui="new"].modal-open body{overflow:hidden}
   // e.g. an order that part-shipped and moved to READY TO SHIP or SHIPPED while the rest is still being made.
   const isPinned = j => !!(notes[j.orderNum] && notes[j.orderNum].pinned);
   const isHeld = j => !isPinned(j) && (j.stage === "hold" || j.stage === "order_entry" || j.stage === "other");
-  const pool = () => view === "recent" ? [...jobs.filter(j => j.stage === "shipped" && !isPinned(j)), ...closedJobs.filter(j => !isPinned(j) && !j.details?.removed)] : view === "held" ? jobs.filter(isHeld) : view === "ready" ? jobs.filter(j => j.stage === "ready" && !isPinned(j)) : cust && view === "all" ? jobs.filter(j => j.stage !== "shipped") : [...jobs.filter(j => j.stage === "production" || isPinned(j)), ...closedJobs.filter(isPinned)];
+  // Ready to ship is not shipped: a finished order that is past due or due today still counts as overdue / due today until it leaves.
+  const lateReady = j => j.stage === "ready" && !isPinned(j) && !j.closedAt && ["late", "today"].includes(classify(j).cls);
+  const pool = () => view === "all" && !cust && (statusFilter === "late" || statusFilter === "today") ? [...jobs.filter(j => j.stage === "production" || isPinned(j)), ...closedJobs.filter(isPinned), ...jobs.filter(lateReady)] : view === "recent" ? [...jobs.filter(j => j.stage === "shipped" && !isPinned(j)), ...closedJobs.filter(j => !isPinned(j) && !j.details?.removed)] : view === "held" ? jobs.filter(isHeld) : view === "ready" ? jobs.filter(j => j.stage === "ready" && !isPinned(j)) : cust && view === "all" ? jobs.filter(j => j.stage !== "shipped") : [...jobs.filter(j => j.stage === "production" || isPinned(j)), ...closedJobs.filter(isPinned)];
   const matchesSearch = j => { if (!search) return true; const q = search.toLowerCase(); return j.orderNum.toLowerCase().includes(q) || j.customer.toLowerCase().includes(q) || j.rep.toLowerCase().includes(q) || (j.customerPO || "").toLowerCase().includes(q) || (j.details?.lines || []).some(l => (l.item || "").toLowerCase().includes(q)) || (notes[j.orderNum]?.owner || "").toLowerCase().includes(q); };
   function visibleJobs() {
     const out = [], extra = [];
@@ -1061,11 +1063,13 @@ html[data-ui="new"].modal-open body{overflow:hidden}
   function renderTotals() {
     // The four production tiles only ever count the floor; the fifth counts what's parked off it.
     const t = { late: [0, 0], today: [0, 0], soon: [0, 0], all: [0, 0] }; let hold = 0, oe = 0, heldAmt = 0, oeAmt = 0, ready = 0, readyAmt = 0;
+    // Overdue and Due today also count finished orders that have not shipped. A customer's tiles count every open order they can see in the list.
+    const due = (j, which) => { const c = classify(j); if (which.includes(c.cls)) { t[c.cls][0]++; t[c.cls][1] += +j.amount || 0; } };
     for (const j of [...jobs, ...closedJobs.filter(isPinned)]) {
       if (j.stage === "production" || isPinned(j)) { const c = classify(j); t.all[0]++; t.all[1] += +j.amount || 0; if (t[c.cls]) { t[c.cls][0]++; t[c.cls][1] += +j.amount || 0; } }
-      else if (j.stage === "ready") { ready++; readyAmt += +j.amount || 0; }
-      else if (j.stage === "order_entry") { oe++; oeAmt += +j.amount || 0; }
-      else if (j.stage !== "shipped") { hold++; heldAmt += +j.amount || 0; }
+      else if (j.stage === "ready") { ready++; readyAmt += +j.amount || 0; due(j, cust ? ["late", "today", "soon"] : ["late", "today"]); }
+      else if (j.stage === "order_entry") { oe++; oeAmt += +j.amount || 0; if (cust) due(j, ["late", "today", "soon"]); }
+      else if (j.stage !== "shipped") { hold++; heldAmt += +j.amount || 0; if (cust) due(j, ["late", "today", "soon"]); }
     }
     $("#tLateN").closest(".tile").classList.toggle("has", t.late[0] > 0); $("#tTodayN").closest(".tile").classList.toggle("has", t.today[0] > 0);
     $("#tLateN").textContent = t.late[0]; $("#tLateD").textContent = tvMoney(t.late[1]);
@@ -1115,7 +1119,8 @@ html[data-ui="new"].modal-open body{overflow:hidden}
     const locs = Object.keys(counts).sort((a, b) => (LOC_ORDER.indexOf(a) - LOC_ORDER.indexOf(b)) || a.localeCompare(b));
     sel.innerHTML = `<option value="">All locations</option>` + locs.map(l => `<option value="${esc(l)}">${esc(l)} (${counts[l]})</option>`).join("");
     sel.value = locs.includes(cur) ? cur : ""; locFilter = sel.value;
-    const cc = { all: vis.length, late: 0, today: 0, week: 0, later: 0 };
+    const cc = { all: view === "all" && !cust ? vis.filter(j => !lateReady(j)).length : vis.length, late: 0, today: 0, week: 0, later: 0 };
+    if (view === "all" && !cust && statusFilter !== "late" && statusFilter !== "today") for (const j of jobs.filter(lateReady)) { const c = classify(j); if (c.cls === "late") cc.late++; if (c.cls === "today") cc.today++; }
     for (const j of vis) { const c = classify(j); if (c.cls === "late") cc.late++; if (c.cls === "today") cc.today++; if (c.delta >= 0 && c.delta <= 6 && c.cls !== "shipped") cc.week++; if (c.delta > 6) cc.later++; }
     for (const b of document.querySelectorAll("#statusChips button")) { b.querySelector(".n")?.remove(); b.insertAdjacentHTML("beforeend", `<span class="n">${cc[b.dataset.status]}</span>`); }
   }
@@ -1373,6 +1378,9 @@ html[data-ui="new"].modal-open body{overflow:hidden}
     const n = notes[j.orderNum] || {}, c = j._c || classify(j), stageCls = c.extra || "";
     if (!cust && !j.releases && relCache[j.orderNum] === undefined) { relCache[j.orderNum] = null; const oid = j.orderNum; sb.rpc("hotlist_order_releases", { p_order: oid }).then(({ data }) => { relCache[oid] = Array.isArray(data) ? data : []; if (openJob === oid && relCache[oid].length) renderModal(); }, () => { relCache[oid] = []; }); }
     const top = modalBody.scrollTop, due = modalBody.querySelector("[data-due]"), dueFocus = due && document.activeElement === due;
+    // The popup redraws whenever fresh data arrives. Remember the box being typed in so the cursor and the text stay put.
+    const FQ = "input:not([type=checkbox]):not([type=radio]),textarea", fEl = !dueFocus && modalBody.dataset.for === j.orderNum && modalBody.contains(document.activeElement) && document.activeElement.matches(FQ) ? document.activeElement : null, fIdx = fEl ? [...modalBody.querySelectorAll(FQ)].indexOf(fEl) : -1, fVal = fEl ? fEl.value : "";
+    let fSel = null; try { if (fEl && fEl.selectionStart != null) fSel = [fEl.selectionStart, fEl.selectionEnd]; } catch (e) {}
     $("#modalHead").innerHTML = `<div class="m-id"><div class="m-eyebrow">Order ${esc(j.orderNum)}${j.isReceipt ? " · Web order" : ""}${j.customerPO ? ` · PO ${esc(j.customerPO)}` : ""}</div>
       <h2 id="modalTitle"><span class="num">${esc(shortNum(j.orderNum))}</span>${esc(j.customer)}</h2>
       <div class="m-chips"><span class="loc">${esc(j.location)}</span><span class="pill ${pillCls(c)}">${esc(c.label)}</span>${isDropShip(j) ? `<span class="drop-tag">Drop ship</span>` : ""}${sizeOf(j) ? `<span class="m-fact">Size <b>${esc(sizeOf(j))}</b></span>` : ""}<span class="m-fact">Due <b>${longDate(j.dueDate)}</b></span><span class="m-fact num"><b>${money(j.amount)}</b></span>${j.rep ? `${cust ? "" : `<span class="m-fact">${esc(j.rep)}</span>`}` : ""}</div>${stepsHtml(j)}</div>
@@ -1380,6 +1388,7 @@ html[data-ui="new"].modal-open body{overflow:hidden}
     modalBody.dataset.for = j.orderNum; modalBody.innerHTML = detailInner(j, n);
     modal.hidden = false; document.documentElement.classList.add("modal-open"); modalBody.scrollTop = top;
     if (dueFocus) modalBody.querySelector("[data-due]")?.focus({ preventScroll: true });
+    if (fIdx >= 0) { const el = modalBody.querySelectorAll(FQ)[fIdx]; if (el && el.tagName === fEl.tagName && el.type === fEl.type) { if (el.value !== fVal && el.type !== "date") el.value = fVal; el.focus({ preventScroll: true }); try { if (fSel) el.setSelectionRange(fSel[0], fSel[1]); } catch (e) {} } }
   }
   const closeModal = () => { if (!openJob) return; const id = openJob; openJob = null; renderRows(); document.querySelector(`tr.job[data-id="${CSS.escape(id)}"]`)?.focus({ preventScroll: true }); };
   modal.addEventListener("mousedown", e => { modal._down = e.target === modal; });
