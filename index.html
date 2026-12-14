@@ -1692,6 +1692,7 @@ html[data-ui="new"].modal-open body{overflow:hidden}
   const gate = $("#gate"), loginForm = $("#loginForm"), resetForm = $("#resetForm");
   function applyCust() {
     document.body.classList.toggle("cust", !!cust); document.body.classList.toggle("pv", PV && !cust);
+    $("#search").placeholder = cust ? "Search job #, PO, item" : "Search job #, customer, PO, item";
     try { if (cust && !cust.preview) { localStorage.setItem("hl.portal", JSON.stringify({ key: cust.key, name: cust.name })); document.title = `${cust.name} · Husky Labels orders`; } else if (!cust && session) localStorage.removeItem("hl.portal"); } catch {}
     const bar = $("#custBar"); bar.hidden = !cust;
     bar.innerHTML = !cust ? "" : cust.preview ? `<span><b>Customer preview.</b> This is what ${esc(cust.name)} sees when they sign in: their orders only, view only, no notes.</span><span class="spacer"></span><button type="button" class="btn" id="custExit">Back to Husky view</button>` : `<span><b>${esc(cust.name)}</b> · Your orders with Husky Labels · View only</span>`;
