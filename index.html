@@ -634,7 +634,7 @@ html[data-ui="new"] .add-note input:focus,html[data-ui="new"] .due-edit input:fo
 html[data-ui="new"] .od-facts{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px 18px;margin:8px 0 16px}
 html[data-ui="new"] .od-facts div{flex-direction:column;gap:2px;display:flex;align-items:flex-start}
 html[data-ui="new"] .od-facts dt{text-transform:none;letter-spacing:0;font-size:12px;font-weight:400;font-family:var(--body)}
-html[data-ui="new"] .od-facts dd{font-size:14px;font-weight:500}
+html[data-ui="new"] .od-facts dd{font-size:14px;font-weight:500;overflow-wrap:anywhere;word-break:break-word;max-width:100%} html[data-ui="new"] .od-facts div{min-width:0} .m-eyebrow{overflow-wrap:anywhere}
 html[data-ui="new"] table.od-lines{border:1px solid var(--line);border-radius:11px;border-collapse:separate;border-spacing:0;overflow:hidden;font-size:13.5px}
 html[data-ui="new"] table.od-lines th{background:var(--hover);font-size:12px;padding:9px 14px;border-bottom:1px solid var(--line)}
 html[data-ui="new"] table.od-lines td{padding:12px 14px;vertical-align:top}
@@ -977,9 +977,10 @@ html[data-ui="new"].modal-open body{overflow:hidden}
     if (j.closedAt && cust) { const sd = (j.releases || []).map(r => r.shipDate).filter(Boolean).sort().pop(); return { cls: "closed", extra: "", label: j.location === "CANCELLED" ? "Cancelled" : sd ? `Shipped ${md(sd)}` : `Closed ${md(fmtET.format(new Date(j.closedAt)))}`, daysLate: 0, delta: d - t }; }
     if (j.closedAt) { // history: how did it land against its due date?
       if (j.details?.backfill && j.details.closedFrom && j.details.closedFrom !== "shipment") return { cls: "closed", extra: "", label: "Closed in SOS · no ship date on record", daysLate: 0, delta: d - t };
-      const c = dayNum(fmtET.format(new Date(j.closedAt))), diff = c - d;
+      // On time is judged by the day the first shipment left, when the board knows it. The day SOS closed the order (often the invoice date) is only the fallback.
+      const sd = ((j.releases || relCache[j.orderNum] || []).filter(r => r && r.shipped && r.shipDate).map(r => r.shipDate).sort()[0]) || "", cd = fmtET.format(new Date(j.closedAt)), c = dayNum(sd || cd), diff = c - d;
       const how = diff > 0 ? `${diff} day${diff === 1 ? "" : "s"} late` : diff < 0 ? `${-diff} day${diff === -1 ? "" : "s"} early` : "on time";
-      return { cls: "closed", extra: diff > 0 ? "late" : "", label: `Closed ${md(fmtET.format(new Date(j.closedAt)))} · ${how}`, daysLate: Math.max(0, diff), delta: d - t };
+      return { cls: "closed", extra: diff > 0 ? "late" : "", label: `${sd ? "Shipped" : "Closed"} ${md(sd || cd)} · ${how}`, daysLate: Math.max(0, diff), delta: d - t };
     }
     if (j.stage === "shipped") { const sd = cust ? (j.releases || []).map(r => r.shipDate).filter(Boolean).sort().pop() : ""; return { cls: "shipped", label: cust ? (sd ? `Shipped ${md(sd)}` : "Shipped") : "Shipped · not billed", daysLate: 0, delta: d - t }; }
     if (n.shippedPending) return { cls: "shipped", label: "Shipped · pending SOS", daysLate: 0, delta: d - t };
@@ -1384,7 +1385,7 @@ html[data-ui="new"].modal-open body{overflow:hidden}
     const j = NEWUI && !tv && openJob ? [...jobs, ...closedJobs].find(x => x.orderNum === openJob) : null;
     if (!j) { if (!modal.hidden) { modal.hidden = true; modalBody.innerHTML = ""; document.documentElement.classList.remove("modal-open"); } return; }
     const n = notes[j.orderNum] || {}, c = j._c || classify(j), stageCls = c.extra || "";
-    if (!cust && !j.releases && relCache[j.orderNum] === undefined) { relCache[j.orderNum] = null; const oid = j.orderNum; sb.rpc("hotlist_order_releases", { p_order: oid }).then(({ data }) => { relCache[oid] = Array.isArray(data) ? data : []; if (openJob === oid && relCache[oid].length) renderModal(); }, () => { relCache[oid] = []; }); }
+    if (!cust && !j.releases && relCache[j.orderNum] === undefined) { relCache[j.orderNum] = null; const oid = j.orderNum; sb.rpc("hotlist_order_releases", { p_order: oid }).then(({ data }) => { relCache[oid] = Array.isArray(data) ? data : []; if (openJob === oid && relCache[oid].length) renderRows(); }, () => { relCache[oid] = []; }); }
     const top = modalBody.scrollTop, due = modalBody.querySelector("[data-due]"), dueFocus = due && document.activeElement === due;
     // The popup redraws whenever fresh data arrives. Remember the box being typed in so the cursor and the text stay put.
     const FQ = "input:not([type=checkbox]):not([type=radio]),textarea", fEl = !dueFocus && modalBody.dataset.for === j.orderNum && modalBody.contains(document.activeElement) && document.activeElement.matches(FQ) ? document.activeElement : null, fIdx = fEl ? [...modalBody.querySelectorAll(FQ)].indexOf(fEl) : -1, fVal = fEl ? fEl.value : "";
@@ -2286,7 +2287,13 @@ html[data-ui="new"].modal-open body{overflow:hidden}
     const FE = ["Hot stamp only", "Emboss only", "Hot stamp and emboss", "Type not in SOS"], mLong = k => new Date(k + "-01T12:00:00Z").toLocaleDateString("en-US", { timeZone: "UTC", month: "long", year: "numeric" }), mShort = k => new Date(k + "-01T12:00:00Z").toLocaleDateString("en-US", { timeZone: "UTC", month: "short" });
     // Per order: which process and the foil / emboss lines. Cost is the job's estimated (quoted) cost from the Open Orders workbook when it is on file, against the workbook's PO amount;
     // otherwise the SOS cost on the charged foil / emboss lines. An order the workbook flags Hot Stamp / Embossed is included even when the SOS text does not say which process.
-    const feAll = fin.map(o => { let f = false, e = false, val = 0, cost = 0, cval = 0; const items = [], why = new Set(), fl = [];
+    // A balance or replacement order (20261133-1) is part of its parent job, the way the Open Orders workbook keeps it: fold it in so the job is counted once and shares the job's cost.
+    const finJ = [...fin.reduce((m, o) => { const b = String(o.order_num).replace(/-\d+$/, ""), x = m.get(b);
+      if (!x) m.set(b, { ...o, lines: [...(o.lines || [])], parts: [o.order_num] });
+      else { x.lines.push(...(o.lines || [])); x.amount = (+x.amount || 0) + (+o.amount || 0); x.parts.push(o.order_num); x.job = x.job || o.job; if (o.ship_date && (!x.ship_date || o.ship_date < x.ship_date)) x.ship_date = o.ship_date;
+        if (o.order_num === b) Object.assign(x, { order_num: b, customer: o.customer, rep: o.rep, order_date: o.order_date, due_date: o.due_date, location: o.location, closed: o.closed, po: o.po }); }
+      return m; }, new Map()).values()];
+    const feAll = finJ.map(o => { let f = false, e = false, val = 0, cost = 0, cval = 0; const items = [], why = new Set(), fl = [];
       for (const l of o.lines || []) { const r = feOf(l.desc); if (!r.foil && !r.emboss) continue; f = f || r.foil; e = e || r.emboss; const a = +l.amt || 0, c = l.cost == null ? 0 : +l.cost || 0, ok = a > 0 && c > 0; val += a; if (ok) { cost += c; cval += a; }
         if (l.item) items.push(ok ? `${l.item} (${Math.round((a - c) / c * 100)}% markup)` : l.item); r.why.forEach(w => why.add(w)); fl.push({ line: l.line ?? "", item: l.item || "", desc: l.desc || "", qty: +l.qty || 0, amt: a, cost: c || "", proc: r.foil && r.emboss ? FE[2] : r.foil ? "Hot stamp" : "Emboss" }); }
       const jc = o.job || {}, jOk = +jc.cost > 0 && +jc.po > 0, src = jOk ? "Open Orders estimate" : cost > 0 ? "SOS line cost" : ""; if (jOk) { cost = +jc.cost; cval = +jc.po; }
@@ -2298,7 +2305,7 @@ html[data-ui="new"].modal-open body{overflow:hidden}
     const feLbl = m => m === "open" ? "Not shipped yet" : mLong(m), feSum = l => l.reduce((t, o) => t + (+o.amount || 0), 0), fePick = k => { const [m, c] = String(k).split("|"); return feRows.filter(o => (m === "all" || o.m === m) && (c == null || c === "all" || o.cat === c)); };
     const feStat = l => { const val = l.reduce((t, o) => t + o.val, 0), cost = l.reduce((t, o) => t + o.cost, 0), cval = l.reduce((t, o) => t + o.cval, 0); return { n: l.length, amt: feSum(l), val, cost, cval, gp: cval > 0 ? (cval - cost) / cval * 100 : null, mk: cost > 0 ? (cval - cost) / cost * 100 : null }; };
     const p1 = v => v == null ? "—" : (Math.round(v * 10) / 10).toFixed(1) + "%", feVal = l => feMetric === "orders" ? l.length : feSum(l), feFmt = v => feMetric === "orders" ? String(Math.round(v)) : money0(v);
-    const feRec = l => ({ head: ["Shipped", "Order date", "Order", "Customer", "Rep", "PO", "Process", "Item #s", "Foil / emboss callout", "#Order value", "#Foil / emboss items value", "#Value used for GP", "#Estimated cost", "#Markup %", "#GP %", "Cost from", "Due", "Status"], rows: l.map(o => { const st = feStat([o]); return { o: o.order_num, c: [o.sd, o.order_date || "", o.order_num, cleanCust(o.customer || ""), o.rep ? cleanRep(o.rep) : "", o.po || "", o.cat, o.items.join(", "), o.why.join("; "), +o.amount || 0, +o.val.toFixed(2), o.cost ? +o.cval.toFixed(2) : "", o.cost ? +o.cost.toFixed(2) : "", st.mk == null ? "" : +st.mk.toFixed(1), st.gp == null ? "" : +st.gp.toFixed(1), o.src, o.due_date || "", o.closed ? "Closed" : locName(o.location || "")] }; }) });
+    const feRec = l => ({ head: ["Shipped", "Order date", "Order", "Customer", "Rep", "PO", "Process", "Item #s", "Foil / emboss callout", "#Order value", "#Foil / emboss items value", "#Value used for GP", "#Estimated cost", "#Markup %", "#GP %", "Cost from", "Due", "Status"], rows: l.map(o => { const st = feStat([o]); return { o: o.order_num, c: [o.sd, o.order_date || "", o.order_num, cleanCust(o.customer || ""), o.rep ? cleanRep(o.rep) : "", o.po || "", o.cat, o.items.join(", "), o.why.join("; "), +o.amount || 0, +o.val.toFixed(2), o.cost ? +o.cval.toFixed(2) : "", o.cost ? +o.cost.toFixed(2) : "", st.mk == null ? "" : +st.mk.toFixed(1), st.gp == null ? "" : +st.gp.toFixed(1), o.src, o.due_date || "", (o.closed ? "Closed" : locName(o.location || "")) + (o.parts.length > 1 ? ` · includes ${o.parts.filter(x => x !== o.order_num).join(", ")}` : "")] }; }) });
     const feTip = (m, c, l) => { const st = feStat(l); return `<b>${esc(feLbl(m))}${c === "all" ? "" : " · " + esc(c)}</b>${l.length} order${l.length === 1 ? "" : "s"} · ${money0(st.amt)} order value<i>${st.gp == null ? "No cost on file" : `${p1(st.gp)} gross profit · ${p1(st.mk)} markup`} · click for the orders</i>`; };
     const feCell = (m, c) => { const l = fePick(`${m}|${c}`); return l.length ? `<td class="r fe-c" data-item="${esc(m + "|" + c)}" data-tip="${esc(feTip(m, c, l))}" tabindex="0">${feFmt(feVal(l))}</td>` : `<td class="r mut">—</td>`; };
     const feStatCells = m => { const st = feStat(fePick(`${m}|all`)); return `<td class="r">${st.cval ? money0(st.cval) : "—"}</td><td class="r">${st.cost ? money0(st.cost) : "—"}</td><td class="r">${p1(st.gp)}</td><td class="r">${p1(st.mk)}</td>`; };
