@@ -928,7 +928,7 @@ html[data-ui="new"].modal-open body{overflow:hidden}
   function saveDrafts() { try { localStorage.setItem("hotlist.drafts", JSON.stringify(drafts)); } catch {} }
   let groupBy = "location", statusFilter = "all", locFilter = "", search = "";
   let sortKey = "dueDate", sortDir = 1;
-  let cust = null, custList = [], shipReady = {}, portalNames = new Set(); const shipDrafts = {}; const AS_Q = new URLSearchParams(location.search).get("as"); // customer view: {key,name,preview}
+  let cust = null, custList = [], shipReady = {}, shipOv = {}, portalNames = new Set(); const shipDrafts = {}, shipOvDrafts = {}; const AS_Q = new URLSearchParams(location.search).get("as"); // customer view: {key,name,preview}
   const QS0 = new URLSearchParams(location.search); let PV = false; try { const pv = QS0.get("preview"); if (pv === "1" || pv === "0") localStorage.setItem("hl.preview", pv); PV = localStorage.getItem("hl.preview") !== "0"; } catch {} // PV: a per-browser preview of the new layout, nobody else is affected
   const PORTAL_Q = (QS0.get("portal") || "").toLowerCase().replace(/[^a-z0-9-]/g, ""); let portalInfo = null; try { portalInfo = JSON.parse(localStorage.getItem("hl.portal") || "null"); } catch {}
   // Customer sign-in page: reached with ?portal=<key>, or remembered on a device a customer has signed in on before
@@ -967,9 +967,13 @@ html[data-ui="new"].modal-open body{overflow:hidden}
   const trkCell = j => { const a = (j.releases || relCache[j.orderNum] || []).filter(relShipped); if (!a.length) return ""; return a.slice(0, 2).map(r => `<div>${r.tracking ? trkHtml(r) : `<span class="mut">${view === "recent" ? "No tracking on file" : `Shipped${r.shipDate ? " " + md(r.shipDate) : ""}, no tracking on file`}</span>`}</div>`).join("") + (a.length > 2 ? `<div class="mut">+${a.length - 2} more</div>` : ""); };
   const shdCell = j => { const a = (j.releases || relCache[j.orderNum] || []).filter(relShipped); return a.slice(0, 2).map(r => `<div>${r.shipDate ? `<b>${md(r.shipDate)}</b>` : `<span class="mut">date not on file</span>`}</div>`).join("") + (a.length > 2 ? `<div class="mut">&nbsp;</div>` : ""); }; // one line per shipment, lined up with the tracking column
   document.addEventListener("click", e => { if (e.target.closest && e.target.closest("a[data-trk]")) e.stopPropagation(); }, true); // a tracking link opens the carrier, not the order
+  const ovOf = j => cust ? (j.shipOverride || null) : (shipOv[j.orderNum]?.ship_date || null);
   function classify(j) {
     const t = dayNum(todayISO()), d = dayNum(j.dueDate), n = notes[j.orderNum] || {};
     if (n.pinned) { j = { ...j, stage: "production", closedAt: null }; }
+    // A ship date entered by hand on the board settles it: the order has shipped, and it is on time or late against that date.
+    { const ov = n.pinned ? null : ovOf(j); if (ov) { const diff = dayNum(ov) - d, how = diff > 0 ? `${diff} day${diff === 1 ? "" : "s"} late` : diff < 0 ? `${-diff} day${diff === -1 ? "" : "s"} early` : "on time";
+      return { cls: j.closedAt ? "closed" : "shipped", extra: !cust && diff > 0 ? "late" : "", label: cust || !j.dueDate ? `Shipped ${md(ov)}` : `Shipped ${md(ov)} · ${how}`, daysLate: Math.max(0, diff), delta: d - t }; } }
     if (j.closedAt && cust) { const sd = (j.releases || []).map(r => r.shipDate).filter(Boolean).sort().pop(); return { cls: "closed", extra: "", label: j.location === "CANCELLED" ? "Cancelled" : sd ? `Shipped ${md(sd)}` : `Closed ${md(fmtET.format(new Date(j.closedAt)))}`, daysLate: 0, delta: d - t }; }
     if (j.closedAt) { // history: how did it land against its due date?
       if (j.details?.backfill && j.details.closedFrom && j.details.closedFrom !== "shipment") return { cls: "closed", extra: "", label: "Closed in SOS · no ship date on record", daysLate: 0, delta: d - t };
@@ -1321,13 +1325,17 @@ html[data-ui="new"].modal-open body{overflow:hidden}
   function ctlNew(j, n) {
     const id = esc(j.orderNum), canEdit = isEditor && !j.closedAt, locTo = locDrafts[j.orderNum] || j.location, dueTo = dueDrafts[j.orderNum] || j.dueDate || "";
     const legacy = `${n.pinned ? `<div class="legacy"><button type="button" class="btn pin" data-pin aria-pressed="true">Take off hot list</button><p class="pin-help">This job was put back on the hot list by hand. Take it off once the location in SOS is right.</p></div>` : ""}${n.shippedPending ? `<label class="toggle legacy"><input type="checkbox" id="ship_${id}" data-ship checked> Marked "shipped, pending SOS update" (untick to clear)</label>` : ""}`;
-    if (!canEdit) return `<div class="field f-ctl"><label>Update in SOS</label><p class="ro-note">${j.closedAt ? "This order is closed in SOS." : "Only Internal Operations and admins can change an order's location or due date."}</p>${legacy}</div>`;
+    const ov = shipOv[j.orderNum], ovTo = shipOvDrafts[j.orderNum] ?? ov?.ship_date ?? "";
+    const shipFix = !isEditor ? (ov ? `<p class="ro-note">Shipped date set to ${md(ov.ship_date)} by ${esc(String(ov.updated_by || "").split("@")[0])}.</p>` : "") : `<label for="sov_${id}" class="sublbl" style="margin-top:14px">Shipped date <span style="font-weight:400">(board only)</span></label>
+        <div class="due-edit"><input type="date" id="sov_${id}" data-shipov value="${esc(ovTo)}" max="${todayISO()}"><button type="button" class="btn" data-shipov-save ${ovTo && ovTo !== (ov?.ship_date || "") ? "" : "disabled"}>Save</button>${ov ? `<button type="button" class="btn quiet" data-shipov-clear>Clear</button>` : ""}</div>
+        <p class="pin-help">${ov ? `Set to ${md(ov.ship_date)} by ${esc(String(ov.updated_by || "").split("@")[0])}. ` : ""}Use this when the order left on a different day than the board shows. It marks the order shipped on that date here and in Reports. It is not written to SOS, so also set the location to SHIPPED above if SOS still has it somewhere else.</p>`;
+    if (!canEdit) return `<div class="field f-ctl"><label>Update in SOS</label><p class="ro-note">${j.closedAt ? "This order is closed in SOS." : "Only Internal Operations and admins can change an order's location or due date."}</p>${shipFix}${legacy}</div>`;
     return `<div class="field f-ctl"><label>Update in SOS</label>
         <label for="loc_${id}" class="sublbl">Location</label>
         <div class="due-edit"><select id="loc_${id}" data-loc>${locChoices(j).map(l => `<option value="${esc(l)}"${l === locTo ? " selected" : ""}>${esc(l)}</option>`).join("")}</select><button type="button" class="btn" data-loc-save ${locTo === j.location || locSaving === j.orderNum ? "disabled" : ""}>${locSaving === j.orderNum ? "Saving to SOS…" : "Save to SOS"}</button></div>
         <label for="due_${id}" class="sublbl">Due date</label>
         <div class="due-edit"><input type="date" id="due_${id}" data-due value="${esc(dueTo)}"><button type="button" class="btn" data-due-save ${dueTo === j.dueDate || dueSaving === j.orderNum ? "disabled" : ""}>${dueSaving === j.orderNum ? "Saving to SOS…" : "Save to SOS"}</button></div>
-        <p class="pin-help">Both are written to the sales order in SOS and logged with your name.</p>${legacy}</div>`;
+        <p class="pin-help">Both are written to the sales order in SOS and logged with your name.</p>${shipFix}${legacy}</div>`;
   }
   const SCHED_ON = false, canSched = () => SCHED_ON && isEditor; // scheduling by drag is paused until the planning logic is settled
   const schedField = j => !lab || !canSched() || j.closedAt ? "" : `<label class="sublbl" for="sch_${esc(j.orderNum)}">Scheduled completion </label>
@@ -1411,6 +1419,7 @@ html[data-ui="new"].modal-open body{overflow:hidden}
     if (ownerBtn) { setOwner(ownerBtn.closest("[data-for]").dataset.for, ownerBtn.dataset.owner); return; }
     const locBtn = e.target.closest("[data-loc-save]");
     if (locBtn) { saveLoc(locBtn.closest("[data-for]").dataset.for); return; }
+    { const sv = e.target.closest("[data-shipov-save],[data-shipov-clear]"); if (sv) { const id = sv.closest("[data-for]").dataset.for; saveShipOv(id, sv.matches("[data-shipov-clear]") ? null : (shipOvDrafts[id] || "")); return; } }
     const dueBtn = e.target.closest("[data-due-save]");
     if (dueBtn) { saveDue(dueBtn.closest("[data-for]").dataset.for); return; }
     const pinBtn = e.target.closest("[data-pin]");
@@ -1422,6 +1431,11 @@ html[data-ui="new"].modal-open body{overflow:hidden}
     openJob = openJob === row.dataset.id ? null : row.dataset.id; renderRows();
     if (openJob) { const inp = document.getElementById("note_" + openJob); if (inp && window.innerWidth > 760) inp.focus({ preventScroll: true }); }
   });
+  async function saveShipOv(id, date) { if (date !== null && !/^\d{4}-\d{2}-\d{2}$/.test(date)) return; if (date && date > todayISO()) { toast("The shipped date can't be in the future"); return; }
+    const { data, error } = await sb.rpc("hotlist_set_ship_date", { p_order: id, p_date: date }); if (error) { toast("Couldn't save the shipped date"); return; }
+    delete shipOvDrafts[id]; if (date) shipOv[id] = data || { order_num: id, ship_date: date, updated_by: me }; else delete shipOv[id]; repAll = null; ships = null;
+    toast(date ? `${shortNum(id)} marked shipped ${md(date)}` : `Shipped date cleared for ${shortNum(id)}`); render(); }
+  onDetail("input", e => { const inp = e.target.closest("[data-shipov]"); if (!inp) return; const id = inp.closest("[data-for]").dataset.for; if (inp.value) shipOvDrafts[id] = inp.value; else delete shipOvDrafts[id]; const b = inp.parentElement.querySelector("[data-shipov-save]"); if (b) b.disabled = !inp.value || inp.value === (shipOv[id]?.ship_date || ""); });
   // A picked-but-unsaved date survives the redraw a sync causes, the same way a half-typed note does
   onDetail("input", e => { const inp = e.target.closest("[data-due]"); if (!inp) return; const id = inp.closest("[data-for]").dataset.for, j = [...jobs, ...closedJobs].find(x => x.orderNum === id); if (!j) return;
     if (inp.value && inp.value !== j.dueDate) dueDrafts[id] = inp.value; else delete dueDrafts[id];
@@ -1662,7 +1676,7 @@ html[data-ui="new"].modal-open body{overflow:hidden}
     if (x.length > 6 && x === x.toUpperCase() && /[A-Z]{4}/.test(x)) x = tcase(x); return x; };
   const cleanRep = r => { let x = String(r || "").trim(); if (!x) return "No rep"; x = x.replace(/\s+over$/i, "").replace(/\s+term dont use$/i, " (former)").replace(/-$/, ""); const m = /^([A-Za-z]+)-([A-Za-z]+) ([A-Za-z]+)-([A-Za-z]+)$/.exec(x); if (m) x = `${m[1]} ${m[3]} / ${m[2]} ${m[4]}`; return x; };
   let shippedRelAt = 0; const relCache = {}; // shipments (with tracking) for an order, fetched when a Husky user opens it
-  const rowToJob = r => ({ orderNum: r.order_num, customerRaw: r.customer, customer: cleanCust(r.customer), rep: cleanRep(r.rep), orderDate: r.order_date, dueDate: r.due_date, amount: Number(r.amount), location: r.location, isReceipt: !!r.is_receipt, stage: r.location === "READY TO SHIP" && (!r.stage || r.stage === "production") ? "ready" : (r.stage || "production"), closedAt: r.closed_at || null, locationSince: r.location_since || null, customerPO: r.customer_po || "", details: r.details || null, shipReady: r.shipReady || null, releases: Array.isArray(r.releases) ? r.releases : null });
+  const rowToJob = r => ({ orderNum: r.order_num, customerRaw: r.customer, customer: cleanCust(r.customer), rep: cleanRep(r.rep), orderDate: r.order_date, dueDate: r.due_date, amount: Number(r.amount), location: r.location, isReceipt: !!r.is_receipt, stage: r.location === "READY TO SHIP" && (!r.stage || r.stage === "production") ? "ready" : (r.stage || "production"), closedAt: r.closed_at || null, locationSince: r.location_since || null, customerPO: r.customer_po || "", details: r.details || null, shipReady: r.shipReady || null, releases: Array.isArray(r.releases) ? r.releases : null, shipOverride: r.shipOverride || null });
   const extraJobs = new Map(); // older orders opened from Shipping or Reports; the board only loads the newest closed orders up front
   async function openOrder(id) {
     const has = () => [...jobs, ...closedJobs].some(x => x.orderNum === id);
@@ -1692,6 +1706,7 @@ html[data-ui="new"].modal-open body{overflow:hidden}
     { const live = new Set([...jobs, ...closedJobs].map(x => x.orderNum)); let changed = false; for (const k of Object.keys(drafts)) if (!live.has(k)) { delete drafts[k]; changed = true; } if (changed) saveDrafts(); }
     const nn = {}; for (const r of n.data) nn[r.order_num] = { owner: r.owner || "", shippedPending: !!r.shipped_pending, pinned: !!r.pinned, notes: r.notes || [] }; notes = nn;
     meta = m.data ? m.data.value : null;
+    if (!cust) { try { const { data: so } = await sb.from("hotlist_ship_overrides").select("order_num,ship_date,updated_by,updated_at"); if (so) { shipOv = {}; for (const r of so) if (r.ship_date) shipOv[r.order_num] = r; } } catch {} }
     if (!cust && portalNames.size) { try { const { data: sr } = await sb.from("hotlist_ship_ready").select("order_num,body,boxes,updated_by,updated_at"); shipReady = {}; for (const r of sr || []) shipReady[r.order_num] = r; } catch {} }
     if (lab) { try { const { data: fp } = await sb.from("hotlist_fa_plan").select("order_num,start_date,end_date,updated_by,updated_at"); faPlan = {}; for (const r of fp || []) faPlan[r.order_num] = r; const { data: ms } = await sb.from("hotlist_machine_settings").select("settings").eq("machine", "ON FA").maybeSingle(); if (ms?.settings) faSet = { ...faSet, ...ms.settings }; } catch {} }
     if (lab) { const { data: sc } = await sb.from("hotlist_schedule").select("order_num,sched_date"); sched = {}; for (const r of sc || []) sched[r.order_num] = r.sched_date; }
