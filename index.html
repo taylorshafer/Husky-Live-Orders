@@ -866,6 +866,7 @@ html[data-ui="new"][data-skin="studio"] body:not(.tv) #grid td.c-po,html[data-ui
 html[data-ui="new"][data-skin="studio"] body[data-view="ship"]:not(.tv) .labwrap .ship-t td{white-space:normal;max-width:none;overflow-wrap:anywhere}
 html[data-ui="new"][data-skin="studio"] body[data-view="ship"]:not(.tv) .labwrap{overflow-x:hidden}
 html[data-ui="new"][data-skin="studio"] body:not(.tv) .cal-daylist{border-radius:8px;background:var(--panel)}
+html[data-ui="new"][data-skin="studio"] body:not(.tv) .cal-daylist .btn{padding:5px 11px;font-size:12.5px} html[data-ui="new"][data-skin="studio"] body:not(.tv) .cal-daylist .fa-t td{padding:7px 12px}
 html[data-ui="new"][data-skin="studio"] body:not(.tv) .fa-need .ship-t td{padding:6px 12px} html[data-ui="new"][data-skin="studio"] body:not(.tv) .fa-need .btn{padding:5px 11px;font-size:12.5px} html[data-ui="new"][data-skin="studio"] body:not(.tv) .fa-need{border-radius:8px}
 
 /* Table */
@@ -2121,7 +2122,7 @@ html[data-ui="new"][data-skin="studio"] body.tv .st-load,html[data-ui="new"][dat
   let machSel = "ON EPSON 1", machStats = null;
   // Jobs at a machine now, plus (for the two presses) jobs waiting in READY FOR PRESS that are headed to it.
   const machJobs = m => jobs.filter(j => j.stage !== "shipped" && (j.location === m.loc || (m.cls && j.location === "READY FOR PRESS" && j.details?.cls === m.cls)));
-  function calHtml(list, title0, hint, extra, spanOf) {
+  function calHtml(list, title0, hint, extra, spanOf, chipOf) {
     const today = todayISO(), week = calMode === "week", day = calMode === "day"; let start, rows, title;
     if (day) { start = calAnchor; rows = 1; title = (calAnchor === today ? "Today · " : "") + longDate(calAnchor); }
     else if (week) { start = isoAdd(calAnchor, -mon0(calAnchor)); rows = 1; title = `Week of ${longDate(start).replace(/^\w+, /, "")}`; }
@@ -2137,13 +2138,13 @@ html[data-ui="new"][data-skin="studio"] body.tv .st-load,html[data-ui="new"][dat
     let cells = ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].map(d => `<div class="cal-dow">${d}</div>`).join("");
     // Day view: one day as a list, most urgent first, with the day's count, dollars and feet
     let dayHtml = ""; if (day) { const a = (by[start] || []).slice().sort(byUrg), feet = a.reduce((t, j) => t + (feetOf(j) || 0), 0), rush = a.filter(isRush).length;
-      dayHtml = `<p class="range-note" style="margin:0 0 10px"><b>${a.length}</b> order${a.length === 1 ? "" : "s"} planned for this day${a.length ? ` · <b>${money0(a.reduce((t, j) => t + (+j.amount || 0), 0))}</b>${feet ? ` · ${Math.round(feet).toLocaleString("en-US")} ft` : ""}${rush ? ` · <b>${rush}</b> rush` : ""}` : ""}. Most urgent first. Click an order to open it.</p>` + (a.length ? `<div class="cal-daylist">${jobTable(a, true).replace(/data-pop-job=/g, "data-row-job=").replace(/<td><b>([^<]*)<\/b><\/td>/g, (m, n) => { const j = a.find(x => shortNum(x.orderNum) === n); return j && isRush(j) ? `<td><b>${n}</b><span class="kb-rush">Rush</span></td>` : m; })}</div>` : `<p class="mut" style="margin:18px 2px">Nothing is planned for this day.</p>`); }
+      dayHtml = `<p class="range-note" style="margin:0 0 10px"><b>${a.length}</b> order${a.length === 1 ? "" : "s"} ${spanOf ? "here or planned for this day" : "planned for this day"}${a.length ? ` · <b>${money0(a.reduce((t, j) => t + (+j.amount || 0), 0))}</b>${feet ? ` · ${Math.round(feet).toLocaleString("en-US")} ft` : ""}${rush ? ` · <b>${rush}</b> rush` : ""}` : ""}. Most urgent first. Click an order to open it.</p>` + (a.length ? `<div class="cal-daylist">${jobTable(a, true).replace(/data-pop-job=/g, "data-row-job=").replace(/<td><b>([^<]*)<\/b><\/td>/g, (m, n) => { const j = a.find(x => shortNum(x.orderNum) === n); return j && isRush(j) ? `<td><b>${n}</b><span class="kb-rush">Rush</span></td>` : m; })}</div>` : `<p class="mut" style="margin:18px 2px">Nothing is planned for this day.</p>`); }
     for (let r = 0; r < (day ? 0 : rows); r++) for (let i = 0; i < 7; i++) {
       const d = isoAdd(start, r * 7 + i), a = (by[d] || []).sort((x, y) => (x.dueDate < y.dueDate ? -1 : x.dueDate > y.dueDate ? 1 : x.orderNum.localeCompare(y.orderNum))), cap = week ? 99 : 5;
       const sum = a.reduce((t, j) => t + (+j.amount || 0), 0), heavy = a.length >= 4 && a.length >= median * 2;
       cells += `<div class="cal-day${d === today ? " today" : ""}${!week && d.slice(0, 7) !== calAnchor.slice(0, 7) ? " dim" : ""}" data-day="${d}">
         <div class="cal-h"><b>${week ? md(d) : +d.slice(8)}</b>${a.length ? `<span class="cal-sum${heavy ? " heavy" : ""}">${spanOf ? `${a.length} job${a.length === 1 ? "" : "s"}` : `${a.length} · ${money0(sum)}`}</span>` : ""}</div>
-        ${a.slice(0, cap).map(j => spanOf ? faChip(j, d, week) : calChip(j, week)).join("")}${a.length > cap ? `<button type="button" class="cal-more" data-week="${d}">+${a.length - cap} more</button>` : ""}</div>`;
+        ${a.slice(0, cap).map(j => spanOf ? (chipOf || faChip)(j, d, week) : calChip(j, week)).join("")}${a.length > cap ? `<button type="button" class="cal-more" data-week="${d}">+${a.length - cap} more</button>` : ""}</div>`;
     }
     return `<div class="lab-bar"><h3>${esc(title0 ? title0 + " · " : "")}${esc(title)}${title0 ? "" : ``}</h3>
         <button type="button" class="btn" data-cal-nav="-1" aria-label="Previous">‹</button><button type="button" class="btn" data-cal-nav="0">Today</button><button type="button" class="btn" data-cal-nav="1" aria-label="Next">›</button>
@@ -2181,8 +2182,13 @@ html[data-ui="new"][data-skin="studio"] body.tv .st-load,html[data-ui="new"][dat
   }
   // Bar calendar: one bar per job running across the working days it covers, stacked in lanes, clipped at each week's edge.
   function faCalHtml(list, head) {
-    if (calMode === "day") calMode = "week"; // the FA has its own day views (Timeline and Day board)
-    const today = todayISO(), week = calMode === "week"; let start, rows, title;
+    const today = todayISO(), week = calMode === "week", segHtml = `<div class="seg"><button type="button" data-cal-mode="month" aria-pressed="${calMode === "month"}">Month</button><button type="button" data-cal-mode="week" aria-pressed="${week}">Week</button><button type="button" data-cal-mode="day" aria-pressed="${calMode === "day"}">Day</button></div>`; let start, rows, title;
+    if (calMode === "day") { const d = calAnchor, a = list.filter(matchesSearch).filter(j => { const [x, y] = faSpan(j); return x <= d && y >= d; }).sort(byUrg), feet = a.reduce((t, j) => t + (feetOf(j) || 0), 0), mins = a.reduce((t, j) => t + faEst(j).min, 0), cap = faCap(d);
+      return `<div class="fa-fit"><div class="lab-bar"><h3>FA Schedule · ${d === today ? "Today · " : ""}${esc(longDate(d))}</h3>
+        <button type="button" class="btn" data-cal-nav="-1" aria-label="Previous day">‹</button><button type="button" class="btn" data-cal-nav="0">Today</button><button type="button" class="btn" data-cal-nav="1" aria-label="Next day">›</button>${segHtml}<span class="spacer"></span></div>
+        ${head}<p class="range-note" style="margin:0 0 10px"><b>${a.length}</b> job${a.length === 1 ? "" : "s"} on the FA schedule this day${a.length ? ` · ${Math.round(feet).toLocaleString("en-US")} ft · about ${hm(mins)} of press time in all${cap ? `, against a ${cap / 60} hour press day` : ""}` : ""}. Most urgent first.</p>
+        ${a.length ? `<div class="cal-daylist"><table class="ship-t fa-t"><thead><tr><th>Job</th><th>Customer</th><th>Now at</th><th>On the schedule</th><th>Due</th><th class="r">Feet</th><th class="r">Est. press time</th><th></th></tr></thead><tbody>${a.map(j => { const p = faPlan[j.orderNum], c = classify(j), f = feetOf(j), id = esc(j.orderNum), [x, y] = faSpan(j);
+          return `<tr class="ship-row" data-ready-job="${id}" tabindex="0" title="Open the order details"><td><b>${esc(shortNum(j.orderNum))}</b>${isRush(j) ? `<span class="kb-rush">Rush</span>` : ""}</td><td>${esc(j.customer)}</td><td>${esc(j.location)}</td><td>${p ? `Planned ${md(x)}${y !== x ? ` to ${md(y)}` : ""}` : `<span class="mut">On press since ${md(x)}, not planned</span>`}</td><td><span class="pill ${pillCls(c)}">${md(j.dueDate)}</span></td><td class="r num">${f ? Math.round(f).toLocaleString("en-US") : ""}</td><td class="r num">${hm(faEst(j).min)}</td><td class="fa-act">${isEditor ? `<button type="button" class="btn" data-fa-edit="${id}">${p ? "Change" : "Schedule"}</button>` : ""}</td></tr>`; }).join("")}</tbody></table></div>` : `<p class="mut" style="margin:18px 2px">Nothing is on the FA schedule for this day.</p>`}</div>`; }
     if (week) { start = isoAdd(calAnchor, -mon0(calAnchor)); rows = 1; title = `Week of ${longDate(start).replace(/^\w+, /, "")}`; }
     else { const first = calAnchor.slice(0, 8) + "01", last = isoAdd(isoAdd(first, 32).slice(0, 8) + "01", -1);
       start = isoAdd(first, -mon0(first)); rows = Math.floor(dayDiff(last, start) / 7) + 1;
@@ -2204,7 +2210,7 @@ html[data-ui="new"][data-skin="studio"] body.tv .st-load,html[data-ui="new"][dat
     }
     return `<div class="fa-fit"><div class="lab-bar"><h3>FA Schedule · ${esc(title)}</h3>
         <button type="button" class="btn" data-cal-nav="-1" aria-label="Previous">‹</button><button type="button" class="btn" data-cal-nav="0">Today</button><button type="button" class="btn" data-cal-nav="1" aria-label="Next">›</button>
-        <div class="seg"><button type="button" data-cal-mode="month" aria-pressed="${!week}">Month</button><button type="button" data-cal-mode="week" aria-pressed="${week}">Week</button></div>
+        ${segHtml}
         <span class="spacer"></span><span class="hint"><span class="fa-key"></span>Planned <span class="fa-key unplanned"></span>Not planned <span class="fa-key late"></span>Late or ends after due</span></div>
       ${head}<div class="fa-cal">${body}</div></div>`;
   }
@@ -2329,7 +2335,7 @@ html[data-ui="new"][data-skin="studio"] body.tv .st-load,html[data-ui="new"][dat
       <div class="mach-head"><img src="machines/${sel.img}.webp" alt="${esc(sel.name)}"><div class="mh-id"><div class="mh-loc">${esc(sel.loc)}</div><h3>${esc(sel.name)}</h3><div class="mh-dept">${esc(sel.dept)} · ${esc(sel.model)}</div></div>
         <div class="mh-stats"><div class="ship-stats"><span class="grp">Right now</span>${stat("here", here.length, here.length, "jobs here now")}${sel.cls ? stat("wait", waiting, waiting, "waiting in Ready for Press") : ""}${stat("late", late, late, "past due")}<div><b>${typ}</b><span>typical time here${st && st.n ? ` (${st.n} jobs)` : ""}</span></div></div>
           <div class="ship-stats"><span class="grp">Scheduled ${esc(per.label)}</span>${stat("pjobs", per.list.length, per.list.length, `job${per.list.length === 1 ? "" : "s"} to finish`)}${stat("feet", pfeet, pfeet ? Math.round(pfeet).toLocaleString("en-US") : "—", `total feet${per.list.some(feetOdd) ? ` (skips ${per.list.filter(feetOdd).map(j => shortNum(j.orderNum)).join(", ")}: feet in SOS looks wrong)` : ""}`)}${stat("value", per.list.length, money0(pamt), "order value")}</div></div></div>
-      ${calHtml(a, "Schedule", sel.cls ? "Includes jobs waiting in Ready for Press for this press (dashed). Drag to plan a finish day." : "Jobs at this machine now. Drag to plan a finish day.")}`;
+      ${calHtml(a, "Schedule", sel.cls ? "Includes jobs waiting in Ready for Press for this press (dashed). Drag to plan a finish day." : "Jobs at this machine now. Drag to plan a finish day.", "", j => { const t = todayISO(); if (j.location !== sel.loc) { const p = wk(planDate(j)); return p < t ? [t, t] : [p, p]; } const a0 = etDay(j.locationSince), e0 = sched[j.orderNum] || j.dueDate || a0, b0 = e0 > t ? e0 : t; return [a0 < b0 ? a0 : b0, b0]; }, (j, d, wide) => calChip(j, wide))}`;
   }
   async function setSched(id, day) {
     if (!canSched()) return;
