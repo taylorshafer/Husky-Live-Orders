@@ -914,6 +914,59 @@ html[data-ui="new"][data-skin="studio"] .step.done i{background:var(--dark);bord
 html[data-ui="new"][data-skin="studio"] .toast{border-radius:6px;background:var(--dark);color:#fff}
 
 
+
+/* Sign-in page: form on the left, an illustrative preview of the workspace on the right */
+html[data-ui="new"][data-skin="studio"] .gate{display:grid;grid-template-columns:1fr 1fr;padding:0;background:#fff;align-items:stretch;justify-content:stretch;overflow:auto;color:#171a1b}
+html[data-ui="new"][data-skin="studio"] .gate>.card{grid-column:1;grid-row:1;align-self:center;justify-self:center;width:min(calc(100% - 48px),342px);max-width:none;border:0;box-shadow:none;padding:70px 0;border-radius:0;background:none;gap:0}
+html[data-ui="new"][data-skin="studio"] .gate .card .logo{width:132px;margin:0 auto 24px}
+html[data-ui="new"][data-skin="studio"] .gate #gateSub,html[data-ui="new"][data-skin="studio"] .gate #gateTitle,html[data-ui="new"][data-skin="studio"] .gate #gateText{display:none}
+html[data-ui="new"][data-skin="studio"] .st-geb{font-size:11px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:#6c7375;margin:0 0 11px;text-align:center}
+html[data-ui="new"][data-skin="studio"] .st-gh1{font-family:var(--display);font-size:33px;letter-spacing:-1.3px;line-height:1.15;margin:0;font-weight:600;text-align:center}
+html[data-ui="new"][data-skin="studio"] .gate .card p.st-gp{font-size:13px;line-height:1.65;color:#73787a;margin:11px 0 30px;text-align:center}
+html[data-ui="new"][data-skin="studio"] .gate .card label{font-size:12px;font-weight:500;color:#171a1b;gap:7px;margin-bottom:17px;position:relative}
+html[data-ui="new"][data-skin="studio"] .gate .card input{height:44px;border:1px solid #ccd0d1;border-radius:5px;padding:0 12px;font-size:13px;background:#fff;color:#171a1b;outline:0}
+html[data-ui="new"][data-skin="studio"] .gate .card input::placeholder{color:#9b9fa1}
+html[data-ui="new"][data-skin="studio"] .gate .card input:focus{border-color:#5f7f8d;box-shadow:0 0 0 3px #e8f0f3;outline:0}
+html[data-ui="new"][data-skin="studio"] .gate .card input[data-pw]{padding-right:45px}
+html[data-ui="new"][data-skin="studio"] .st-eye{position:absolute;right:4px;bottom:4px;width:36px;height:36px;display:grid;place-items:center;border:0;background:none;color:#777f81;border-radius:4px} html[data-ui="new"][data-skin="studio"] .st-eye svg{width:17px;height:17px}
+html[data-ui="new"][data-skin="studio"] .gate .card .btn.primary{height:45px;border-radius:6px;background:#161a1b;border:1px solid #161a1b;color:#fff;display:flex;align-items:center;justify-content:center;position:relative;margin-top:5px;font-weight:550;font-size:14px;box-shadow:none;padding:0 14px}
+html[data-ui="new"][data-skin="studio"] .gate .card .btn.primary:hover{background:#303638}
+html[data-ui="new"][data-skin="studio"] .gate .card .btn.primary::after{content:"\2192";position:absolute;right:14px;color:var(--brand);font-size:19px;font-weight:400}
+html[data-ui="new"][data-skin="studio"] .gate .card .btn:not(.primary){align-self:center;margin-top:8px}
+html[data-ui="new"][data-skin="studio"] .gate .card .link{font-size:12px;color:#555d60;margin-top:20px;text-align:center;text-underline-offset:3px}
+html[data-ui="new"][data-skin="studio"] .gate .card h2{font-family:var(--display);font-size:26px;letter-spacing:-.8px;font-weight:600;text-align:center;margin:0 0 12px;line-height:1.2}
+html[data-ui="new"][data-skin="studio"] .gate .card p{text-align:center;font-size:13px;line-height:1.65;color:#73787a;margin:0 0 24px}
+html[data-ui="new"][data-skin="studio"] .gate .err{font-size:12.5px;text-align:center;margin:-4px 0 8px}
+html[data-ui="new"][data-skin="studio"] .gate .gate-links{margin-top:18px}
+html[data-ui="new"][data-skin="studio"] .st-gtop{grid-column:1;grid-row:1;align-self:start;padding:32px 40px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:600;color:#707577}
+html[data-ui="new"][data-skin="studio"] .st-gfoot{grid-column:1;grid-row:1;align-self:end;padding:0 40px 28px;font-size:11px;color:#858b8d}
+html[data-ui="new"][data-skin="studio"] .st-gart{grid-column:2;grid-row:1;position:relative;overflow:hidden;min-height:100%;background:radial-gradient(ellipse at 60% 30%,#fafbfb 0%,#eff1f1 55%,#e6e9ea 100%);display:flex;flex-direction:column;justify-content:center;padding:70px 0 60px 10.5%}
+html[data-ui="new"][data-skin="studio"] .ga-win{position:relative;width:850px;height:436px;border:7px solid #181c1e;border-radius:19px;overflow:hidden;box-shadow:0 10px 32px rgba(26,35,35,.11);background:#fff;-webkit-mask-image:linear-gradient(to bottom,#000 0,#000 66%,transparent 100%);mask-image:linear-gradient(to bottom,#000 0,#000 66%,transparent 100%);flex:none;display:flex;font-size:10px;color:#1b2022}
+html[data-ui="new"][data-skin="studio"] .ga-nav{width:146px;flex:none;background:#15191b;color:#a7afb1;padding:16px 11px}
+html[data-ui="new"][data-skin="studio"] .ga-nav .logo{width:78px;display:block;margin:0 0 20px 4px} html[data-ui="new"][data-skin="studio"] .ga-nav .logo .lg-dark{fill:#fff} html[data-ui="new"][data-skin="studio"] .ga-nav .logo .lg-grey{fill:#9aa4aa}
+html[data-ui="new"][data-skin="studio"] .ga-sec{font-size:8px;color:#778285;letter-spacing:.08em;margin:14px 0 6px;padding:0 6px;text-transform:uppercase}
+html[data-ui="new"][data-skin="studio"] .ga-it{display:flex;gap:7px;align-items:center;padding:7px 6px;border-radius:4px;white-space:nowrap} html[data-ui="new"][data-skin="studio"] .ga-it i{width:9px;height:9px;border:1.3px solid currentColor;border-radius:2px;opacity:.75;flex:none}
+html[data-ui="new"][data-skin="studio"] .ga-it.sel{background:#2b3236;color:#fff;box-shadow:inset 2px 0 0 var(--brand)} html[data-ui="new"][data-skin="studio"] .ga-it.sel i{color:var(--brand);opacity:1}
+html[data-ui="new"][data-skin="studio"] .ga-main{flex:1;min-width:0;background:#f4f5f6}
+html[data-ui="new"][data-skin="studio"] .ga-top{height:37px;display:flex;justify-content:space-between;align-items:center;padding:0 18px;background:#fff;border-bottom:1px solid #e2e5e6;color:#737c80;font-size:9px}
+html[data-ui="new"][data-skin="studio"] .ga-tag{font-size:9px;color:#747c7e;border:1px solid #dce1e0;border-radius:3px;padding:3px 6px}
+html[data-ui="new"][data-skin="studio"] .ga-body{padding:18px} html[data-ui="new"][data-skin="studio"] .ga-body h3{font-size:22px;letter-spacing:-.8px;margin:0;font-weight:650} html[data-ui="new"][data-skin="studio"] .st-gart .ga-body h3+p{color:#7a8284;font-size:10px;margin:5px 0 14px}
+html[data-ui="new"][data-skin="studio"] .ga-pipe,html[data-ui="new"][data-skin="studio"] .ga-tbl{background:#fff;border:1px solid #e1e4e5;border-radius:5px;margin-bottom:12px} html[data-ui="new"][data-skin="studio"] .ga-pipe{padding:12px 13px}
+html[data-ui="new"][data-skin="studio"] .ga-pipe>b{font-size:17px;letter-spacing:-.4px;margin-left:6px} html[data-ui="new"][data-skin="studio"] .ga-pipe>span{color:#7a8285}
+html[data-ui="new"][data-skin="studio"] .ga-bar{display:flex;height:6px;gap:3px;margin:9px 0} html[data-ui="new"][data-skin="studio"] .ga-bar i{border-radius:2px}
+html[data-ui="new"][data-skin="studio"] .ga-leg{display:flex;gap:16px;color:#6d7679;font-size:8.5px} html[data-ui="new"][data-skin="studio"] .ga-leg b{color:#1b2022;margin-right:3px} html[data-ui="new"][data-skin="studio"] .ga-leg i{display:inline-block;width:6px;height:6px;border-radius:2px;margin-right:5px}
+html[data-ui="new"][data-skin="studio"] .ga-tbl{overflow:hidden} html[data-ui="new"][data-skin="studio"] .ga-tbl table{width:100%;min-width:0;border-collapse:collapse;text-align:left;white-space:nowrap;font-size:10px}
+html[data-ui="new"][data-skin="studio"] body .st-gart .ga-tbl th{position:static;font-weight:600;color:#7b8386;background:#f8f9fa;font-size:9px;padding:8px 12px;border:0;text-transform:none;letter-spacing:0}
+html[data-ui="new"][data-skin="studio"] body .st-gart .ga-tbl td{padding:9px 12px;border:0;border-top:1px solid #eceeee;font-size:10px} html[data-ui="new"][data-skin="studio"] body .st-gart .ga-tbl td:first-child{font-weight:650}
+html[data-ui="new"][data-skin="studio"] .ga-pill{background:#eef0f2;padding:3px 7px;border-radius:4px;color:#4f5c65;font-size:9px} html[data-ui="new"][data-skin="studio"] .ga-pill.b{background:var(--brand-soft);color:#2f5263} html[data-ui="new"][data-skin="studio"] .ga-pill.a{background:#faf0dc;color:#815a1c}
+html[data-ui="new"][data-skin="studio"] .ga-copy{position:relative;margin:26px 0 0;max-width:420px;padding-right:30px}
+html[data-ui="new"][data-skin="studio"] .ga-kick{display:flex;align-items:center;gap:8px;font-size:10px;letter-spacing:.11em;text-transform:uppercase;color:#6b7576;font-weight:600;margin-bottom:13px} html[data-ui="new"][data-skin="studio"] .ga-kick::before{content:"";width:16px;height:3px;background:var(--brand)}
+html[data-ui="new"][data-skin="studio"] .ga-copy h2{font-family:var(--display);font-size:31px;line-height:1.17;letter-spacing:-1.1px;font-weight:600;margin:0 0 12px;color:#171a1b}
+html[data-ui="new"][data-skin="studio"] .st-gart .ga-copy p{color:#697173;font-size:13px;line-height:1.7;margin:0;max-width:350px}
+html[data-ui="new"][data-skin="studio"] .ga-feat{display:flex;gap:16px;flex-wrap:wrap;margin-top:18px;font-size:11px;color:#5c6669} html[data-ui="new"][data-skin="studio"] .ga-feat span::before{content:"\2713";color:var(--brand-deep);font-weight:700;margin-right:5px}
+@media (max-width:1050px){html[data-ui="new"][data-skin="studio"] .st-gart{padding-left:7%} html[data-ui="new"][data-skin="studio"] .ga-copy h2{font-size:27px}}
+@media (max-width:760px){html[data-ui="new"][data-skin="studio"] .gate{grid-template-columns:1fr} html[data-ui="new"][data-skin="studio"] .st-gart{display:none} html[data-ui="new"][data-skin="studio"] .st-gtop,html[data-ui="new"][data-skin="studio"] .st-gfoot{padding-left:24px;padding-right:24px}}
+
 /* Side menu folded to icons */
 html[data-stnav="min"]:root[data-ui="new"][data-skin="studio"]{--sw:60px}
 html[data-stnav="min"][data-ui="new"][data-skin="studio"] .st-side{padding:16px 8px 12px}
@@ -2912,6 +2965,23 @@ html[data-ui="new"][data-skin="studio"] body.tv .st-load,html[data-ui="new"][dat
       tip.style.left = (side ? r.right + 10 : r.left + r.width / 2 - tip.offsetWidth / 2) + "px"; tip.style.top = (side ? r.top + r.height / 2 : r.top - 20) + "px"; };
     document.addEventListener("mouseover", tipFor); document.addEventListener("focusin", tipFor); side.addEventListener("mouseleave", () => { tip.hidden = true; }); document.addEventListener("scroll", () => { tip.hidden = true; }, true);
     document.querySelector(".strip").insertAdjacentHTML("beforebegin", `<section class="st-pipe" id="stPipe" aria-label="Open orders by stage"></section>`);
+    { // Sign-in page in this look
+      const g = $("#gate"), lf = $("#loginForm"), row = (a, b, c, d, k) => `<tr><td>${a}</td><td>${b}</td><td>${c}</td><td><span class="ga-pill${k ? " " + k : ""}">${d}</span></td></tr>`;
+      g.insertAdjacentHTML("beforeend", `<div class="st-gtop">Husky Labels</div><div class="st-gfoot">© ${new Date().getFullYear()} Husky Labels</div><section class="st-gart" aria-hidden="true"></section>`);
+      lf.querySelector(".logo").insertAdjacentHTML("afterend", `<div class="st-geb"></div><h1 class="st-gh1"></h1><p class="st-gp"></p>`);
+      $("#email").placeholder = "name@company.com"; const pw = $("#password"); pw.placeholder = "Enter your password"; pw.setAttribute("data-pw", "");
+      pw.insertAdjacentHTML("afterend", `<button type="button" class="st-eye" aria-label="Show password"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6S2 12 2 12Z"/><circle cx="12" cy="12" r="2.5"/></svg></button>`);
+      lf.querySelector(".st-eye").addEventListener("click", e => { e.preventDefault(); pw.type = pw.type === "password" ? "text" : "password"; e.currentTarget.setAttribute("aria-label", pw.type === "password" ? "Show password" : "Hide password"); });
+      const paint = () => { const m = /^(.*) order portal$/.exec(($("#gateTitle").textContent || "").trim()), c = m && m[1], nav = (c ? [["Your orders", ["Open orders", "Ready to ship", "Held", "Shipped"]]] : [["Orders", ["Hot list", "All open", "Ready to ship", "Held", "Shipped"]], ["Production", ["Calendar", "Machines", "FA schedule"]], ["Supply", ["Materials", "Shipping"]], ["Insight", ["Reports"]]]);
+        const seg = c ? [[3, "Order entry", "#d2d7db"], [6, "In production", "#353e42"], [3, "Ready to ship", "var(--brand)"]] : [[17, "Order entry", "#d2d7db"], [52, "In production", "#353e42"], [21, "Ready to ship", "var(--brand)"], [7, "On hold", "#aab2b7"]];
+        lf.querySelector(".st-geb").textContent = c ? `Customer portal · ${c}` : "Husky Operations"; lf.querySelector(".st-gh1").textContent = c ? "Welcome back" : "Sign in to Husky"; lf.querySelector(".st-gp").textContent = c ? "Sign in to see your orders with Husky Labels." : "Access your operations workspace.";
+        g.querySelector(".st-gart").innerHTML = `<div class="ga-win"><aside class="ga-nav">${LG}${nav.map(([t, it], gi) => `<div class="ga-sec">${t}</div>` + it.map((x, i) => `<div class="ga-it${!gi && !i ? " sel" : ""}"><i></i>${x}</div>`).join("")).join("")}</aside>
+          <div class="ga-main"><div class="ga-top"><span>${c ? "Customer portal / Your orders / Open orders" : "Operations / Orders / Hot list"}</span><span class="ga-tag">Illustrative preview</span></div>
+          <div class="ga-body"><h3>${c ? "Welcome back, " + esc(c) : "Hot list"}</h3><p>${c ? "Your open orders, due dates and deliveries in one place." : "Late, due today and next up. The orders that need eyes first."}</p>
+          <div class="ga-pipe"><span>${c ? "Your open orders" : "Open orders"}</span><b>${seg.reduce((t, s) => t + s[0], 0)}</b><div class="ga-bar">${seg.map(s => `<i style="flex:${s[0]};background:${s[2]}"></i>`).join("")}</div><div class="ga-leg">${seg.map(s => `<span><i style="background:${s[2]}"></i><b>${s[0]}</b>${s[1]}</span>`).join("")}</div></div>
+          <div class="ga-tbl"><table><thead><tr><th>Job #</th><th>${c ? "PO #" : "Customer"}</th><th>Due</th><th>Status</th></tr></thead><tbody>${c ? row("2166", "44838", "Dec 18", "Order entry") + row("2170", "44426", "Dec 22", "In production") + row("2171", "44885", "Dec 28", "In production") + row("2142", "44751", "Dec 18", "Ready to ship", "b") : row("2104", "Example Packaging", "Dec 14", "Due today", "a") + row("2105", "Sample Nutrition", "Dec 15", "Due tomorrow") + row("2106", "Studio Beverage", "Dec 16", "Ready to ship", "b") + row("2107", "Example Packaging", "Dec 18", "Due in 4 days")}</tbody></table></div></div></div></div>
+          <div class="ga-copy"><div class="ga-kick">${c ? "Husky customer portal" : "Husky Operations"}</div><h2>${c ? "Your orders.<br>Always in view." : "Everything in view.<br>Every job connected."}</h2><p>${c ? "Follow your labels from order entry to delivery, with due dates and tracking in one place." : "One workspace for Husky's open orders, schedules, materials, shipping and reports."}</p><div class="ga-feat">${(c ? ["Order status", "Due dates", "Tracking"] : ["Orders", "Production", "Shipping"]).map(x => `<span>${x}</span>`).join("")}</div></div>`; };
+      new MutationObserver(paint).observe($("#gateTitle"), { childList: true, characterData: true, subtree: true }); paint(); }
     document.addEventListener("click", e => {
       const v = e.target.closest("[data-st-view]"); if (v) { setView(v.dataset.stView); return; }
       const j = e.target.closest("[data-st-jump]"); if (j) { document.querySelector(`.strip .tile[data-jump="${j.dataset.stJump}"]`)?.click(); return; }
