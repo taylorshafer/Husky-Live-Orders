@@ -2067,7 +2067,7 @@ body.cust [data-st-off]{display:none!important}
     { const gb = $("#groupBy"); if (gb) gb.value = groupBy; for (const b of document.querySelectorAll("#statusChips button")) b.setAttribute("aria-pressed", String(b.dataset.status === statusFilter)); }
     try { if (cust && !cust.preview) { localStorage.setItem("hl.portal", JSON.stringify({ key: cust.key, name: cust.name })); document.title = `${cust.name} · Husky Labels orders`; } else if (!cust && session) localStorage.removeItem("hl.portal"); } catch {}
     const bar = $("#custBar"); bar.hidden = !cust;
-    bar.innerHTML = !cust ? "" : cust.preview ? `<span><b>Customer preview.</b> This is what ${esc(cust.name)} sees when they sign in: their orders only, view only, no notes.</span><span class="spacer"></span><button type="button" class="btn" id="custExit">Back to Husky view</button>` : `<span><b>${esc(cust.name)}</b> · Your orders with Husky Labels · View only</span>`;
+    bar.innerHTML = !cust ? "" : cust.preview ? `<span><b>Customer preview.</b> This is what ${esc(cust.name)} sees when they sign in: their orders only, no notes. They can send pickup details, nothing else can be changed.</span><span class="spacer"></span><button type="button" class="btn" id="custExit">Back to Husky view</button>` : `<span><b>${esc(cust.name)}</b> · Your orders with Husky Labels · Send pickup details from an order under Action needed</span>`;
     $("#viewAsWrap").hidden = !custList.length || !!(cust && !cust.preview);
     $("#viewAs").innerHTML = `<option value="">Husky (everything)</option>` + custList.map(c => `<option value="${esc(c.key)}"${cust && cust.key === c.key ? " selected" : ""}>${esc(c.name)}</option>`).join("");
   }
