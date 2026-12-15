@@ -845,6 +845,7 @@ html[data-ui="new"][data-skin="studio"] body:not(.tv) button:focus-visible,html[
 /* Open orders summary: one compact panel that scrolls away with the page */
 html[data-ui="new"][data-skin="studio"] .st-pipe{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:13px 18px 12px;margin-bottom:14px;flex:none}
 html[data-ui="new"][data-skin="studio"] body.labview .st-pipe,html[data-ui="new"][data-skin="studio"] body[data-view="recent"] .st-pipe{display:none}
+html[data-ui="new"][data-skin="studio"] body.cust[data-view="tasks"] .st-pipe,html[data-ui="new"][data-skin="studio"] body.cust[data-view="ready"] .st-pipe,html[data-ui="new"][data-skin="studio"] body.cust[data-view="held"] .st-pipe{display:none}
 html[data-ui="new"][data-skin="studio"] body:not(.tv) .strip{display:none}
 html[data-ui="new"][data-skin="studio"] .st-pipe-h{display:flex;justify-content:space-between;align-items:center;gap:8px 16px;flex-wrap:wrap}
 html[data-ui="new"][data-skin="studio"] .st-pipe-h h2{font-size:13px;margin:0;font-weight:600;color:var(--muted);display:flex;align-items:baseline;gap:9px} html[data-ui="new"][data-skin="studio"] .st-pipe-h h2 b{font-size:22px;font-weight:650;letter-spacing:-.6px;color:var(--ink)}
@@ -1441,7 +1442,7 @@ body.cust [data-st-off]{display:none!important}
     const list = visibleJobs(), tv = document.body.classList.contains("tv");
     emptyEl.hidden = list.length > 0; $("#grid").hidden = list.length === 0;
     document.querySelector("#empty b").textContent = firstLoadDone ? "Nothing here." : "Loading orders…";
-    $("#emptyText").textContent = !firstLoadDone ? "Getting the latest from SOS." : search ? "No jobs match that search." : view === "mine" ? `No late or due jobs assigned to ${ownerFilter || "nobody"}.` : view === "tasks" ? "Nothing needs your action right now." : view === "all" || view === "held" || view === "ready" ? "No jobs match these filters." : view === "recent" ? "Nothing has shipped in the last 45 days." : view === "recent" ? "Nothing has shipped or closed in this window yet. History starts collecting from the first sync after this update." : "The floor is clear for today.";
+    $("#emptyText").textContent = !firstLoadDone ? "Getting the latest from SOS." : search ? "No jobs match that search." : view === "mine" ? `No late or due jobs assigned to ${ownerFilter || "nobody"}.` : view === "tasks" ? "You're all caught up!" : view === "all" || view === "held" || view === "ready" ? "No jobs match these filters." : view === "recent" ? "Nothing has shipped in the last 45 days." : view === "recent" ? "Nothing has shipped or closed in this window yet. History starts collecting from the first sync after this update." : "The floor is clear for today.";
     let h = "", lastKey = null, sum = 0, h2 = "";
     const twoCol = tv && list.length >= 8, half = twoCol ? Math.ceil(list.length / 2) : Infinity; let idx = 0;
     for (const j of list) {
