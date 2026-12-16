@@ -2,8 +2,10 @@
 <html lang="en">
 <script>if(location.protocol==="http:"&&location.hostname==="orders.huskylabels.com"){location.replace("https://"+location.host+location.pathname+location.search+location.hash)}</script>
 <script>try{var q=new URLSearchParams(location.search),u=q.get("ui");if(u==="new"||u==="classic")localStorage.setItem("hl.ui",u);if((u||localStorage.getItem("hl.ui"))!=="classic")document.documentElement.setAttribute("data-ui","new")}catch(e){}</script>
+<script>try{if(localStorage.getItem("hl.themeV")!=="d1"){localStorage.setItem("hl.theme","dark");localStorage.setItem("hl.themeV","d1")}}catch(e){}</script>
 <script>try{var t=new URLSearchParams(location.search).get("theme")||localStorage.getItem("hl.theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <script>try{if(localStorage.getItem("hl.studio")!=="0"&&document.documentElement.getAttribute("data-ui")==="new")document.documentElement.setAttribute("data-skin","studio")}catch(e){}</script>
+<script>if(!document.documentElement.getAttribute("data-theme")||new URLSearchParams(location.search).get("tv")==="1")document.documentElement.setAttribute("data-theme","dark")</script>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -243,7 +245,7 @@ body.portal-gate .gate .card h2{font-size:22px} .gate .card .gate-sub{font-size:
 .step.cur i{border-color:var(--accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 16%,transparent)} .step.cur i::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent)} .step.cur span{color:var(--ink);font-weight:650}
 .steps.hold .step.cur i{border-color:var(--today);box-shadow:0 0 0 4px color-mix(in srgb,var(--today) 20%,transparent)} .steps.hold .step.cur i::after{background:var(--today)}
 .fa-bar.tail{opacity:.62;background:color-mix(in srgb,var(--ink) 3%,var(--panel))} .fa-bar.tail b{font-weight:600}
-.nm-edit{display:inline-flex;gap:8px;align-items:center;flex-wrap:wrap} .nm-edit input{font:inherit;font-size:13px;padding:5px 8px;border:1px solid var(--line-strong);border-radius:7px;background:var(--panel);color:var(--ink);width:170px} .due-was{font-size:11.5px;color:var(--muted);font-weight:500;white-space:nowrap} .due-was.later{color:var(--today-ink);font-weight:600} .trk-pend{font-size:11.5px;color:var(--today-ink);font-weight:600;white-space:nowrap} .steps.path{width:100%;overflow-x:auto} .steps.path .step{min-width:72px} .step.held span{color:var(--today-ink)} .step.held.done i{background:var(--today);border-color:var(--today)} .step.held.done+.step::before{background:var(--ink)}
+.nm-edit{display:inline-flex;gap:8px;align-items:center;flex-wrap:wrap} .nm-edit input{font:inherit;font-size:13px;padding:5px 8px;border:1px solid var(--line-strong);border-radius:7px;background:var(--panel);color:var(--ink);width:170px} .acct-theme{display:inline-flex;margin:2px 0 4px} .acct-theme button{padding:5px 14px;font-size:12.5px} .due-was{font-size:11.5px;color:var(--muted);font-weight:500;white-space:nowrap} .due-was.later{color:var(--today-ink);font-weight:600} .trk-pend{font-size:11.5px;color:var(--today-ink);font-weight:600;white-space:nowrap} .steps.path{width:100%;overflow-x:auto} .steps.path .step{min-width:72px} .step.held span{color:var(--today-ink)} .step.held.done i{background:var(--today);border-color:var(--today)} .step.held.done+.step::before{background:var(--ink)}
 .pk-dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px 16px;margin:4px 0 10px} .pk-dl dt{font-size:11.5px;color:var(--muted)} .pk-dl dd{margin:2px 0 0;font-size:13.5px;font-weight:600;overflow-wrap:anywhere} .pk-dl .wide{grid-column:1/-1}
 .pk-form{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 12px;margin:4px 0 12px} .pk-form label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--muted);min-width:0} .pk-form .wide{grid-column:1/-1} .pk-form input{font:inherit;font-size:13.5px;color:var(--ink);padding:8px 10px;border:1px solid var(--line-strong);border-radius:8px;background:var(--panel);min-width:0}
 @media (max-width:720px){.pk-dl,.pk-form{grid-template-columns:repeat(2,minmax(0,1fr))}} #viewSeg [data-view="tasks"]:not([data-n="0"]):not([data-n]){} #viewSeg [data-view="tasks"][data-n]:not([data-n="0"]){color:var(--today-ink);font-weight:650}
@@ -1015,6 +1017,39 @@ html[data-ui="new"][data-skin="studio"] body.tv .st-load,html[data-ui="new"][dat
 /* STUDIO-END */
 
 body.cust [data-st-off]{display:none!important}
+
+/* DARK-START: the new look in dark. The board defaults to dark; TV mode is always dark. */
+html:root[data-ui="new"][data-skin="studio"][data-theme="dark"]{
+  --dark:#0b0e0f; --brand:#7da2b2; --brand-soft:#1d2b31; --brand-deep:#9cc0cf;
+  --bg:#111416; --panel:#181c1f; --ink:#e9edef; --muted:#959fa5; --line:#262c30; --line-strong:#353d42;
+  --accent:#9cc0cf; --accent-ink:#0d1a20; --soft:#20262a; --hover:#1e2427;
+  --late:#f04438; --late-bg:#2c1613; --late-ink:#fda29b;
+  --today:#f5c518; --today-bg:#2c2510; --today-ink:#fde68a;
+  --soon:#959fa5; --soon-bg:#20262a; --shipped-bg:#20262a; --group-bg:#1c2124;
+  --hold:#959fa5; --hold-bg:#20262a; --hold-ink:#c9d1d5; --oe:#959fa5; --oe-bg:#20262a; --oe-ink:#c9d1d5;
+  --ready:#9cc0cf; --ready-bg:#1d2b31; --ready-ink:#b9d5e0;
+  --logo-dark:#e9edef; --logo-grey:#8b9399;
+  --shadow:0 1px 2px rgba(0,0,0,.35); --shadow-lg:-6px 0 28px rgba(0,0,0,.5);
+  --s1:#b9d5e0; --s2:#7da2b2; --s3:#4c6f7e; --s4:#2c3d44;
+  color-scheme:dark;
+}
+html:root[data-ui="new"][data-skin="studio"][data-theme="dark"] .btn{border-color:var(--line-strong);background:var(--panel);color:var(--ink)}
+html:root[data-ui="new"][data-skin="studio"][data-theme="dark"] .btn.primary,html:root[data-ui="new"][data-skin="studio"][data-theme="dark"] .chips button[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#0d1a20}
+html:root[data-ui="new"][data-skin="studio"][data-theme="dark"] .btn.primary:hover{background:#94b6c4}
+html:root[data-ui="new"][data-skin="studio"][data-theme="dark"] .seg{background:#20262a} html:root[data-ui="new"][data-skin="studio"][data-theme="dark"] .seg button[aria-pressed="true"]{background:#2c3439;color:var(--ink);box-shadow:none}
+html:root[data-ui="new"][data-skin="studio"][data-theme="dark"] th,html:root[data-ui="new"][data-skin="studio"][data-theme="dark"] .ship-t th{color:var(--muted);background:#1c2124;border-bottom-color:var(--line)}
+html:root[data-ui="new"][data-skin="studio"][data-theme="dark"] td,html:root[data-ui="new"][data-skin="studio"][data-theme="dark"] .ship-t td{border-bottom-color:var(--line)}
+html:root[data-ui="new"][data-skin="studio"][data-theme="dark"] tr.job:hover td:not(.stripe){background:var(--hover)}
+html:root[data-ui="new"][data-skin="studio"][data-theme="dark"] tr.group td{background:#1c2124}
+html:root[data-ui="new"][data-skin="studio"][data-theme="dark"] .st-headline .st-logo{color:#e9edef}
+html:root[data-ui="new"][data-skin="studio"][data-theme="dark"] .st-hatch{background:repeating-linear-gradient(135deg,#59646a 0 3px,#2c3439 3px 6px)}
+html:root[data-ui="new"][data-skin="studio"][data-theme="dark"] .st-chip.soon i,html:root[data-ui="new"][data-skin="studio"][data-theme="dark"] .pill.soon::before{background:#4ea3e6} html:root[data-ui="new"][data-skin="studio"][data-theme="dark"] .pill.soon.d2::before{background:#a9d6f5}
+html:root[data-ui="new"][data-skin="studio"][data-theme="dark"] .pill.late::before{background:#f04438}
+html:root[data-ui="new"][data-skin="studio"][data-theme="dark"] input,html:root[data-ui="new"][data-skin="studio"][data-theme="dark"] select,html:root[data-ui="new"][data-skin="studio"][data-theme="dark"] textarea{background:var(--panel);color:var(--ink);border-color:var(--line-strong)}
+html:root[data-ui="new"][data-skin="studio"][data-theme="dark"] .search{background:var(--panel)}
+html:root[data-ui="new"][data-skin="studio"][data-theme="dark"] .modal{background:rgba(0,0,0,.5)}
+html:root[data-ui="new"][data-skin="studio"][data-theme="dark"] .toast{background:#2c3439}
+/* DARK-END */
 </style>
 </head>
 <body>
@@ -1873,9 +1908,12 @@ body.cust [data-st-off]{display:none!important}
     btn.disabled = false; btn.textContent = "Refresh"; refreshing = false;
   });
   $("#signOut").addEventListener("click", async () => { await sb.auth.signOut(); location.reload(); });
+  const themePref = () => { try { return localStorage.getItem("hl.theme") === "light" ? "light" : "dark"; } catch (e) { return "dark"; } };
+  const setTheme = v => { try { localStorage.setItem("hl.theme", v); } catch (e) {} if (!document.body.classList.contains("tv")) document.documentElement.setAttribute("data-theme", v); paintTheme(); };
+  document.addEventListener("click", e => { const b = e.target.closest("[data-theme-set]"); if (!b) return; setTheme(b.dataset.themeSet); if (typeof renderAcct === "function") renderAcct(); });
   const themeBtn = $("#themeBtn"), isDark = () => { const t = document.documentElement.getAttribute("data-theme"); return t ? t === "dark" : matchMedia("(prefers-color-scheme: dark)").matches; };
   const paintTheme = () => { themeBtn.textContent = isDark() ? "Light mode" : "Dark mode"; };
-  themeBtn.addEventListener("click", () => { const next = isDark() ? "light" : "dark"; document.documentElement.setAttribute("data-theme", next); try { localStorage.setItem("hl.theme", next); } catch (e) {} paintTheme(); });
+  themeBtn.addEventListener("click", () => setTheme(isDark() ? "light" : "dark"));
   paintTheme();
   let toastT; function toast(msg) { let t = $(".toast"); if (!t) { t = document.createElement("div"); t.className = "toast"; document.body.appendChild(t); } t.textContent = msg; clearTimeout(toastT); toastT = setTimeout(() => t.remove(), 2600); }
 
@@ -1977,7 +2015,7 @@ body.cust [data-st-off]{display:none!important}
   }
   document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && document.body.classList.contains("tv")) keepAwake(true); });
   function enterTV() {
-    setTVUrl(true); scheduleTVReload(); keepAwake(true);
+    setTVUrl(true); scheduleTVReload(); keepAwake(true); document.documentElement.setAttribute("data-theme", "dark"); // TV mode is always dark
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => requestAnimationFrame(fitTV)); // web fonts change row heights; refit once they land
     // TV always shows the production hot list plus the next 2 days (no holds, no order entry), whatever the viewer had selected
     tvPrevView = view; tvPrevSoon = includeSoon;
@@ -1987,7 +2025,7 @@ body.cust [data-st-off]{display:none!important}
     render(); requestAnimationFrame(fitTV);
     clearInterval(tvTimer); tvTimer = setInterval(fitTV, 5000);
   }
-  function exitTV() { setTVUrl(false); clearTimeout(tvReloadTimer); keepAwake(false); document.body.classList.remove("tv"); document.body.style.zoom = ""; document.body.style.padding = ""; clearInterval(tvTimer); tvTimer = null; if (document.fullscreenElement) document.exitFullscreen?.().catch(() => {}); includeSoon = tvPrevSoon; st.checked = includeSoon; setView(tvPrevView); }
+  function exitTV() { setTVUrl(false); document.documentElement.setAttribute("data-theme", themePref()); paintTheme(); clearTimeout(tvReloadTimer); keepAwake(false); document.body.classList.remove("tv"); document.body.style.zoom = ""; document.body.style.padding = ""; clearInterval(tvTimer); tvTimer = null; if (document.fullscreenElement) document.exitFullscreen?.().catch(() => {}); includeSoon = tvPrevSoon; st.checked = includeSoon; setView(tvPrevView); }
   $("#tvExit").addEventListener("click", exitTV);
   document.addEventListener("keydown", e => { if (e.key === "Escape" && document.body.classList.contains("tv")) exitTV(); });
   document.addEventListener("fullscreenchange", () => { if (!document.fullscreenElement && document.body.classList.contains("tv")) exitTV(); });
@@ -2910,7 +2948,7 @@ body.cust [data-st-off]{display:none!important}
     acct.querySelector(".modal-body").innerHTML = `
       <div class="acct-grid">
         <section class="rep-card"><h4>Your account</h4>
-          <dl class="acct-dl"><dt>Name</dt><dd>${esc(m.name || me)}</dd><dt>Email</dt><dd>${esc(m.email)}</dd>${m.customer ? `<dt>Company</dt><dd>${esc(m.customer)}</dd>` : ""}<dt>Access level</dt><dd><b>${R[0]}</b><span class="mut">${R[1]}</span></dd></dl>
+          <dl class="acct-dl"><dt>Name</dt><dd>${esc(m.name || me)}</dd><dt>Email</dt><dd>${esc(m.email)}</dd>${m.customer ? `<dt>Company</dt><dd>${esc(m.customer)}</dd>` : ""}<dt>Access level</dt><dd><b>${R[0]}</b><span class="mut">${R[1]}</span></dd><dt>Appearance</dt><dd><span class="seg acct-theme" role="group" aria-label="Appearance"><button type="button" data-theme-set="dark" aria-pressed="${themePref() === "dark"}">Dark</button><button type="button" data-theme-set="light" aria-pressed="${themePref() === "light"}">Light</button></span><span class="mut">Only changes this browser. TV mode is always dark.</span></dd></dl>
           ${m.role === "client_portal" ? "" : `<p class="mut" style="margin:10px 0 0"><button type="button" class="acct-link" data-preview-toggle>${PV ? "Switch to the old tab layout" : "Switch to the new tab layout"}</button> Only changes this browser.</p>`}${stOk && !cust ? `<p class="mut" style="margin:6px 0 0"><button type="button" class="acct-link" data-studio-toggle>${STUDIO ? "Switch back to the previous look" : "Switch to the new look"}</button> Only changes this browser.</p>` : ""}</section>
         <section class="rep-card"><h4>Change your password</h4>
           <form data-acct-pw class="acct-form"><label>New password<input type="password" name="p1" autocomplete="new-password" minlength="8" required></label><label>Type it again<input type="password" name="p2" autocomplete="new-password" minlength="8" required></label>
