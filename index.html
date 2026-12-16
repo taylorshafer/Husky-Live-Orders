@@ -259,6 +259,8 @@ body.portal-gate .gate .card h2{font-size:22px} .gate .card .gate-sub{font-size:
 .gs-empty{padding:16px 12px 12px;color:var(--muted)} .gs-more{padding:2px 12px 8px;font-size:12px;color:var(--muted)}
 .gs-foot{display:flex;gap:16px;align-items:center;margin-top:4px;padding:8px 10px 4px;border-top:1px solid var(--line);font-size:11.5px;color:var(--muted)} .gs-foot kbd{font:inherit;font-size:10.5px;border:1px solid var(--line-strong);border-radius:4px;padding:1px 5px;margin-right:5px;background:color-mix(in srgb,var(--ink) 5%,transparent)} .gs-foot kbd+kbd{margin-left:-2px} .gs-foot .gs-busy{margin-left:auto}
 body.tv .gs{display:none} @media print{.gs{display:none}}
+.tab-n{display:inline-block;margin-left:7px;min-width:18px;padding:0 5px;border-radius:9px;background:color-mix(in srgb,var(--ink) 7%,transparent);color:var(--muted);font-size:11px;font-weight:600;line-height:18px;text-align:center;vertical-align:1px}
+.tab-n.attn{background:var(--today-bg);color:var(--today-ink)}
 .dims-note{margin:-2px 0 8px;color:var(--muted);font-size:12.5px}
 .dims-more{margin:2px 0 12px}
 .dims-t{margin-bottom:6px}
@@ -901,6 +903,7 @@ html[data-ui="new"][data-skin="studio"] body:not(.tv):not(.labview) #grid{min-wi
 html[data-ui="new"][data-skin="studio"] body:not(.tv) #grid td.c-po,html[data-ui="new"][data-skin="studio"] body:not(.tv) #grid td.c-cust{max-width:260px;overflow:hidden;text-overflow:ellipsis}
 html[data-ui="new"][data-skin="studio"] body[data-view="ship"]:not(.tv) .labwrap .ship-t td{white-space:nowrap;max-width:none;overflow:visible;text-overflow:clip}
 html[data-ui="new"][data-skin="studio"] body[data-view="ship"]:not(.tv) .labwrap .ship-t td.tx{white-space:normal;overflow-wrap:normal;word-break:normal;min-width:112px}
+html[data-ui="new"][data-skin="studio"] body[data-view="ship"]:not(.tv) .labwrap .ship-t td.po{max-width:0;width:10%;overflow:hidden;text-overflow:ellipsis}
 html[data-ui="new"][data-skin="studio"] body[data-view="ship"]:not(.tv) .labwrap .ship-t td,html[data-ui="new"][data-skin="studio"] body[data-view="ship"]:not(.tv) .labwrap .ship-t th{padding-left:8px;padding-right:8px}
 html[data-ui="new"][data-skin="studio"] body[data-view="ship"]:not(.tv) .labwrap .ship-t td:first-child,html[data-ui="new"][data-skin="studio"] body[data-view="ship"]:not(.tv) .labwrap .ship-t th:first-child{padding-left:14px}
 html[data-ui="new"][data-skin="studio"] body[data-view="ship"]:not(.tv) .labwrap .ship-t td:last-child,html[data-ui="new"][data-skin="studio"] body[data-view="ship"]:not(.tv) .labwrap .ship-t th:last-child{padding-right:14px}
@@ -1119,6 +1122,8 @@ html[data-ui="new"][data-skin="studio"] body:not(.tv) table.gt{border-collapse:s
 html[data-ui="new"][data-skin="studio"] body:not(.tv) table.gt .gt-l{padding-left:14px}
 html[data-ui="new"][data-skin="studio"] body:not(.tv) table.gt>tbody>tr:last-child>td,html[data-ui="new"][data-skin="studio"] body:not(.tv) table.gt>tbody>tr:last-child>th{border-bottom:0}
 html[data-ui="new"][data-skin="studio"] body:not(.tv) table.gt td:last-child:has(.btn){padding-right:10px}
+html:root[data-ui="new"][data-skin="studio"][data-theme="dark"] .rep-tabs{background:none}
+html:root[data-ui="new"][data-skin="studio"][data-theme="dark"] .rep-tabs button[aria-pressed="true"]{background:none;color:var(--ink)}
 </style>
 </head>
 <body>
@@ -1668,18 +1673,25 @@ html[data-ui="new"][data-skin="studio"] body:not(.tv) table.gt td:last-child:has
   const dimsPacked = j => j.stage === "ready" || /SHIPPING HOLD/i.test(j.location || ""); // made and sitting in shipping, so it can be measured
   const dimsState = j => hasReady(j) ? (pickOf(j) ? "booked" : "sent") : dimsRule(j) !== "needs" ? "check" : dimsPacked(j) ? "now" : "soon";
   const dimsNow = () => dimsJobs().filter(j => dimsState(j) === "now").length;
-  function dimsHtml() {
-    const rank = { now: 0, sent: 1, booked: 2, check: 3, soon: 4 }, all = dimsJobs().filter(matchesSearch).map(j => ({ j, st: dimsState(j) })).sort((x, y) => rank[x.st] - rank[y.st] || (x.j.dueDate < y.j.dueDate ? -1 : x.j.dueDate > y.j.dueDate ? 1 : 0));
-    if (!all.length) return "";
-    const later = x => x.st === "soon" || (x.st === "check" && !dimsPacked(x.j)), n = k => all.filter(x => x.st === k).length, soon = n("soon"), hid = all.filter(later).length, shown = all.filter(x => dimsMore || !later(x)), names = [...new Set(all.map(x => x.j.customer))], who = names.length === 1 ? names[0] : "the customer";
-    const bits = [[n("now"), "to measure now"], [n("sent"), `sent, waiting on ${who}`], [n("booked"), "pickup booked"], [n("check"), "ship via not decided"], [soon, "still in production"]].filter(b => b[0]).map(b => `${b[0]} ${b[1]}`).join(" · ");
+  const dimsRows = () => { const rank = { now: 0, sent: 1, booked: 2, check: 3, soon: 4 }; return dimsJobs().filter(matchesSearch).map(j => ({ j, st: dimsState(j) })).sort((x, y) => rank[x.st] - rank[y.st] || (x.j.dueDate < y.j.dueDate ? -1 : x.j.dueDate > y.j.dueDate ? 1 : 0)); };
+  function dimsHtml(all) {
+    const n = k => all.filter(x => x.st === k).length, names = [...new Set(dimsJobs().map(j => j.customer))], who = names.length === 1 ? names[0] : "the customer";
+    const act = all.filter(x => x.st === "now" || x.st === "sent" || x.st === "booked"), soon = all.filter(x => x.st === "soon"), check = all.filter(x => x.st === "check");
+    const bits = [[n("now"), "to measure now"], [n("sent"), `sent, waiting on ${who}`], [n("booked"), "pickup booked"]].filter(b => b[0]).map(b => `${b[0]} ${b[1]}`).join(" · ");
     const sent = j => { const r = shipReady[j.orderNum], b = Array.isArray(r?.boxes) ? r.boxes.length : 0; return `${b ? `${b} box${b === 1 ? "" : "es"}` : "Details"} sent${r?.updated_at ? " " + stamp(r.updated_at) : ""}`; };
     const pk = j => { const p = pickOf(j) || {}; return [p.carrier, p.pro ? "PRO " + p.pro : "", [p.date ? md(p.date) : "", p.time].filter(Boolean).join(", ")].filter(Boolean).join(" · ") || "Details sent"; };
-    const row = ({ j, st }) => `<tr class="ship-row" data-ready-job="${esc(j.orderNum)}" tabindex="0" title="Open the order to ${st === "sent" || st === "booked" ? "see" : "enter"} the box dimensions and weight"><td><b>${esc(shortNum(j.orderNum))}</b></td><td>${esc(j.customer)}</td><td class="mut">${esc(j.customerPO || "")}</td><td class="tx">${esc(shipVia(j) || "Blank")}</td><td>${esc(locName(j.location))}</td><td>${md(j.dueDate)}</td><td>${st === "now" ? `<span class="pill today">Needed now</span>` : st === "soon" ? `<span class="pill later">Not packed yet</span>` : st === "check" ? `<span class="pill hold">Ship via not decided</span>` : `<span class="pill ready">${esc(sent(j))}</span>`}</td><td class="tx ${st === "booked" ? "" : "mut"}">${st === "booked" ? esc(pk(j)) : st === "sent" ? `Waiting on ${esc(j.customer)}` : ""}</td></tr>`;
-    return `<section class="sv-card ship-sec"><h4>Box dimensions and weight <span class="mut">${esc(bits)}</span></h4><p class="mut">Ship via says "Contact", so ${esc(who)} books the carrier and needs these from us first. Click an order to enter them</p>
-        <div class="tframe"><table class="ship-t ship-ready dims-t"><thead><tr><th>Job #</th><th>Customer</th><th>PO #</th><th>Ship via</th><th>Now at</th><th>Due</th><th>Dimensions and weight</th><th>Pickup from the customer</th></tr></thead><tbody>${shown.map(row).join("") || `<tr><td colspan="8" class="mut">Nothing is packed and waiting on dimensions right now.</td></tr>`}</tbody></table></div>
-        ${hid ? `<p class="dims-more"><button type="button" class="btn quiet" data-dims-more>${dimsMore ? "Hide the orders still in production" : `Show ${hid} ${hid === all.length ? "" : "more "}still in production`}</button></p>` : ""}</section>`;
+    const base = j => `<td><b>${esc(shortNum(j.orderNum))}</b></td><td>${esc(j.customer)}</td><td class="mut po" title="${esc(j.customerPO || "")}">${esc(j.customerPO || "")}</td><td class="tx">${esc(shipVia(j) || "Blank")}</td><td>${esc(locName(j.location))}</td><td>${md(j.dueDate)}</td>`;
+    const row = ({ j, st }) => `<tr class="ship-row" data-ready-job="${esc(j.orderNum)}" tabindex="0" title="Open the order to ${st === "now" ? "enter" : "see"} the box dimensions and weight">${base(j)}<td>${st === "now" ? `<span class="pill today">Needed now</span>` : `<span class="pill ready">${esc(sent(j))}</span>`}</td><td class="tx ${st === "booked" ? "" : "mut"}">${st === "booked" ? esc(pk(j)) : st === "sent" ? `Waiting on ${esc(j.customer)}` : ""}</td></tr>`;
+    const plain = x => `<tr class="ship-row" data-ready-job="${esc(x.j.orderNum)}" tabindex="0" title="Open the order">${base(x.j)}</tr>`;
+    const H6 = `<thead><tr><th>Job #</th><th>Customer</th><th>PO #</th><th>Ship via</th><th>Now at</th><th>Due</th></tr></thead>`, cnt = a => `<span class="mut">${a.length} order${a.length === 1 ? "" : "s"}</span>`;
+    return `<section class="sv-card ship-sec">${all.length ? `<button type="button" class="rep-more" data-ship-csv title="Download all three lists as one CSV for Excel">CSV</button>` : ""}<h4>Box dimensions and weight${bits ? ` <span class="mut">${esc(bits)}</span>` : ""}</h4><p class="mut">Ship via says "Contact", so ${esc(who)} books the carrier and needs these from us first. Click an order to enter them</p>
+        <div class="tframe"><table class="ship-t ship-ready dims-t"><thead><tr><th>Job #</th><th>Customer</th><th>PO #</th><th>Ship via</th><th>Now at</th><th>Due</th><th>Dimensions and weight</th><th>Pickup from the customer</th></tr></thead><tbody>${act.map(row).join("") || `<tr><td colspan="8" class="mut">${search ? "No packed orders match the search." : "Nothing is packed and waiting on dimensions right now."}</td></tr>`}</tbody></table></div></section>
+      ${soon.length ? `<section class="sv-card ship-sec"><h4>Still in production ${cnt(soon)}</h4><p class="mut">These will need dimensions and weight once they are packed</p>
+        <div class="tframe"><table class="ship-t ship-ready dims-soon">${H6}<tbody>${soon.map(plain).join("")}</tbody></table></div></section>` : ""}
+      ${check.length ? `<section class="sv-card ship-sec"><h4>Ship via not decided ${cnt(check)}</h4><p class="mut">Ship Via in SOS does not say how these ship yet. Once it does, each one moves to the right list on its own</p>
+        <div class="tframe"><table class="ship-t ship-ready dims-check">${H6}<tbody>${check.map(plain).join("")}</tbody></table></div></section>` : ""}`;
   }
+
   function pickupHtml(j) {
     const p = pickOf(j), id = esc(j.orderNum); if (!p && !(cust && hasReady(j) && !j.closedAt && j.stage !== "shipped")) return "";
     const shown = p ? `<dl class="pk-dl"><div><dt>Carrier</dt><dd>${esc(p.carrier || "—")}</dd></div><div><dt>PRO or tracking number</dt><dd>${esc(p.pro || "—")}</dd></div><div><dt>Pickup date</dt><dd>${p.date ? `${md(p.date)}/${p.date.slice(2, 4)}` : "—"}</dd></div><div><dt>Pickup time</dt><dd>${esc(p.time || "—")}</dd></div>${p.notes ? `<div class="wide"><dt>Notes</dt><dd>${esc(p.notes)}</dd></div>` : ""}</dl>` : "";
@@ -2023,7 +2035,7 @@ html[data-ui="new"][data-skin="studio"] body:not(.tv) table.gt td:last-child:has
   $("#printBtn").addEventListener("click", () => { openJob = null; renderRows(); window.print(); });
   // Export exactly what's on screen: same view, filters, search and sort as the table, one row per job, notes flattened.
   $("#csvBtn").addEventListener("click", () => {
-    if (view === "ship") { exportShips(); return; }
+    if (view === "ship") { exportShipTab(); return; }
     const list = visibleJobs(); if (!list.length) { toast("Nothing to export in this view"); return; }
     const grouped = groupKey(list[0]) !== null;
     const head = [...(grouped ? ["Group"] : []), "Job #", "Order #", "Location", "Status", "Days late", "Customer", "Customer PO", "Rep", "Ordered", "Due", "Amount", "Owner", "Stage", "On list", "Shipped pending SOS", "Type", "Items", "Notes", "Ship date", "Tracking"];
@@ -2604,24 +2616,39 @@ html[data-ui="new"][data-skin="studio"] body:not(.tv) table.gt td:last-child:has
   async function loadShips() { const { data, error } = await sb.rpc("hotlist_shipping", { p_days: shipDays }); shipErr = !!error; ships = (Array.isArray(data) ? data : []).map(x => ({ ...x, customerRaw: x.customer, customer: x.customer ? cleanCust(x.customer) : x.customer, rep: x.rep == null ? x.rep : cleanRep(x.rep) })); if (view === "ship" || view === "rep") renderLab(); }
   const shipList = () => { const q = search.toLowerCase(); return (ships || []).filter(s => !q || [s.num, s.order_num, s.customer, s.tracking, s.carrier, s.service, s.customer_po].some(v => String(v || "").toLowerCase().includes(q))); };
   const pretty = v => String(v || "").replace(/_/g, " ").replace(/\b(ups|usps|fedex|dhl)\b/gi, m => m.toUpperCase());
+  let shipTab = "dims", shipWait = false;
+  const shipReadyList = () => jobs.filter(j => j.stage === "ready" && matchesSearch(j)).sort((x, y) => x.dueDate < y.dueDate ? -1 : 1);
   function renderShip() {
-    if (!ships) { labEl.innerHTML = `<div class="lab-bar"><h3>Shipping report</h3><span class="hint">Loading shipments…</span></div>`; loadShips(); return; }
-    const list = shipList(), cost = list.reduce((t, s) => t + (+s.cost || 0), 0), judged = list.filter(s => s.due_date && !/-\d+$/.test(s.num) && scoreOk(s)), ontime = judged.filter(s => s.ship_date <= s.due_date).length;
+    if (!ships && shipWait !== shipDays) { const d = shipDays; shipWait = d; loadShips().finally(() => { if (shipWait === d) shipWait = false; }); } // the shipments load in the background; the other tabs do not wait for them
+    const tabs = [...(portalNames.size ? [["dims", "Waiting on dimensions"]] : []), ["ready", "Ready to ship"], ["shipped", "Shipped"]];
+    if (!tabs.some(t => t[0] === shipTab)) shipTab = tabs[0][0];
+    const ready = shipReadyList(), list = ships ? shipList() : [], dm = dimsRows(), q = !!search;
+    const cnt = { dims: q ? dm.length : dm.filter(x => x.st === "now").length, ready: ready.length, shipped: q && ships ? list.length : 0 };
+    const bar = `<div class="seg rep-tabs ship-tabs" role="group" aria-label="Shipping pages">${tabs.map(([k, t]) => `<button type="button" data-ship-tab="${k}" aria-pressed="${k === shipTab}">${t}${cnt[k] || (q && (k !== "shipped" || ships)) ? `<span class="tab-n${k === "dims" && !q && cnt[k] ? " attn" : ""}">${cnt[k]}</span>` : ""}</button>`).join("")}</div>`;
+    if (shipTab === "dims") { labEl.innerHTML = bar + dimsHtml(dm); return; }
+    if (shipTab === "ready") { labEl.innerHTML = bar + `<section class="sv-card ship-sec">${ready.length ? `<button type="button" class="rep-more" data-ship-csv title="Download this list as a CSV for Excel">CSV</button>` : ""}<h4>Ready to ship</h4><p class="mut">${ready.length ? `${ready.length} order${ready.length === 1 ? "" : "s"} made and waiting · ${money0(ready.reduce((t, j) => t + (+j.amount || 0), 0))}. Click an order to open it` : "Orders that are made and waiting to leave"}</p>
+        <div class="tframe"><table class="ship-t ship-ready"><thead><tr><th>Job #</th><th>Customer</th><th>PO #</th><th>Ship to</th><th>Due</th><th>Status</th><th class="r">Amount</th></tr></thead><tbody>${ready.map(j => { const c = classify(j); return `<tr class="ship-row" data-ready-job="${esc(j.orderNum)}" tabindex="0"><td><b>${esc(shortNum(j.orderNum))}</b></td><td class="tx">${esc(j.customer)}</td><td class="mut po" title="${esc(j.customerPO || "")}">${esc(j.customerPO || "")}</td><td class="mut tx">${esc(j.details?.shipTo || "")}</td><td>${md(j.dueDate)}</td><td><span class="pill ${pillCls(c)}">${esc(c.label)}</span></td><td class="r">${money(j.amount)}</td></tr>`; }).join("") || `<tr><td colspan="7" class="mut">${q ? "No ready orders match the search." : "Nothing is made and waiting to ship right now."}</td></tr>`}</tbody></table></div></section>`; return; }
     const RANGES = SHIP_RANGES, rangeLbl = (RANGES.find(r => r[0] === shipDays) || RANGES[3])[1];
+    const head = `<div class="lab-bar"><h3>Shipping report</h3>
+        <label class="ctl">Show <select data-ship-days>${RANGES.map(([v, t]) => `<option value="${v}"${v === shipDays ? " selected" : ""}>${t}</option>`).join("")}</select></label>
+        <span class="spacer"></span><span class="hint">${shipErr ? "Couldn't load shipments." : "The totals and the list follow the range and the search."}</span></div>`;
+    if (!ships) { labEl.innerHTML = bar + head + `<section class="sv-card ship-sec"><h4>Shipped</h4><p class="mut">Loading shipments…</p></section>`; return; }
+    const cost = list.reduce((t, s) => t + (+s.cost || 0), 0), judged = list.filter(s => s.due_date && !/-\d+$/.test(s.num) && scoreOk(s)), ontime = judged.filter(s => s.ship_date <= s.due_date).length;
     const ov = new Map(); for (const s of list) if (s.order_num && s.amount != null && !ov.has(s.order_num)) ov.set(s.order_num, +s.amount || 0); // each order's value counts once, however many shipments it took
     const orderValue = [...ov.values()].reduce((t, v) => t + v, 0);
     const rows = list.map(s => { const later = /-\d+$/.test(s.num), open = !later && s.due_date && !scoreOk(s), late = !later && !open && s.due_date && s.ship_date > s.due_date, days = late ? Math.round((new Date(s.ship_date) - new Date(s.due_date)) / 864e5) : 0;
-      return `<tr${s.order_num ? ` class="ship-row" data-ship-order="${esc(s.order_num)}" tabindex="0" title="Open order ${esc(s.order_num)}"` : ""}><td>${md(s.ship_date)}${s.ship_date.slice(0, 4) === todayISO().slice(0, 4) ? "" : "/" + s.ship_date.slice(2, 4)}</td><td><b>${esc(s.num)}</b></td><td class="tx">${esc(s.customer || "—")}</td><td class="mut">${esc(s.customer_po || "")}</td><td>${esc(pretty(s.service || s.carrier || s.method))}</td><td class="mut">${esc(s.tracking || "")}</td><td class="r${later ? " mut" : ""}"${later ? ` title="Later shipment of the same order. The order value is counted once in the total."` : ""}>${s.amount != null ? money(s.amount) : ""}</td><td class="r">${s.cost != null ? money(s.cost) : ""}</td><td>${s.due_date ? md(s.due_date) : ""}</td><td class="tx ${!s.due_date || later || open ? "mut" : late ? "bad" : "ok"}">${!s.due_date ? "No order match" : later ? "Later shipment, not scored" : open ? `Not scored: ${esc(locName(s.status))} in SOS` : late ? `${days} day${days === 1 ? "" : "s"} late` : "On time"}</td></tr>`; }).join("");
-    const ready = jobs.filter(j => j.stage === "ready" && matchesSearch(j)).sort((x, y) => x.dueDate < y.dueDate ? -1 : 1);
-    labEl.innerHTML = `<div class="lab-bar"><h3>Shipping report</h3>
-        <label class="ctl">Show <select data-ship-days>${RANGES.map(([v, t]) => `<option value="${v}"${v === shipDays ? " selected" : ""}>${t}</option>`).join("")}</select></label>
-        <span class="spacer"></span><span class="hint">${shipErr ? "Couldn't load shipments." : "Search narrows every list on this page."}</span></div>
-      <div class="sv-kpis ship-kpis"><div><b>${money0(orderValue)}</b><span>order value shipped, ${esc(rangeLbl.toLowerCase())} (${ov.size} order${ov.size === 1 ? "" : "s"})</span></div><div><b>${list.length}</b><span>shipments</span></div><div><b>${money(cost)}</b><span>carrier cost</span></div><div><b>${judged.length ? Math.round(ontime / judged.length * 100) + "%" : "—"}</b><span>first shipments on or before due date</span></div><div><b${judged.length - ontime ? ` class="bad"` : ""}>${judged.length - ontime}</b><span>shipped late</span></div></div>
-      ${dimsHtml()}
-      ${ready.length ? `<section class="sv-card ship-sec"><h4>Ready to ship</h4><p class="mut">${ready.length} order${ready.length === 1 ? "" : "s"} made and waiting · ${money0(ready.reduce((t, j) => t + (+j.amount || 0), 0))}. Click an order to open it</p>
-        <div class="tframe"><table class="ship-t ship-ready"><thead><tr><th>Job #</th><th>Customer</th><th>PO #</th><th>Ship to</th><th>Due</th><th>Status</th><th class="r">Amount</th></tr></thead><tbody>${ready.map(j => { const c = classify(j); return `<tr class="ship-row" data-ready-job="${esc(j.orderNum)}" tabindex="0"><td><b>${esc(shortNum(j.orderNum))}</b></td><td class="tx">${esc(j.customer)}</td><td class="mut">${esc(j.customerPO || "")}</td><td class="mut tx">${esc(j.details?.shipTo || "")}</td><td>${md(j.dueDate)}</td><td><span class="pill ${pillCls(c)}">${esc(c.label)}</span></td><td class="r">${money(j.amount)}</td></tr>`; }).join("")}</tbody></table></div></section>` : ""}
+      return `<tr${s.order_num ? ` class="ship-row" data-ship-order="${esc(s.order_num)}" tabindex="0" title="Open order ${esc(s.order_num)}"` : ""}><td>${md(s.ship_date)}${s.ship_date.slice(0, 4) === todayISO().slice(0, 4) ? "" : "/" + s.ship_date.slice(2, 4)}</td><td><b>${esc(s.num)}</b></td><td class="tx">${esc(s.customer || "—")}</td><td class="mut po" title="${esc(s.customer_po || "")}">${esc(s.customer_po || "")}</td><td>${esc(pretty(s.service || s.carrier || s.method))}</td><td class="mut">${esc(s.tracking || "")}</td><td class="r${later ? " mut" : ""}"${later ? ` title="Later shipment of the same order. The order value is counted once in the total."` : ""}>${s.amount != null ? money(s.amount) : ""}</td><td class="r">${s.cost != null ? money(s.cost) : ""}</td><td>${s.due_date ? md(s.due_date) : ""}</td><td class="tx ${!s.due_date || later || open ? "mut" : late ? "bad" : "ok"}">${!s.due_date ? "No order match" : later ? "Later shipment, not scored" : open ? `Not scored: ${esc(locName(s.status))} in SOS` : late ? `${days} day${days === 1 ? "" : "s"} late` : "On time"}</td></tr>`; }).join("");
+    labEl.innerHTML = bar + head + `<div class="sv-kpis ship-kpis"><div><b>${money0(orderValue)}</b><span>order value shipped, ${esc(rangeLbl.toLowerCase())} (${ov.size} order${ov.size === 1 ? "" : "s"})</span></div><div><b>${list.length}</b><span>shipments</span></div><div><b>${money(cost)}</b><span>carrier cost</span></div><div><b>${judged.length ? Math.round(ontime / judged.length * 100) + "%" : "—"}</b><span>first shipments on or before due date</span></div><div><b${judged.length - ontime ? ` class="bad"` : ""}>${judged.length - ontime}</b><span>shipped late</span></div></div>
       <section class="sv-card ship-sec"><button type="button" class="rep-more" data-ship-csv title="Download this list as a CSV for Excel">CSV</button><h4>Shipped</h4><p class="mut">Parcel shipments from ShipStation plus truck and other shipments recorded in SOS. Click a shipment to open its order</p>
         <div class="tframe"><table class="ship-t"><thead><tr><th>Shipped</th><th>Shipment #</th><th>Customer</th><th>PO #</th><th>Service</th><th>Tracking</th><th class="r">Order value</th><th class="r">Carrier cost</th><th>Due</th><th>On time</th></tr></thead><tbody>${rows || `<tr><td colspan="10" class="mut">No shipments match.</td></tr>`}</tbody></table></div></section>`;
+  }
+  // Export CSV on the Shipping page downloads the tab that is showing.
+  function exportShipTab() {
+    if (shipTab === "shipped") { exportShips(); return; }
+    if (shipTab === "ready") { const r = shipReadyList(); if (!r.length) { toast("Nothing to export"); return; } salesCsv("ready-to-ship", ["Job #", "Customer", "PO #", "Ship to", "Ship via", "Due", "Status", "Amount"], r.map(j => [j.orderNum, j.customer, j.customerPO || "", j.details?.shipTo || "", shipVia(j), j.dueDate, classify(j).label, (+j.amount || 0).toFixed(2)])); return; }
+    const d = dimsRows(); if (!d.length) { toast("Nothing to export"); return; }
+    const what = { now: "Needs dimensions and weight now", sent: "Sent, waiting on the customer", booked: "Pickup booked", soon: "Still in production", check: "Ship via not decided" };
+    salesCsv("waiting-on-dimensions", ["Job #", "Customer", "PO #", "Ship via", "Now at", "Due", "Where it stands", "Boxes sent", "Sent at", "Pickup carrier", "PRO or tracking", "Pickup date", "Pickup time"], d.map(({ j, st }) => { const r = shipReady[j.orderNum], p = pickOf(j) || {}; return [j.orderNum, j.customer, j.customerPO || "", shipVia(j), locName(j.location), j.dueDate, what[st], Array.isArray(r?.boxes) ? r.boxes.length || "" : "", r?.updated_at ? stamp(r.updated_at) : "", p.carrier || "", p.pro || "", p.date || "", p.time || ""]; }));
   }
   function exportShips() {
     const list = shipList(); if (!list.length) { toast("Nothing to export"); return; }
@@ -3076,7 +3103,8 @@ html[data-ui="new"][data-skin="studio"] body:not(.tv) table.gt td:last-child:has
     else if (more) { calMode = "week"; calAnchor = more.dataset.week; renderLab(); }
     else if (e.target.closest("[data-rep]")) openRep(e.target.closest("[data-rep]").dataset.rep);
     else if (e.target.closest("[data-dims-more]")) { dimsMore = !dimsMore; renderLab(); }
-    else if (e.target.closest("[data-ship-csv]")) exportShips();
+    else if (e.target.closest("[data-ship-csv]")) exportShipTab();
+    else if (e.target.closest("[data-ship-tab]")) { shipTab = e.target.closest("[data-ship-tab]").dataset.shipTab; renderLab(); }
     else if (e.target.closest("[data-ready-job]")) { openJob = e.target.closest("[data-ready-job]").dataset.readyJob; renderRows(); }
     else if (e.target.closest("[data-need]")) openNeed(e.target.closest("[data-need]").dataset.need);
     else if (e.target.closest("[data-drill]")) openDrill(e.target.closest("[data-drill]").dataset.drill);
