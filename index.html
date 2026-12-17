@@ -537,7 +537,7 @@ table.od-lines td{padding:7px 10px;border-bottom:1px solid var(--line);vertical-
 .card p{margin:0;color:var(--muted);font-size:14px}
 .card label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--muted)}
 .card input{background:var(--panel);border:1px solid var(--line-strong);border-radius:6px;padding:9px 10px;font-size:14px}
-.card .err{color:var(--late);font-size:13px;min-height:1.2em}
+.card .err{color:var(--late);font-size:13px;min-height:1.2em}.card .err.ok{color:#1a7f4b}
 .card .link{background:none;border:0;color:var(--accent);padding:0;font-size:13px;text-align:left;text-decoration:underline}
 
 /* TV mode: every job on one screen, board zoomed to the screen height */
@@ -1404,6 +1404,7 @@ html:root[data-ui="new"][data-skin="studio"][data-theme="dark"] .gate .card .btn
     <label>Type it again <input type="password" id="linkP2" autocomplete="new-password" minlength="8" required></label>
     <div class="err" id="linkErr"></div>
     <button type="submit" class="btn primary" id="linkBtn">Save password and sign in</button>
+    <button type="button" class="link" id="linkBack" hidden>Back to sign in</button>
   </form>
   <div class="card" id="pendingCard" hidden>
     <h2>Almost there</h2>
@@ -2488,13 +2489,47 @@ html:root[data-ui="new"][data-skin="studio"][data-theme="dark"] .gate .card .btn
   }
   // A password link from a Global Admin (?reset=...). Opening it changes nothing; the password is only set when the form is submitted.
   const RESET_TOK = new URLSearchParams(location.search).get("reset"); let resetDone = false, resetEmail = "";
+  // A link from the "Forgot your password?" email (?pwreset=...). Opening it spends nothing, so a mail scanner that opens
+  // links cannot use it up. It is spent only when the form is submitted.
+  const MAIL_TOK = RESET_TOK ? null : new URLSearchParams(location.search).get("pwreset"); let mailDone = false, mailOk = false, mailDead = false;
+  function showMailReset() {
+    gate.hidden = false; loginForm.hidden = true; resetForm.hidden = true; $("#pendingCard").hidden = true; $("#linkForm").hidden = false;
+    if (!mailDead) $("#linkWho").textContent = "Choose a new password. At least 8 characters.";
+  }
+  function mailResetDead() {
+    mailDead = true; const f = $("#linkForm"); for (const el of f.querySelectorAll("label,#linkBtn")) el.hidden = true; $("#linkErr").textContent = "";
+    $("#linkWho").textContent = "This link has expired or was already used. Go back to sign in and choose \"Forgot your password?\" for a new one. If you asked more than once, only the newest email works.";
+    $("#linkBack").hidden = false;
+  }
+  async function mailResetLeave() {
+    mailDone = true; try { history.replaceState(null, "", location.pathname); } catch (x) {}
+    $("#linkForm").hidden = true; const { data } = await sb.auth.getSession(); onSession(data.session);
+  }
   async function showLinkReset() {
     gate.hidden = false; loginForm.hidden = true; resetForm.hidden = true; $("#pendingCard").hidden = true; const f = $("#linkForm"); f.hidden = false;
     const { data } = await sb.rpc("hotlist_reset_check", { p_token: RESET_TOK });
     if (data && data.ok) { resetEmail = data.email; $("#linkWho").textContent = `Choose a new password for ${data.email}. At least 8 characters.`; }
     else { $("#linkWho").textContent = PORTAL_Q ? "This link has expired or was already used. Ask your Husky Labels contact to send you a new one." : "This link has expired or was already used. Ask Taylor or Glenn to send you a new one."; for (const el of f.querySelectorAll("label,button")) el.hidden = true; }
   }
+  $("#linkBack").addEventListener("click", () => { mailResetLeave(); });
   $("#linkForm").addEventListener("submit", async e => { e.preventDefault(); const a = $("#linkP1").value, b = $("#linkP2").value, err = $("#linkErr"); err.textContent = "";
+    if (MAIL_TOK) {
+      if (a !== b) { err.textContent = "Those two passwords don't match."; return; }
+      if (a.length < 8) { err.textContent = "Use at least 8 characters."; return; }
+      $("#linkBtn").disabled = true;
+      if (!mailOk) {
+        let v; try { v = await sb.auth.verifyOtp({ token_hash: MAIL_TOK, type: "recovery" }); } catch (x) { v = { error: { message: String(x && x.message || x), status: 0 } }; }
+        if (v.error) {
+          $("#linkBtn").disabled = false;
+          if (!v.error.status || /fetch|network/i.test(v.error.message || "")) { err.textContent = "Couldn't reach the server. Check your connection and try again."; return; }
+          mailResetDead(); return;
+        }
+        mailOk = true;   // the link is spent now; from here on the person is signed in and only the password is left to save
+      }
+      const u = await sb.auth.updateUser({ password: a });
+      if (u.error && !/different from the old/i.test(u.error.message || "")) { err.textContent = u.error.message; $("#linkBtn").disabled = false; return; }
+      toast("Password saved"); $("#linkBtn").disabled = false; await mailResetLeave(); return;
+    }
     if (a !== b) { err.textContent = "Those two passwords don't match."; return; }
     $("#linkBtn").disabled = true; const { data, error } = await sb.rpc("hotlist_reset_password", { p_token: RESET_TOK, p_password: a });
     if (error) { err.textContent = error.message; $("#linkBtn").disabled = false; return; }
@@ -2505,6 +2540,7 @@ html:root[data-ui="new"][data-skin="studio"][data-theme="dark"] .gate .card .btn
   });
   async function onSession(s) {
     if (RESET_TOK && !resetDone) { showLinkReset(); return; }
+    if (MAIL_TOK && !mailDone) { showMailReset(); return; }
     session = s;
     $("#pendingCard").hidden = true;
     if (!s) { gate.hidden = false; loginForm.hidden = false; resetForm.hidden = true; $("#email").focus(); return; }
@@ -2530,15 +2566,16 @@ html:root[data-ui="new"][data-skin="studio"][data-theme="dark"] .gate .card .btn
     if (TV_AUTO && !cust && !document.body.classList.contains("tv")) enterTV();
   }
   loginForm.addEventListener("submit", async e => {
-    e.preventDefault(); $("#loginErr").textContent = ""; $("#loginBtn").disabled = true;
+    e.preventDefault(); $("#loginErr").textContent = ""; $("#loginErr").classList.remove("ok"); $("#loginBtn").disabled = true;
     const { error } = await sb.auth.signInWithPassword({ email: $("#email").value.trim(), password: $("#password").value });
     $("#loginBtn").disabled = false;
     if (error) $("#loginErr").textContent = /invalid/i.test(error.message) ? "That email and password don't match." : error.message;
   });
   $("#forgot").addEventListener("click", async () => {
     const email = $("#email").value.trim(); if (!email) { $("#loginErr").textContent = "Type your email first, then click the reset link."; return; }
-    const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: location.href.split("#")[0] });
-    $("#loginErr").textContent = error ? error.message : "Reset link sent. Check your email.";
+    const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: location.origin + "/" });
+    $("#loginErr").textContent = error ? error.message : "Reset link sent. It can take a few minutes to arrive. If you ask again, only the newest email works.";
+    $("#loginErr").classList.toggle("ok", !error);
   });
   resetForm.addEventListener("submit", async e => {
     e.preventDefault(); const { error } = await sb.auth.updateUser({ password: $("#newPassword").value });
@@ -2547,7 +2584,7 @@ html:root[data-ui="new"][data-skin="studio"][data-theme="dark"] .gate .card .btn
     const { data } = await sb.auth.getSession(); onSession(data.session);
   });
   sb.auth.onAuthStateChange((event, s) => {
-    if (event === "PASSWORD_RECOVERY") { gate.hidden = false; loginForm.hidden = true; resetForm.hidden = false; return; }
+    if (event === "PASSWORD_RECOVERY") { if (MAIL_TOK) return; gate.hidden = false; loginForm.hidden = true; resetForm.hidden = false; return; }
     if (event === "SIGNED_IN" || event === "INITIAL_SESSION") { if (!session && s) onSession(s); else if (!s) onSession(null); }
     if (event === "SIGNED_OUT") onSession(null);
   });
