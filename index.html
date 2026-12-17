@@ -410,7 +410,7 @@ body.cust .tile:has(#tAllN){order:1} body.cust .tile.today{order:2} body.cust .t
 .rel-wrap{overflow-x:auto;max-width:100%} .rel-wrap .rel-t{width:100%;min-width:0} .rel-t th{white-space:nowrap} .rel-t td:first-child,.rel-t td.st,.rel-t td:last-child{white-space:nowrap} .rel-t td:nth-child(2){min-width:180px}
 html[data-ui="new"] #jobModal .modal-card{width:min(1480px,100%)} html[data-ui="new"] #jobModal .modal-body .detail-grid{grid-template-columns:minmax(0,2fr) minmax(320px,1fr)}
 .gt-legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin:10px 0 0} .gt-legend i{display:inline-block;width:18px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--accent)}
-.shipcol{display:none} body.cust .h-trk,body.cust .c-trk,body[data-view="recent"] .shipcol{display:table-cell} body.tv .shipcol{display:none!important} body[data-view="recent"]:not(.cust) .c-notes,body[data-view="recent"]:not(.cust) .h-notes,body[data-view="recent"]:not(.cust) .c-own,body[data-view="recent"]:not(.cust) th[data-sort="owner"]{display:none!important} body[data-view="recent"]:not(.cust) .c-ord{display:none!important}
+.shipcol{display:none} body.cust .h-trk,body.cust .c-trk,body[data-view="recent"] .shipcol{display:table-cell} body.tv .shipcol{display:none!important} body.tv .c-notes,body.tv .h-notes{display:none!important} body[data-view="recent"]:not(.cust) .c-notes,body[data-view="recent"]:not(.cust) .h-notes,body[data-view="recent"]:not(.cust) .c-own,body[data-view="recent"]:not(.cust) th[data-sort="owner"]{display:none!important} body[data-view="recent"]:not(.cust) .c-ord{display:none!important}
 .navbar{margin-bottom:14px} body.cust #locFilterWrap,body.cust label:has(#locFilter){display:none!important} body.cust #allBar{display:none!important}
 body:not(.cust) .cust-only{display:none!important} body.cust .c-rep,body.cust .tile.paper{display:none!important} body:not([data-view="recent"]) .c-shd,body:not([data-view="recent"]) .h-shd{display:none!important} .c-shd{font-size:12px;line-height:1.45;white-space:nowrap} .c-trk{font-size:12px;line-height:1.45;white-space:nowrap} .c-trk a,.rel-t a{color:inherit;text-decoration:underline;text-underline-offset:2px}
 .feed-box input{font-family:ui-monospace,Menlo,monospace}
@@ -1695,8 +1695,8 @@ html:root[data-ui="new"][data-skin="studio"][data-theme="dark"] .gate .card .btn
       h += rowHtml(j, isOpen); if (isOpen) h += detailRow(j, notes[j.orderNum] || {});
       sum += +j.amount || 0;
     }
-    // On the TV five columns are hidden, so the totals row has to span the eight that are left or it pads the table with empty columns
-    if (list.length && tv) h += `<tr class="total"><td class="stripe"></td><td colspan="5">${list.length} job${list.length === 1 ? "" : "s"}</td><td class="r num">${tvMoney(sum)}</td><td></td></tr>`;
+    // On the TV six columns are hidden (notes included), so the totals row has to span the seven that are left or it pads the table with empty columns
+    if (list.length && tv) h += `<tr class="total"><td class="stripe"></td><td colspan="5">${list.length} job${list.length === 1 ? "" : "s"}</td><td class="r num">${tvMoney(sum)}</td></tr>`;
     else if (list.length) h += `<tr class="total"><td class="stripe"></td><td colspan="${cust ? 7 : 8}">${list.length} job${list.length === 1 ? "" : "s"}</td><td class="r num">${money(sum)}</td><td colspan="6"></td></tr>`;
     // A sync (or anyone else's note) redraws the rows. Keep a half-typed note and the cursor where they were.
     const act = document.activeElement, keep = act && act.id && act.id.startsWith("note_") ? { id: act.id, s: act.selectionStart, e: act.selectionEnd } : null;
@@ -2301,7 +2301,7 @@ html:root[data-ui="new"][data-skin="studio"][data-theme="dark"] .gate .card .btn
     const vw = Math.min(window.innerWidth, de.clientWidth || Infinity);
     const setZ = () => { b.style.zoom = String(z); b.style.padding = TV_INSET ? `${(vh * TV_INSET / 100 / z).toFixed(1)}px ${(vw * (NEWUI ? Math.max(2, TV_INSET * 0.6) : TV_INSET) / 100 / z).toFixed(1)}px` : ""; };
     const sv = (k, v) => b.style.setProperty(k, v);
-    const W = [[270, 215, 3], [250, 205, 3], [230, 195, 4], [215, 185, 4], [200, 175, 4]]; // notes width, customer width, note lines: given up in steps before the zoom is
+    const W = [[0, 300, 3], [0, 280, 3], [0, 260, 3], [0, 240, 3]]; // (notes are not shown on the TV), customer name width, (note lines): name width is given up in steps before the zoom is
     const setW = i => { sv("--tvnote", W[i][0] + "px"); sv("--tvct", W[i][1] + "px"); sv("--tvclamp", String(W[i][2])); };
     let z = 1; setZ(); sv("--tvpad", "6px"); sv("--tvt", "1"); setW(0); // start from the tight layout every pass
     // Height used = the board plus the same margin under it as above it (the margin scales with the zoom, so measure it rather than assume it)
@@ -2330,6 +2330,7 @@ html:root[data-ui="new"][data-skin="studio"][data-theme="dark"] .gate .card .btn
     for (let i = 0; i < 60 && z > 0.25 && !fitsW(); i++) { z *= 0.985; setZ(); }
     // 3) Width was the limit and there is height to spare: a little air in the rows, then bigger tiles, then pad the rows out until the screen is full
     const grow = (k, from, to, step, unit, also) => { let ok = from; for (let v = from + step; v <= to + 1e-9; v += step) { sv(k, v.toFixed(2) + unit); if (!fitsH() || !fitsW() || (also && !also())) break; ok = v; } sv(k, ok.toFixed(2) + unit); return ok; };
+    grow("--tvct", W[wi][1], W[0][1], 2, "px");
     grow("--tvpad", 6, 13, 1, "px");
     grow("--tvt", 1, 1.8, 0.05, "", tilesOK);
     grow("--tvpad", parseFloat(b.style.getPropertyValue("--tvpad")), 60, 1, "px");
