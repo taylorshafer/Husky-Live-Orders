@@ -294,6 +294,11 @@ html[data-ui="new"][data-skin="studio"] body[data-view="ship"]:not(.tv) .labwrap
 .q-out{margin-top:16px}.q-out:empty{display:none}.q-t td,.q-t th{white-space:nowrap;max-width:none;overflow:visible}.q-t th{position:static}.q-t td.tx{white-space:normal;min-width:180px}.q-int{color:var(--muted)}th.q-int{font-style:italic}
 .q-line{margin:10px 0 0;font-size:13px}.q-aim{margin:12px 0 0;font-size:13px}.q-aim ul{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}.q-aim li{display:flex;align-items:center;gap:12px}.q-aim .btn{padding:3px 10px;font-size:12.5px}.q-need{color:var(--late)}
 .q-detail{margin-top:12px}.q-detail summary{cursor:pointer;font-size:13px;font-weight:600;color:var(--ink);margin-bottom:8px}
+.q-tabs .q-set{margin-left:auto;color:var(--muted)}.q-tabs .q-set:hover{color:var(--ink)}
+.q-find{font:inherit;font-size:13.5px;color:var(--ink);background:var(--panel);border:1px solid var(--line-strong);border-radius:9px;padding:8px 12px;width:min(380px,100%)}.q-find:focus{outline:0;border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 16%,transparent)}
+.q-list tbody tr{cursor:pointer}.q-list tbody tr:hover td{background:color-mix(in srgb,var(--ink) 3%,transparent)}.q-list tbody tr:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}.q-list .btn{padding:4px 10px;font-size:12.5px;white-space:nowrap}.q-list td:last-child{text-align:right;width:1%}.q-list td.tx{min-width:140px}
+.q-pop .q-next{font-size:15px;margin:0 0 16px}.q-pop .q-f input{font-size:15px;font-variant-numeric:tabular-nums}.q-pop .q-help{font-size:12.5px;margin:10px 0 0;line-height:1.5}.q-pop .q-need{margin:8px 0 0;font-size:13px}.q-pop-foot{display:flex;gap:8px;margin-top:18px}
+#qMeta.q-need{color:var(--late)}
 .q-sum{margin-bottom:14px}.q-kpis{margin-bottom:0}.q-kpis b i{font-style:normal;white-space:nowrap}.q-note{margin:0}.q-note p{margin:0}.q-alts{margin:8px 2px 0}.q-add{margin:0 0 14px}
 .q-out .q-checklist{margin-top:12px}.q-checks-card p{margin:8px 0 0}.q-checklist{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}.q-checklist li{display:flex;gap:10px;align-items:baseline;font-size:13px}.q-checklist .btn{flex:none;padding:3px 10px;font-size:12.5px;margin-left:auto}.q-checklist .tx{min-width:0}.q-checklist .pill{flex:none}
 @media (max-width:1180px){.q-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}@media (max-width:720px){.q-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.q-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -967,6 +972,7 @@ html[data-ui="new"][data-skin="studio"] body[data-view="rep"]:not(.tv) .labwrap,
 html[data-ui="new"][data-skin="studio"] body[data-view="quote"] .st-actions{display:none}
 html[data-ui="new"][data-skin="studio"] body:not(.tv) .q-kpis b{font-size:18px;letter-spacing:-.3px;line-height:1.25}
 html[data-ui="new"][data-skin="studio"] body:not(.tv) .q-t td,html[data-ui="new"][data-skin="studio"] body:not(.tv) .q-t th{padding-left:9px;padding-right:9px}
+html[data-ui="new"][data-skin="studio"] body:not(.tv) .q-list .btn,html[data-ui="new"][data-skin="studio"] body:not(.tv) .q-checklist .btn,html[data-ui="new"][data-skin="studio"] body:not(.tv) .q-aim .btn,html[data-ui="new"][data-skin="studio"] body:not(.tv) details.q-detail .q-t .btn{padding:4px 10px;font-size:12.5px}
 html[data-ui="new"][data-skin="studio"] body:not(.tv) .rep-card,html[data-ui="new"][data-skin="studio"] body:not(.tv) .sv-card,html[data-ui="new"][data-skin="studio"] body:not(.tv) .sales,html[data-ui="new"][data-skin="studio"] body:not(.tv) .mach-card,html[data-ui="new"][data-skin="studio"] body:not(.tv) .kpis>div,html[data-ui="new"][data-skin="studio"] body:not(.tv) .sv-kpis>div,html[data-ui="new"][data-skin="studio"] body:not(.tv) .fe-kpis>div{background:var(--panel);border:1px solid var(--line);border-radius:8px;box-shadow:none}
 html[data-ui="new"][data-skin="studio"] body:not(.tv) .rep-card,html[data-ui="new"][data-skin="studio"] body:not(.tv) .sv-card,html[data-ui="new"][data-skin="studio"] body:not(.tv) .sales{padding:16px 18px} html[data-ui="new"][data-skin="studio"] body:not(.tv) .rep-card h4,html[data-ui="new"][data-skin="studio"] body:not(.tv) .sv-card h4,html[data-ui="new"][data-skin="studio"] body:not(.tv) .sales h4{font-size:14px;font-weight:650;letter-spacing:-.1px}
 html[data-ui="new"][data-skin="studio"] body:not(.tv) .sales h5{font-size:12.5px;font-weight:600}
@@ -2263,7 +2269,7 @@ html:root[data-ui="new"][data-skin="studio"][data-theme="dark"] .rep-tabs button
   setInterval(async () => {
     const t = await pageVersionTag(); if (!t || !pageTag) { if (t && !pageTag) pageTag = t; return; }
     if (t === pageTag) return;
-    const busy = openJob || Object.keys(drafts).length || document.activeElement && /^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName);
+    const busy = openJob || Object.keys(drafts).length || qDirty || document.activeElement && /^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName);
     if (tvMode() || (!busy && document.visibilityState === "hidden")) location.reload();
   }, 5 * 60000);
   let tvReloadTimer = null;
@@ -3199,12 +3205,16 @@ html:root[data-ui="new"][data-skin="studio"][data-theme="dark"] .rep-tabs button
   labEl.addEventListener("mousemove", tipMove); pop.addEventListener("mousemove", tipMove); labEl.addEventListener("mouseleave", () => { tipEl.hidden = true; tipEl._for = null; }); pop.addEventListener("mouseleave", () => { tipEl.hidden = true; });
   // ===== Quotes (Lab, Global Admins). The page holds the form and the display only; every number comes back from the private pricing function.
   let qOpt = null, qOptErr = "", qDoc = null, qRes = null, qErr = "", qBusy = false, qSeq = 0, qTimer = null, qCost = true; const qDet = new Set();
+  let qSaved = null, qDirty = false, qSaving = false, qTab = "build", qList = null, qListErr = "", qFind = "", qNum = null; const qArm = { k: "", t: 0 };
+  const qArmed = k => { const now = Date.now(), yes = qArm.k === k && now - qArm.t < 7000; qArm.k = yes ? "" : k; qArm.t = now; return yes; }; // a second click within a few seconds confirms leaving unsaved work
+  const qWhen = iso => { const d = new Date(iso); return isNaN(d) ? "" : d.toLocaleDateString("en-US", { month: "short", day: "numeric" }) + ", " + d.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" }); };
+  const qWho = e => { const n = String(e || "").split("@")[0]; return n === "maintenance" ? "System" : n.split(/[._]/).filter(Boolean).map(w => w[0].toUpperCase() + w.slice(1)).join(" "); };
   const qNewDoc = () => ({ custType: "standard", customer: { name: "", contact: "", email: "" }, zip: "", shipping: "add", shipService: "ground", overnight: "", freight: "", items: [qNewItem()] });
   const qNewItem = () => Object.assign(JSON.parse(JSON.stringify((qOpt && qOpt.defaults && qOpt.defaults.item) || {})), { id: "i" + Math.random().toString(36).slice(2, 9), aim: "", aimWhy: "", qtys: [500, 1000, 2500] });
   async function qCall(body) { const { data: s } = await sb.auth.getSession(); const tok = s?.session?.access_token; if (!tok) throw new Error("Please sign in again.");
     const res = await fetch(SUPABASE_URL + "/functions/v1/quote-engine", { method: "POST", headers: { "Content-Type": "application/json", apikey: SUPABASE_KEY, Authorization: "Bearer " + tok }, body: JSON.stringify(body) });
     const out = await res.json().catch(() => ({})); if (!res.ok || !out.ok) throw new Error(out.error || "Pricing is not available right now."); return out; }
-  function qPriceSoon(ms) { clearTimeout(qTimer); qTimer = setTimeout(qPrice, ms == null ? 400 : ms); }
+  function qPriceSoon(ms, clean) { if (!clean) qDirty = true; clearTimeout(qTimer); qTimer = setTimeout(qPrice, ms == null ? 400 : ms); }
   async function qPrice() { if (!qDoc || view !== "quote") return; const seq = ++qSeq; qBusy = true; qPaint();
     try { const out = await qCall({ action: "price", quote: qDoc, cross: true }); if (seq !== qSeq) return; qRes = out.result; qErr = ""; }
     catch (e) { if (seq !== qSeq) return; qErr = e.message || String(e); }
@@ -3276,7 +3286,7 @@ html:root[data-ui="new"][data-skin="studio"][data-theme="dark"] .rep-tabs button
   }
   const qCk = () => { const c0 = qRes && qRes.checks; if (!c0 || qErr) return null; if (qCost) return c0; const hide = x => x.field === "Margin" || x.field === "Quote margin"; return { list: c0.list.filter(x => !hide(x)), fix: c0.fix, warn: c0.warn - c0.list.filter(hide).length, note: c0.note, passed: c0.passed }; };
   const Q_KIND = { fix: ["Needs fixing", "late"], warn: ["Check", "today"], note: ["Note", "ready"] };
-  const qCkList = (list, withItem) => `<ul class="q-checklist">${list.map(x => `<li><span class="pill ${Q_KIND[x.kind][1]}">${Q_KIND[x.kind][0]}</span><span class="tx">${withItem && x.n ? `<b>Item ${x.n}</b> · ` : ""}<b>${esc(x.field)}</b> ${esc(x.text)}</span>${x.fix && x.itemId && (x.fix.act === "item-rmqty" || x.fix.act === "item-resetmk") ? `<button type="button" class="btn" data-q-fix="${x.fix.act}" data-q-fix-item="${esc(x.itemId)}" data-q-fix-qty="${esc(x.fix.qty || "")}">${esc(x.fix.label)}</button>` : ""}</li>`).join("")}</ul>`;
+  const qCkList = (list, withItem) => `<ul class="q-checklist">${list.map(x => `<li><span class="pill ${Q_KIND[x.kind][1]}">${Q_KIND[x.kind][0]}</span><span class="tx">${withItem && x.n ? `<b>Item ${x.n}</b> · ` : ""}<b>${esc(x.field)}</b> ${esc(x.text)}</span>${x.fix && x.itemId && (x.fix.act === "item-rmqty" || x.fix.act === "item-resetmk" || x.fix.act === "item-reviewed") ? `<button type="button" class="btn" data-q-fix="${x.fix.act}" data-q-fix-item="${esc(x.itemId)}" data-q-fix-qty="${esc(x.fix.qty || "")}">${esc(x.fix.label)}</button>` : ""}</li>`).join("")}</ul>`;
   const qItemCk = it => { const c = qCk(), mine = c ? c.list.filter(x => x.itemId === it.id) : []; return mine.length ? qCkList(mine, false) : ""; };
   function qChecksHtml() {
     const c = qCk(); if (!c) return ""; const wide = c.list.filter(x => !x.itemId), rest = c.list.length - wide.length;
@@ -3284,31 +3294,80 @@ html:root[data-ui="new"][data-skin="studio"][data-theme="dark"] .rep-tabs button
   }
   const qPut = (el, h) => { if (el && el._h !== h) { el.innerHTML = h; el._h = h; } }; // the board repaints often; only touch what changed, so open sections, selections and clicks in progress are left alone
   function qPaint() { if (view !== "quote" || !qDoc) return;
+    { const m = document.getElementById("qMeta"), sv = labEl.querySelector("[data-q-save]");
+      if (m) { const txt = qSaved ? (qDirty ? "Changes not saved yet · last saved " : "Saved ") + qWhen(qSaved.at) + " by " + qWho(qSaved.by) : qNum ? `Not saved yet · will be ${qNum.next}` : "Not saved yet"; if (m.textContent !== txt) m.textContent = txt; m.classList.toggle("q-need", !!qSaved && qDirty); }
+      if (sv) { const txt = qSaving ? "Saving…" : qSaved ? "Save changes" : "Save quote"; if (sv.textContent !== txt) sv.textContent = txt; sv.disabled = qSaving; } }
     const st = document.getElementById("qStatus"); if (st) { const c = qCk(), open = c ? [c.fix ? c.fix + " to fix" : "", c.warn ? c.warn + " to check" : ""].filter(Boolean).join(", ") : ""; const txt = qBusy ? "Pricing…" : qErr ? "Pricing did not come back" : qRes ? [qRes.summary && qRes.summary.priced ? "Prices are current" : "", open].filter(Boolean).join(" · ") : ""; if (st.textContent !== txt) st.textContent = txt; }
     qPut(document.getElementById("qSum"), qSumHtml());
     const ck = document.getElementById("qChecks"); if (ck) { const h = qChecksHtml(); qPut(ck, h); ck.hidden = !h; }
     for (const it of qDoc.items) { const el = labEl.querySelector(`[data-q-out="${it.id}"]`); if (el && !(qBusy && el.innerHTML)) qPut(el, qOutHtml(it, qRes && (qRes.items || []).find(x => x.id === it.id))); }
     const fr = document.getElementById("qFreight"); if (fr) fr.hidden = !(qRes && qRes.summary && qRes.summary.freight); }
-  function qDraw() { const a = document.activeElement, box = a && a.closest ? a.closest("[data-q-item]") : null, d = (a && a.dataset) || {}, key = d.q ? `[data-q="${d.q}"]` : d.qc ? `[data-qc="${d.qc}"]` : "qAddqty" in d ? "[data-q-addqty]" : ""; let pos = null; try { pos = a.selectionStart; } catch {}
+  async function qSave() { if (qSaving || !qDoc) return;
+    if (!String((qDoc.customer && qDoc.customer.name) || "").trim()) { toast("Add the customer's name before saving"); const n = labEl.querySelector('[data-qc="customer.name"]'); if (n) n.focus(); return; }
+    qSaving = true; clearTimeout(qTimer); const seq = ++qSeq, snap = JSON.stringify(qDoc); qBusy = true; qPaint();
+    try { const out = await qCall({ action: "save", id: qSaved ? qSaved.id : undefined, quote: qDoc });
+      qSaved = { id: out.saved.id, number: out.saved.number, at: out.saved.at, by: out.saved.by }; if (out.numbering) qNum = out.numbering; qList = null;
+      qDirty = JSON.stringify(qDoc) !== snap; if (seq === qSeq) { qRes = out.result; qErr = ""; qBusy = false; }
+      toast(out.warn || `Saved as ${qSaved.number}`); }
+    catch (e) { if (seq === qSeq) qBusy = false; toast(e.message || "The quote could not be saved"); }
+    qSaving = false; if (view === "quote") { qDraw(); if (qDirty) qPriceSoon(0); } }
+  async function qOpen(id, copy) {
+    if (qDirty && !qArmed("open" + id + copy)) { toast("The quote you are building has changes that are not saved. Click again to leave it."); return; }
+    try { const out = await qCall({ action: "get", id }), d = out.quote.doc || {};
+      qDoc = Object.assign(qNewDoc(), d, { customer: Object.assign({ name: "", contact: "", email: "" }, d.customer || {}), items: (d.items || []).length ? d.items : [qNewItem()] });
+      if (copy) { qSaved = null; for (const it of qDoc.items) { it.review = "needs"; it.prev = { number: out.quote.number }; } }
+      else qSaved = { id: out.quote.id, number: out.quote.number, at: out.quote.at, by: out.quote.by };
+      qRes = null; qErr = ""; qTab = "build"; clearTimeout(qTimer); qSeq++; qBusy = false; qDirty = false; renderQuote(true); qPriceSoon(0, !copy);
+      toast(copy ? `Copied from ${out.quote.number}. Go over each item, then save it as a new quote.` : `Opened ${out.quote.number}`); }
+    catch (e) { toast(e.message || "That quote could not be opened"); } }
+  function qLoadList() { qListErr = ""; qCall({ action: "list" }).then(o => { qList = o.quotes || []; if (o.numbering) qNum = o.numbering; }, e => { qList = null; qListErr = e.message || "The saved quotes could not be read."; }).finally(() => { if (view === "quote" && qTab === "saved") qDraw(); }); }
+  function qSavedHtml() {
+    if (qList === null) return qListErr ? `<div class="lab-bar"><span class="hint q-need">${esc(qListErr)}</span><button type="button" class="btn" data-q-refresh>Try again</button></div>` : `<p class="mut">Loading the saved quotes…</p>`;
+    const f = qFind.trim().toLowerCase(), list = qList.filter(x => !f || [x.number, x.customer, ...(x.items || [])].join(" ").toLowerCase().includes(f));
+    const tot = x => x.low == null ? `<span class="mut">Not priced</span>` : qUsd(x.low) === qUsd(x.high) ? qUsd(x.low) : `${qUsd(x.low)} to ${qUsd(x.high)}`, its = x => { const a = x.items || []; return a.length ? a.slice(0, 3).join(", ") + (a.length > 3 ? ` and ${a.length - 3} more` : "") : ""; };
+    return `<div class="lab-bar"><input type="search" class="q-find" data-q-find value="${esc(qFind)}" placeholder="Find by quote number, customer or item" aria-label="Find a saved quote"><span class="hint">${f ? `${list.length} of ${qList.length}` : `${qList.length} saved`}</span><span class="grow"></span><button type="button" class="btn" data-q-refresh>Refresh</button><button type="button" class="btn primary" data-q-new>New quote</button></div>
+      ${list.length ? `<div class="tframe"><table class="ship-t q-t q-list"><thead><tr><th>Quote #</th><th>Customer</th><th>Items</th><th>Quote total</th>${qCost ? `<th class="q-int">Lowest AIC</th>` : ""}<th>Last saved</th><th>By</th><th></th></tr></thead><tbody>${list.map(x => `<tr data-q-open="${esc(x.id)}" tabindex="0" title="Open ${esc(x.number)}"><td><b>${esc(x.number)}</b>${qSaved && qSaved.id === x.id ? ` <span class="pill ready">Open</span>` : ""}</td><td class="tx">${esc(x.customer)}</td><td class="tx mut">${esc(its(x))}</td><td>${tot(x)}</td>${qCost ? `<td class="q-int">${x.aic == null ? "" : qPct(x.aic)}</td>` : ""}<td>${esc(qWhen(x.at))}</td><td>${esc(qWho(x.by))}</td><td><button type="button" class="btn" data-q-copy="${esc(x.id)}">Copy to a new quote</button></td></tr>`).join("")}</tbody></table></div>`
+        : `<section class="sv-card q-note"><p class="mut">${qList.length ? "No saved quote matches that." : "No quotes are saved yet. Build one, then press Save quote."}</p></section>`}`;
+  }
+  function qOpenNum(msg, typed) { const n = qNum || {}, yr = new Date().getFullYear();
+    pop.innerHTML = `<div class="modal-card lab-pop q-pop" role="dialog" aria-modal="true" aria-label="Quote numbers" style="width:min(540px,100%)"><div class="modal-head"><div><h2>Quote numbers</h2><div class="mut">Can be changed at any time</div></div><button type="button" class="modal-x" data-pop-close aria-label="Close">✕</button></div>
+      <div class="modal-body"><p class="q-next">The next saved quote will be <b>${esc(n.next || "")}</b>${n.test ? ` <span class="pill today">Test numbering</span>` : ""}</p>
+      <label class="q-f"><span>Most recent quote number</span><input type="text" id="qNumIn" value="${esc(typed != null ? typed : n.recent || n.last || "")}" maxlength="14" autocomplete="off" spellcheck="false" placeholder="${yr}Q1700"></label>
+      ${msg ? `<p class="q-need" role="alert">${esc(msg)}</p>` : ""}
+      <p class="mut q-help">${n.test ? `Quotes are numbered testQ0001, testQ0002 and so on until a real number is entered here. When you are ready, enter the last real quote number used, for example ${yr}Q1700, and the next saved quote will be ${yr}Q1701.` : `Enter the last quote number used and the next saved quote continues from it. To go back to test numbering, enter testQ0000.`}</p>
+      <p class="mut q-help">Numbers are written [year]Q[####]. Each new year starts by itself at Q0001, and a number already saved here is never given out twice.</p>
+      <div class="q-pop-foot"><button type="button" class="btn primary" data-q-numsave>Save</button><button type="button" class="btn" data-pop-close>Cancel</button></div></div></div>`;
+    pop.hidden = false; const i = document.getElementById("qNumIn"); if (i) { i.focus(); i.select(); } }
+  pop.addEventListener("click", async e => { const b = e.target.closest("[data-q-numsave]"); if (!b || b.disabled) return; const i = document.getElementById("qNumIn"), v = i ? i.value.trim() : ""; b.disabled = true;
+    try { const out = await qCall({ action: "numbering", last: v }); qNum = out.numbering; closePop(); toast(qNum.recent && qNum.recent !== qNum.last ? `Quotes up to ${qNum.recent} are already saved here, so the next one is ${qNum.next}` : `The next saved quote will be ${qNum.next}`); if (view === "quote") qPaint(); }
+    catch (err) { qOpenNum(err.message || "That could not be saved.", v); } });
+  pop.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.id === "qNumIn") { e.preventDefault(); const b = pop.querySelector("[data-q-numsave]"); if (b) b.click(); } });
+  document.addEventListener("keydown", e => { if (view === "quote" && qTab === "build" && qDoc && (e.metaKey || e.ctrlKey) && !e.altKey && String(e.key).toLowerCase() === "s") { e.preventDefault(); qSave(); } });
+  window.addEventListener("beforeunload", e => { if (qDirty) { e.preventDefault(); e.returnValue = ""; } }); // a reload or a closed tab would lose a quote that is not saved
+
+  function qDraw() { const a = document.activeElement, box = a && a.closest ? a.closest("[data-q-item]") : null, d = (a && a.dataset) || {}, key = d.q ? `[data-q="${d.q}"]` : d.qc ? `[data-qc="${d.qc}"]` : "qAddqty" in d ? "[data-q-addqty]" : "qFind" in d ? "[data-q-find]" : ""; let pos = null; try { pos = a.selectionStart; } catch {}
     renderQuote(true); if (!key) return; const n = labEl.querySelector((box ? `[data-q-item="${box.dataset.qItem}"] ` : "") + key); if (!n) return; n.focus({ preventScroll: true }); if (pos != null) try { n.setSelectionRange(pos, pos); } catch {} }
   function renderQuote(force) {
     if (!(lab && isAdmin)) { labEl.innerHTML = ""; return; }
-    if (!force && qOpt && qDoc && document.getElementById("qSum")) { qPaint(); return; }
+    if (!force && qOpt && qDoc && labEl.querySelector("[data-q-root]")) { qPaint(); return; }
     if (!qOpt) { labEl.innerHTML = `<div class="lab-bar"><h3>Quotes</h3><span class="hint">${qOptErr ? esc(qOptErr) : "Loading the materials and settings…"}</span>${qOptErr ? `<button type="button" class="btn" data-q-retry>Try again</button>` : ""}</div>`;
-      if (!qOptErr && !renderQuote.loading) { renderQuote.loading = true; qCall({ action: "options" }).then(o => { qOpt = o; qOptErr = ""; }, e => { qOptErr = e.message || String(e); }).finally(() => { renderQuote.loading = false; if (view === "quote") { renderQuote(true); if (qOpt) qPriceSoon(0); } }); }
+      if (!qOptErr && !renderQuote.loading) { renderQuote.loading = true; qCall({ action: "options" }).then(o => { qOpt = o; qOptErr = ""; if (o.numbering) qNum = o.numbering; }, e => { qOptErr = e.message || String(e); }).finally(() => { renderQuote.loading = false; if (view === "quote") { renderQuote(true); if (qOpt) qPriceSoon(0, true); } }); }
       return; }
     if (!qDoc) qDoc = qNewDoc();
     const d = qDoc, cIn = (k, label, o = {}) => `<label class="q-f${o.wide ? " wide" : ""}"><span>${label}</span><input type="text" data-qc="${k}" value="${esc(qGet(d, k) ?? "")}" placeholder="${esc(o.ph || "")}"${o.max ? ` maxlength="${o.max}"` : ""}${o.num ? ' inputmode="decimal"' : ""}></label>`;
     const cSel = (k, label, opts) => `<label class="q-f"><span>${label}</span><select data-qc="${k}" data-q-re>${opts.map(([v, t]) => `<option value="${v}"${String(qGet(d, k)) === v ? " selected" : ""}>${t}</option>`).join("")}</select></label>`;
-    labEl.innerHTML = `<div class="lab-bar"><h3>New quote</h3><span class="hint">Test build. Nothing is saved yet and no quote number is used.</span><span class="grow"></span><span class="hint" id="qStatus" aria-live="polite"></span><button type="button" class="btn" data-q-cost aria-pressed="${qCost}">${qCost ? "Hide cost and margin" : "Show cost and margin"}</button><button type="button" class="btn" data-q-reset>Start over</button></div>
+    const tabs = `<div class="seg rep-tabs q-tabs" role="group" aria-label="Quotes pages" data-q-root><button type="button" data-q-tab="build" aria-pressed="${qTab === "build"}">${qSaved ? esc(qSaved.number) : "New quote"}</button><button type="button" data-q-tab="saved" aria-pressed="${qTab === "saved"}">Saved quotes</button><button type="button" class="q-set" data-q-settings>Quote numbers</button></div>`;
+    if (qTab === "saved") { labEl.innerHTML = tabs + qSavedHtml(); if (qList === null && !qListErr) qLoadList(); return; }
+    labEl.innerHTML = tabs + `<div class="lab-bar"><h3>${qSaved ? esc(qSaved.number) : "New quote"}</h3><span class="hint" id="qMeta"></span><span class="grow"></span><span class="hint" id="qStatus" aria-live="polite"></span><button type="button" class="btn primary" data-q-save></button><button type="button" class="btn" data-q-cost aria-pressed="${qCost}">${qCost ? "Hide cost and margin" : "Show cost and margin"}</button><button type="button" class="btn" data-q-new>New quote</button></div>
       <div class="q-sum" id="qSum"></div>
-      <section class="sv-card q-cust"><h4>Customer and shipping</h4><div class="q-grid">${cIn("customer.name", "Customer", { wide: 1, max: 120 })}${cIn("customer.contact", "Contact", { max: 80 })}${cIn("customer.email", "Email", { max: 120 })}${cSel("custType", "Customer type", [["standard", "Standard"], ["brewery", "Brewery"], ["reseller", "Reseller"]])}${cIn("zip", "Ship to ZIP", { max: 10, num: 1 })}${cSel("shipping", "Shipping", [["add", "Add to the quote"], ["none", "Customer arranges it"]])}${d.shipping === "add" ? cSel("shipService", "Service", [["ground", "Ground"], ["overnight", "Overnight"]]) : ""}${d.shipping === "add" && d.shipService === "overnight" ? cIn("overnight", "Overnight carrier rate ($)", { num: 1 }) : ""}<span id="qFreight" hidden>${cIn("freight", "Freight carrier quote ($)", { num: 1 })}</span></div></section>
+      <section class="sv-card q-cust"><h4>Customer and shipping</h4><div class="q-grid">${cIn("customer.name", "Customer", { wide: 1, max: 120 }).replace("<input ", '<input list="qCustList" ')}<datalist id="qCustList">${[...new Set(jobs.map(j => j.customer).filter(Boolean))].sort((a, b) => a.localeCompare(b)).map(c => `<option value="${esc(c)}"></option>`).join("")}</datalist>${cIn("customer.contact", "Contact", { max: 80 })}${cIn("customer.email", "Email", { max: 120 })}${cSel("custType", "Customer type", [["standard", "Standard"], ["brewery", "Brewery"], ["reseller", "Reseller"]])}${cIn("zip", "Ship to ZIP", { max: 10, num: 1 })}${cSel("shipping", "Shipping", [["add", "Add to the quote"], ["none", "Customer arranges it"]])}${d.shipping === "add" ? cSel("shipService", "Service", [["ground", "Ground"], ["overnight", "Overnight"]]) : ""}${d.shipping === "add" && d.shipService === "overnight" ? cIn("overnight", "Overnight carrier rate ($)", { num: 1 }) : ""}<span id="qFreight" hidden>${cIn("freight", "Freight carrier quote ($)", { num: 1 })}</span></div></section>
       ${d.items.map(qItemForm).join("")}
       <div class="q-add"><button type="button" class="btn primary" data-q-additem>Add an item</button></div>
       <section class="sv-card q-checks-card" id="qChecks" hidden></section>`;
     qPaint();
   }
   labEl.addEventListener("input", e => { if (view !== "quote" || !qDoc) return; const t = e.target;
+    if (t.matches("[data-q-find]")) { qFind = t.value; qDraw(); return; }
     if (t.matches("[data-qc]")) { if (t.type !== "checkbox" && !t.matches("select")) { qSet(qDoc, t.dataset.qc, t.value); qPriceSoon(); } return; }
     if (!t.matches("[data-q]") || t.type === "checkbox" || t.matches("select")) return; const box = t.closest("[data-q-item]"), it = box && qDoc.items.find(x => x.id === box.dataset.qItem); if (!it) return;
     qSet(it, t.dataset.q, t.value); if (t.dataset.q === "aim" && (!!t.value) !== !!box.querySelector('[data-q="aimWhy"]')) qDraw(); // the reason box appears once a target is typed
@@ -3323,10 +3382,16 @@ html:root[data-ui="new"][data-skin="studio"][data-theme="dark"] .rep-tabs button
     qDraw(); qPriceSoon(0); });
   labEl.addEventListener("click", e => { if (view !== "quote") return; const t = e.target;
     if (t.closest("[data-q-retry]")) { qOptErr = ""; renderQuote(true); return; }
-    { const fx = t.closest("[data-q-fix]"); if (fx && qDoc) { const fi = qDoc.items.find(x => x.id === fx.dataset.qFixItem); if (fi) { if (fx.dataset.qFix === "item-rmqty") fi.qtys = fi.qtys.filter(q => q !== +fx.dataset.qFixQty); else fi.markupOverride = ""; qDraw(); qPriceSoon(0); } return; } }
+    { const fx = t.closest("[data-q-fix]"); if (fx && qDoc) { const fi = qDoc.items.find(x => x.id === fx.dataset.qFixItem); if (fi) { if (fx.dataset.qFix === "item-rmqty") fi.qtys = fi.qtys.filter(q => q !== +fx.dataset.qFixQty); else if (fx.dataset.qFix === "item-reviewed") fi.review = "ok"; else fi.markupOverride = ""; qDraw(); qPriceSoon(0); } return; } }
+    { const tb = t.closest("[data-q-tab]"); if (tb) { qTab = tb.dataset.qTab === "saved" ? "saved" : "build"; renderQuote(true); if (qTab === "build" && !qRes) qPriceSoon(0, true); return; } }
+    if (t.closest("[data-q-settings]")) { qOpenNum(); qCall({ action: "numbering" }).then(o => { if (!o.numbering) return; const i = document.getElementById("qNumIn"), was = qNum && (qNum.recent || qNum.last), typed = i && i.value !== was ? i.value : null; qNum = o.numbering; if (i && !pop.hidden) qOpenNum("", typed); qPaint(); }, () => {}); return; }
+    if (t.closest("[data-q-refresh]")) { qList = null; qListErr = ""; renderQuote(true); return; }
+    if (t.closest("[data-q-save]")) { qSave(); return; }
+    { const cp = t.closest("[data-q-copy]"); if (cp) { qOpen(cp.dataset.qCopy, true); return; } const op = t.closest("[data-q-open]"); if (op) { qOpen(op.dataset.qOpen, false); return; } }
+    if (t.closest("[data-q-new]")) { if (qDirty && !qArmed("new")) { toast("This quote has changes that are not saved. Click New quote again to leave it."); return; }
+      qDoc = qNewDoc(); qSaved = null; qRes = null; qErr = ""; qTab = "build"; clearTimeout(qTimer); qSeq++; qBusy = false; qDirty = false; renderQuote(true); qPriceSoon(0, true); toast("Started a new quote"); return; }
     if (!qDoc) return;
     if (t.closest("[data-q-cost]")) { qCost = !qCost; qDraw(); return; }
-    if (t.closest("[data-q-reset]")) { qDoc = qNewDoc(); qRes = null; qErr = ""; qDraw(); toast("Started a new quote"); return; }
     if (t.closest("[data-q-additem]")) { qDoc.items.push(qNewItem()); qDraw(); const n = labEl.querySelector(".q-item:last-of-type .q-name"); if (n) n.focus(); return; }
     const box = t.closest("[data-q-item]"), it = box && qDoc.items.find(x => x.id === box.dataset.qItem); if (!it) return;
     const addQty = () => { const inp = box.querySelector("[data-q-addqty]"), n = Math.round(+String(inp.value).replace(/,/g, "")); if (!(n > 0)) { toast("Type a quantity first"); inp.focus(); return; } if (!it.qtys.includes(n)) it.qtys = [...it.qtys, n].sort((a, b) => a - b); qDraw(); qPriceSoon(0); const again = labEl.querySelector(`[data-q-item="${it.id}"] [data-q-addqty]`); if (again) again.focus({ preventScroll: true }); };
@@ -3337,7 +3402,8 @@ html:root[data-ui="new"][data-skin="studio"][data-theme="dark"] .rep-tabs button
     const aim = t.closest("[data-q-aim]"); if (aim) { it.markupOverride = aim.dataset.qAim; it.aimQty = +aim.dataset.qAimQty || ""; qDraw(); qPriceSoon(0); return; }
     const die = t.closest("[data-q-die]"); if (die) { it.dieChoice = die.dataset.qDie; qDraw(); qPriceSoon(0); return; } });
   labEl.addEventListener("toggle", e => { const d = e.target; if (!d.matches || !d.matches("details[data-q-det]")) return; if (d.open) qDet.add(d.dataset.qDet); else qDet.delete(d.dataset.qDet); }, true);
-  labEl.addEventListener("keydown", e => { if (view !== "quote" || e.key !== "Enter" || !e.target.matches("[data-q-addqty]")) return; e.preventDefault(); const b = e.target.closest("[data-q-item]").querySelector("[data-q-addbtn]"); if (b) b.click(); });
+  labEl.addEventListener("keydown", e => { if (view === "quote" && e.key === "Enter" && e.target.matches("tr[data-q-open]")) { e.preventDefault(); qOpen(e.target.dataset.qOpen, false); return; }
+    if (view !== "quote" || e.key !== "Enter" || !e.target.matches("[data-q-addqty]")) return; e.preventDefault(); const b = e.target.closest("[data-q-item]").querySelector("[data-q-addbtn]"); if (b) b.click(); });
 
   function renderLab() { tipEl.hidden = true; tipEl._for = null; if (!lab || cust) return; if (view === "cal") renderCal(); else if (view === "fa") renderFA(); else if (view === "mach") renderMach(); else if (view === "ship") renderShip(); else if (view === "rep") renderRep(); else if (view === "mat") renderMat(); else if (view === "quote") renderQuote(); }
   labEl.addEventListener("change", e => { const t = e.target.closest("[data-fa]"); if (!t) return; const id = t.closest("[data-fa-row]").dataset.faRow; (faDrafts[id] = faDrafts[id] || {})[t.dataset.fa] = t.value;
