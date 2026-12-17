@@ -279,6 +279,16 @@ html[data-ui="new"][data-skin="studio"] body[data-view="ship"]:not(.tv) .labwrap
 .sm-opt[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);background:color-mix(in srgb,var(--accent) 8%,var(--panel))}
 .shiprdy .due-edit{flex-wrap:nowrap;margin:4px 0 2px}.shiprdy .due-edit input[type=text]{flex:1 1 auto;width:auto;min-width:0}.shiprdy .sublbl{display:block;margin-top:6px}
 .sm-via{font-weight:600}
+.sm-accts{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 12px}
+.sm-acct{display:flex;align-items:stretch;border:1px solid var(--line-strong);border-radius:10px;background:var(--panel);overflow:hidden}
+.sm-acct.on{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);background:color-mix(in srgb,var(--accent) 8%,var(--panel))}
+.sm-acct-pick{display:flex;flex-direction:column;gap:2px;text-align:left;padding:8px 12px;border:0;background:transparent;color:var(--ink);font:inherit;cursor:pointer}
+.sm-acct-pick b{font-size:13px;font-weight:650}.sm-acct-pick span{font-size:11.5px;color:var(--muted);white-space:nowrap}
+.sm-acct-x{border:0;border-left:1px solid var(--line);background:transparent;color:var(--muted);font:inherit;font-size:11.5px;padding:0 10px;cursor:pointer}
+.sm-acct-x:hover{color:var(--late)}.sm-acct-pick:focus-visible,.sm-acct-x:focus-visible,.sm-acct-new:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.sm-acct-new{border:1px dashed var(--line-strong);border-radius:10px;background:transparent;color:var(--ink);font:inherit;font-size:13px;padding:8px 14px;cursor:pointer}
+.sm-acct-new:hover{border-color:var(--accent)}
+.sm-hint{margin:0 0 12px}.sm-hint .acct-link{margin-right:6px}
 @media (max-width:720px){.sm-opts{grid-template-columns:1fr}} .pk-form label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--muted);min-width:0} .pk-form .wide{grid-column:1/-1} .pk-form input{font:inherit;font-size:13.5px;color:var(--ink);padding:8px 10px;border:1px solid var(--line-strong);border-radius:8px;background:var(--panel);min-width:0}
 @media (max-width:720px){.pk-dl,.pk-form{grid-template-columns:repeat(2,minmax(0,1fr))}} #viewSeg [data-view="tasks"]:not([data-n="0"]):not([data-n]){} #viewSeg [data-view="tasks"][data-n]:not([data-n="0"]){color:var(--today-ink);font-weight:650}
 .steps-total{margin:12px 0 0;font-size:13px;color:var(--ink)} .steps-total span{color:var(--muted);margin-left:6px;font-size:12.5px}
@@ -1320,7 +1330,7 @@ html:root[data-ui="new"][data-skin="studio"][data-theme="dark"] .rep-tabs button
   function saveDrafts() { try { localStorage.setItem("hotlist.drafts", JSON.stringify(drafts)); } catch {} }
   let groupBy = "location", statusFilter = "all", locFilter = "", search = "";
   let sortKey = "dueDate", sortDir = 1;
-  let pickups = {}; const pickDrafts = {}, pickEdit = {}; let shipMeth = {}, viaSaving = null; const smDrafts = {}, smEdit = {}, viaDrafts = {}; let cust = null, custList = [], shipReady = {}, shipOv = {}, portalNames = new Set(); const shipDrafts = {}, shipOvDrafts = {}; const AS_Q = new URLSearchParams(location.search).get("as"); // customer view: {key,name,preview}
+  let pickups = {}; const pickDrafts = {}, pickEdit = {}; let shipMeth = {}, viaSaving = null; const smDrafts = {}, smEdit = {}, viaDrafts = {}; let carrierAccts = [], acctsOk = false; let cust = null, custList = [], shipReady = {}, shipOv = {}, portalNames = new Set(); const shipDrafts = {}, shipOvDrafts = {}; const AS_Q = new URLSearchParams(location.search).get("as"); // customer view: {key,name,preview}
   const QS0 = new URLSearchParams(location.search); let PV = false; try { const pv = QS0.get("preview"); if (pv === "1" || pv === "0") localStorage.setItem("hl.preview", pv); PV = localStorage.getItem("hl.preview") !== "0"; } catch {} // PV: a per-browser preview of the new layout, nobody else is affected
   const PORTAL_Q = (QS0.get("portal") || "").toLowerCase().replace(/[^a-z0-9-]/g, ""); let portalInfo = null; try { portalInfo = JSON.parse(localStorage.getItem("hl.portal") || "null"); } catch {}
   // Customer sign-in page: reached with ?portal=<key>, or remembered on a device a customer has signed in on before
@@ -1711,6 +1721,16 @@ html:root[data-ui="new"][data-skin="studio"][data-theme="dark"] .rep-tabs button
   }
 
   const SM_LABEL = { account: "Ship on our carrier account", pickup: "We will arrange the pickup", husky: "Husky ships it" };
+  const smLow = v => (v || "").trim().toLowerCase();
+  async function loadAccts() { if (!cust) return; try { const { data, error } = await sb.rpc("hotlist_carrier_accounts", { p_key: cust.key || null }); if (error) return; const was = acctsOk + JSON.stringify(carrierAccts); acctsOk = true; carrierAccts = Array.isArray(data) ? data : [];
+      const typing = document.activeElement && document.activeElement.closest && document.activeElement.closest("[data-sm-for]"); if (acctsOk + JSON.stringify(carrierAccts) !== was && !typing) renderRows(); } catch {} }
+  // Choosing "carrier account" with nothing typed starts on the account used last.
+  const smPre = d => { const a = acctsOk && !d.newAcct && !smLow(d.carrier) && !smLow(d.account) ? carrierAccts[0] : null; if (a) { d.carrier = a.carrier; d.account = a.account; if (!smLow(d.service)) d.service = a.service || ""; } };
+  async function removeAcct(id, d) { const a = carrierAccts.find(x => String(x.id) === String(id)); if (!a) return;
+    const { data, error } = await sb.rpc("hotlist_carrier_account_remove", { p_id: Number(id) });
+    if (error || !Array.isArray(data)) { toast("Couldn't remove that. Please try again."); return; }
+    carrierAccts = data; if (d && smLow(d.carrier) === smLow(a.carrier) && smLow(d.account) === smLow(a.account)) { d.carrier = ""; d.account = ""; d.service = ""; smPre(d); }
+    toast(`${a.carrier} account ${a.account} is off your saved list`); renderRows(); }
   function shipAskHtml(j) {
     const m = methOf(j), id = esc(j.orderNum), open = !j.closedAt && j.stage !== "shipped";
     const dl = m => `<dl class="pk-dl"><div><dt>How it ships</dt><dd>${esc(SM_LABEL[m.choice] || m.choice)}</dd></div>${m.choice === "account" ? `<div><dt>Carrier</dt><dd>${esc(m.carrier || "—")}</dd></div><div><dt>Account number</dt><dd>${esc(m.account || "—")}</dd></div>` : ""}${m.choice === "pickup" ? `<div><dt>Who to contact</dt><dd>${esc(m.contact || "—")}</dd></div>${m.carrier ? `<div><dt>Carrier</dt><dd>${esc(m.carrier)}</dd></div>` : ""}` : ""}${m.service ? `<div><dt>Service</dt><dd>${esc(m.service)}</dd></div>` : ""}${m.notes ? `<div class="wide"><dt>Notes</dt><dd>${esc(m.notes)}</dd></div>` : ""}</dl>`;
@@ -1726,19 +1746,23 @@ html:root[data-ui="new"][data-skin="studio"][data-theme="dark"] .rep-tabs button
     const d = smDrafts[j.orderNum] || (smDrafts[j.orderNum] = { choice: m?.choice || "", carrier: m?.carrier || "", account: m?.account || "", service: m?.service || "", contact: m?.contact || "", notes: m?.notes || "" });
     const opt = (k, s) => `<button type="button" class="sm-opt" data-sm-choice="${k}" aria-pressed="${d.choice === k}"><b>${SM_LABEL[k]}</b><span>${s}</span></button>`;
     const f = (k, label, ph, max, wide) => `<label${wide ? ' class="wide"' : ""}>${label}<input type="text" data-sm="${k}" maxlength="${max}" value="${esc(d[k] || "")}" placeholder="${ph}"></label>`;
-    const fields = d.choice === "account" ? f("carrier", "Carrier", "FedEx, UPS, Estes…", 60) + f("account", "Account number", "", 40) + f("service", "Service (optional)", "Ground, 2 Day, LTL…", 60) : d.choice === "pickup" ? f("contact", "Who should Husky contact?", "Name and email or phone", 80, true) + f("carrier", "Carrier, if you know it", "Estes, FedEx Freight…", 60) : d.choice === "husky" ? f("service", "Service you prefer (optional)", "Ground, 2 Day, LTL…", 60) : "";
+    const saved = acctsOk ? carrierAccts : [], sel = d.newAcct ? null : saved.find(a => smLow(a.carrier) === smLow(d.carrier) && smLow(a.account) === smLow(d.account));
+    const pickList = d.choice === "account" && saved.length > 0 && !d.newAcct && (!!sel || (!smLow(d.carrier) && !smLow(d.account)));
+    const accts = pickList ? `<div class="sm-accts" role="group" aria-label="Your saved carrier accounts">${saved.map(a => `<div class="sm-acct${sel && sel.id === a.id ? " on" : ""}"><button type="button" class="sm-acct-pick" data-sm-acct="${esc(String(a.id))}" aria-pressed="${!!(sel && sel.id === a.id)}"><b>${esc(a.carrier)}</b><span>Acct ${esc(a.account)}${a.service ? ` · usually ${esc(a.service)}` : ""}</span></button><button type="button" class="sm-acct-x" data-sm-acct-remove="${esc(String(a.id))}" title="Take this account off your saved list" aria-label="Remove ${esc(a.carrier)} account ${esc(a.account)} from your saved list">Remove</button></div>`).join("")}<button type="button" class="sm-acct-new" data-sm-acct-new>+ Use a different account</button></div>` : "";
+    const hint = d.choice === "account" && !pickList && acctsOk ? `<p class="pin-help sm-hint">${saved.length ? `<button type="button" class="acct-link" data-sm-acct-back>Back to your saved accounts</button> ` : ""}This account will be remembered, so next time it is one click.</p>` : "";
+    const fields = d.choice === "account" ? (pickList ? "" : f("carrier", "Carrier", "FedEx, UPS, Estes…", 60) + f("account", "Account number", "", 40)) + f("service", "Service (optional)", "Ground, 2 Day, LTL…", 60) : d.choice === "pickup" ? f("contact", "Who should Husky contact?", "Name and email or phone", 80, true) + f("carrier", "Carrier, if you know it", "Estes, FedEx Freight…", 60) : d.choice === "husky" ? f("service", "Service you prefer (optional)", "Ground, 2 Day, LTL…", 60) : "";
     return `<div class="shiprdy pk" data-sm-for="${id}"><div class="shiprdy-h"><b>${m ? "How this order ships" : "Action needed: tell us how this ships"}</b><span>Pick one so Husky can get this order ready to go out</span></div>
       <div class="sm-opts" role="group" aria-label="How this order ships">${opt("account", "Husky ships it on your FedEx, UPS or freight account")}${opt("pickup", "You book the carrier. Husky sends the box sizes and weights first")}${opt("husky", "Husky books the carrier and ships it for you")}</div>
-      ${d.choice ? `<div class="pk-form">${fields}${f("notes", "Notes for Husky (optional)", "", 600, true)}</div>` : ""}
+      ${d.choice ? `${accts}<div class="pk-form">${fields}${f("notes", "Notes for Husky (optional)", "", 600, true)}</div>${hint}` : ""}
       <button type="button" class="btn primary" data-sm-save="${id}" ${d.choice ? "" : "disabled"}>Send to Husky</button>${m ? ` <button type="button" class="btn quiet" data-sm-cancel="${id}">Cancel</button>` : ""}</div>`;
   }
   async function saveShipMeth(id) { const d = smDrafts[id] || {}, t = k => (d[k] || "").trim();
     if (!d.choice) { toast("Pick how this order ships first"); return; }
-    if (d.choice === "account" && (!t("carrier") || !t("account"))) { toast("Add the carrier and the account number"); return; }
+    if (d.choice === "account" && (!t("carrier") || !t("account"))) { toast(acctsOk && carrierAccts.length && !d.newAcct ? "Pick an account, or add a different one" : "Add the carrier and the account number"); return; }
     if (d.choice === "pickup" && !t("contact")) { toast("Add who Husky should contact"); return; }
     const { data, error } = await sb.rpc("hotlist_set_ship_method", { p_order: id, p_choice: d.choice, p_carrier: t("carrier"), p_account: t("account"), p_service: t("service"), p_contact: t("contact"), p_notes: t("notes") });
     if (error || !data) { toast("Couldn't send that. Please try again."); return; }
-    const j = [...jobs, ...closedJobs].find(x => x.orderNum === id); if (j) j.shipMethod = data; shipMeth[id] = data; delete smDrafts[id]; delete smEdit[id]; toast(`Sent to Husky for ${shortNum(id)}`); render(); if (typeof stSync === "function") stSync(); }
+    const j = [...jobs, ...closedJobs].find(x => x.orderNum === id); if (j) j.shipMethod = data; shipMeth[id] = data; delete smDrafts[id]; delete smEdit[id]; toast(`Sent to Husky for ${shortNum(id)}`); render(); if (typeof stSync === "function") stSync(); loadAccts(); }
   async function saveShipVia(id) { const j = jobs.find(x => x.orderNum === id), m = shipMeth[id], text = (viaDrafts[id] ?? (m ? m.shipVia : "")).trim(); if (!j || !text || viaSaving) return;
     viaSaving = id; renderRows();
     try { const out = await sosCall({ order_num: id, ship_via: text }), val = out.ship_via || text;
@@ -1956,7 +1980,12 @@ html:root[data-ui="new"][data-skin="studio"][data-theme="dark"] .rep-tabs button
     toast(date ? `${shortNum(id)} marked shipped ${md(date)}` : `Shipped date cleared for ${shortNum(id)}`); render(); }
   onDetail("input", e => { const inp = e.target.closest("[data-sm]"); if (inp) { const box = inp.closest("[data-sm-for]"); if (box) (smDrafts[box.dataset.smFor] || (smDrafts[box.dataset.smFor] = {}))[inp.dataset.sm] = inp.value; return; }
     const v = e.target.closest("[data-via]"); if (!v) return; const box = v.closest("[data-via-for]"); if (!box) return; viaDrafts[box.dataset.viaFor] = v.value; const j = jobs.find(x => x.orderNum === box.dataset.viaFor), b = box.querySelector("[data-via-save]"); if (b) b.disabled = !v.value.trim() || (!!j && v.value.trim() === (shipVia(j) || "").trim()); });
-  onDetail("click", e => { const c = e.target.closest("[data-sm-choice]"); if (c) { const box = c.closest("[data-sm-for]"); if (!box) return; (smDrafts[box.dataset.smFor] || (smDrafts[box.dataset.smFor] = {})).choice = c.dataset.smChoice; renderRows(); return; }
+  onDetail("click", e => { const c = e.target.closest("[data-sm-choice]"); if (c) { const box = c.closest("[data-sm-for]"); if (!box) return; const d = smDrafts[box.dataset.smFor] || (smDrafts[box.dataset.smFor] = {}); d.choice = c.dataset.smChoice; if (d.choice === "account") smPre(d); renderRows(); return; }
+    const box0 = e.target.closest("[data-sm-for]"), d0 = box0 ? (smDrafts[box0.dataset.smFor] || (smDrafts[box0.dataset.smFor] = {})) : null;
+    const ap = e.target.closest("[data-sm-acct]"); if (ap && d0) { const a = carrierAccts.find(x => String(x.id) === ap.dataset.smAcct); if (a) { d0.newAcct = false; d0.carrier = a.carrier; d0.account = a.account; d0.service = a.service || d0.service || ""; } renderRows(); return; }
+    const an = e.target.closest("[data-sm-acct-new]"); if (an && d0) { const id = box0.dataset.smFor; d0.newAcct = true; d0.carrier = ""; d0.account = ""; d0.service = ""; renderRows(); const i = [...document.querySelectorAll("[data-sm-for]")].filter(b => b.dataset.smFor === id).map(b => b.querySelector('[data-sm="carrier"]')).find(Boolean); if (i) i.focus(); return; }
+    const ab = e.target.closest("[data-sm-acct-back]"); if (ab && d0) { d0.newAcct = false; d0.carrier = ""; d0.account = ""; d0.service = ""; smPre(d0); renderRows(); return; }
+    const ar = e.target.closest("[data-sm-acct-remove]"); if (ar && d0) { removeAcct(ar.dataset.smAcctRemove, d0); return; }
     const s = e.target.closest("[data-sm-save]"); if (s) { saveShipMeth(s.dataset.smSave); return; }
     const ed = e.target.closest("[data-sm-edit]"); if (ed) { smEdit[ed.dataset.smEdit] = true; delete smDrafts[ed.dataset.smEdit]; renderRows(); return; }
     const x = e.target.closest("[data-sm-cancel]"); if (x) { delete smEdit[x.dataset.smCancel]; delete smDrafts[x.dataset.smCancel]; renderRows(); return; }
@@ -2275,7 +2304,7 @@ html:root[data-ui="new"][data-skin="studio"][data-theme="dark"] .rep-tabs button
       const { data, error } = await sb.rpc("hotlist_customer_board", { p_key: cust.key });
       if (error || !data) { feedOk = false; renderFresh(); if (manual) toast("Couldn't refresh"); return; }
       feedOk = true; firstLoadDone = true; jobs = (data.jobs || []).filter(r => r.due_date).map(rowToJob).filter(x => !x.closedAt); closedJobs = (data.closed || []).filter(r => r.due_date).map(rowToJob);
-      notes = {}; meta = data.meta || null; render(); if (manual) toast("Board refreshed"); return;
+      notes = {}; meta = data.meta || null; render(); if (manual) toast("Board refreshed"); loadAccts(); return;
     }
     const since = new Date(Date.now() - 366 * 86400000).toISOString();
     const [j, h, n, m] = await Promise.all([
