@@ -410,7 +410,7 @@ body.cust .tile:has(#tAllN){order:1} body.cust .tile.today{order:2} body.cust .t
 .rel-wrap{overflow-x:auto;max-width:100%} .rel-wrap .rel-t{width:100%;min-width:0} .rel-t th{white-space:nowrap} .rel-t td:first-child,.rel-t td.st,.rel-t td:last-child{white-space:nowrap} .rel-t td:nth-child(2){min-width:180px}
 html[data-ui="new"] #jobModal .modal-card{width:min(1480px,100%)} html[data-ui="new"] #jobModal .modal-body .detail-grid{grid-template-columns:minmax(0,2fr) minmax(320px,1fr)}
 .gt-legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin:10px 0 0} .gt-legend i{display:inline-block;width:18px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--accent)}
-.shipcol{display:none} body.cust .h-trk,body.cust .c-trk,body[data-view="recent"] .shipcol{display:table-cell} body.tv .shipcol{display:none!important} body.tv .c-notes,body.tv .h-notes{display:none!important} body[data-view="recent"]:not(.cust) .c-notes,body[data-view="recent"]:not(.cust) .h-notes,body[data-view="recent"]:not(.cust) .c-own,body[data-view="recent"]:not(.cust) th[data-sort="owner"]{display:none!important} body[data-view="recent"]:not(.cust) .c-ord{display:none!important}
+.shipcol{display:none} body.cust .h-trk,body.cust .c-trk,body[data-view="recent"] .shipcol{display:table-cell} body.tv .shipcol{display:none!important} body.tv .c-notes,body.tv .h-notes{display:none!important} body.tv .strip .tile,body.tv th.sortable{pointer-events:none;cursor:default} body[data-view="recent"]:not(.cust) .c-notes,body[data-view="recent"]:not(.cust) .h-notes,body[data-view="recent"]:not(.cust) .c-own,body[data-view="recent"]:not(.cust) th[data-sort="owner"]{display:none!important} body[data-view="recent"]:not(.cust) .c-ord{display:none!important}
 .navbar{margin-bottom:14px} body.cust #locFilterWrap,body.cust label:has(#locFilter){display:none!important} body.cust #allBar{display:none!important}
 body:not(.cust) .cust-only{display:none!important} body.cust .c-rep,body.cust .tile.paper{display:none!important} body:not([data-view="recent"]) .c-shd,body:not([data-view="recent"]) .h-shd{display:none!important} .c-shd{font-size:12px;line-height:1.45;white-space:nowrap} .c-trk{font-size:12px;line-height:1.45;white-space:nowrap} .c-trk a,.rel-t a{color:inherit;text-decoration:underline;text-underline-offset:2px}
 .feed-box input{font-family:ui-monospace,Menlo,monospace}
@@ -2139,7 +2139,7 @@ html:root[data-ui="new"][data-skin="studio"][data-theme="dark"] .gate .card .btn
   onDetail("input", e => { const inp = e.target; if (!inp.id || !inp.id.startsWith("note_")) return; const id = inp.id.slice(5); if (inp.value) drafts[id] = inp.value; else delete drafts[id]; saveDrafts(); });
   onDetail("submit", e => { const f = e.target.closest("[data-add]"); if (!f) return; e.preventDefault(); const inp = f.querySelector("input"); const t = inp.value.trim(); if (!t) return; const id = f.closest("[data-for]").dataset.for; delete drafts[id]; saveDrafts(); inp.value = ""; addNote(id, t); });
   onDetail("change", e => { const c = e.target.closest("[data-ship]"); if (!c) return; setShipped(c.closest("[data-for]").dataset.for, c.checked); });
-  $("#headRow").addEventListener("click", e => { const th = e.target.closest("th.sortable"); if (!th) return; const k = th.dataset.sort; if (sortKey === k) sortDir = -sortDir; else { sortKey = k; sortDir = 1; } renderHeader(); renderRows(); });
+  $("#headRow").addEventListener("click", e => { if (document.body.classList.contains("tv")) return; const th = e.target.closest("th.sortable"); if (!th) return; const k = th.dataset.sort; if (sortKey === k) sortDir = -sortDir; else { sortKey = k; sortDir = 1; } renderHeader(); renderRows(); });
 
   $("#mainSeg").addEventListener("click", e => { const b = e.target.closest("button[data-group]"); if (!b) return; const g = b.dataset.group; setView(lastIn[g] || GROUPS[g][0]); });
   $("#viewSeg").addEventListener("click", e => { const b = e.target.closest("button[data-view]"); if (!b) return; setView(b.dataset.view); });
@@ -2160,6 +2160,7 @@ html:root[data-ui="new"][data-skin="studio"][data-theme="dark"] .gate .card .btn
     render(); $("#wrap").scrollTop = 0;
   }
   document.querySelector(".strip").addEventListener("click", e => {
+    if (document.body.classList.contains("tv")) return; // TV board: a click or a remote press on a tile must not swap the top 20 for that tile's list
     const t = e.target.closest(".tile[data-jump]"); if (!t) return; const k = t.dataset.jump;
     if (k === "paper") { setStatus("all"); search = ""; $("#search").value = ""; setView("held"); const sel = $("#locFilter"); if ([...sel.options].some(o => o.value === PAPER_LOC)) { sel.value = PAPER_LOC; locFilter = PAPER_LOC; } render(); return; }
     if (k === "held" || k === "ready") { setStatus("all"); const dest = k; locFilter = ""; $("#locFilter").value = ""; search = ""; $("#search").value = ""; setView(dest); return; }
