@@ -2148,6 +2148,7 @@ html:root[data-ui="new"][data-skin="studio"][data-theme="dark"] .gate .card .btn
     if (v === "rep" && !isAdmin) v = "hot"; // Reports are back to admins only while the on-time and dollar numbers are reworked
     if (v === "quote" && !(lab && isAdmin)) v = "hot"; // Quotes: Global Admins only while it is being tested
     view = v; openJob = null; syncGroups(v);
+    if (v === "rep") closedCheck();
     if (v === "recent" && !cust && Date.now() - shippedRelAt > 5 * 60000) { shippedRelAt = Date.now(); sb.rpc("hotlist_shipped_releases").then(({ data }) => { if (data && typeof data === "object") { for (const k of Object.keys(data)) relCache[k] = Array.isArray(data[k]) ? data[k] : []; if (view === "recent") renderRows(); } else shippedRelAt = 0; }, () => { shippedRelAt = 0; }); }
     { const isLab = v === "cal" || v === "fa" || v === "ship" || v === "mach" || v === "rep" || v === "mat" || v === "quote"; $("#wrap").hidden = isLab; $("#labWrap").hidden = !isLab; document.body.classList.toggle("labview", isLab); document.body.dataset.view = v; }
     for (const b of document.querySelectorAll("#viewSeg button")) b.setAttribute("aria-pressed", String(b.dataset.view === v));
@@ -2250,6 +2251,45 @@ html:root[data-ui="new"][data-skin="studio"][data-theme="dark"] .gate .card .btn
     const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" })); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
     toast(`Exported ${list.length} job${list.length === 1 ? "" : "s"} to ${name}`);
   });
+  // ---------- shipped orders: re-read from SOS on demand ----------
+  // The server re-reads shipped orders when Refresh is pressed (after the open-orders refresh, and in turn behind the scheduled
+  // SOS syncs) or when Reports asks. closedSync waits for that read and returns the due dates it changed since this page last looked.
+  let closedBase = null, closedBusy = false, closedAt = 0;
+  async function closedSync(ask) {
+    if (cust || closedBusy) return null; closedBusy = true; let out = null;
+    try {
+      const stat = async () => { const { data, error } = await sb.rpc("hotlist_closed_sync_status", { p_since: closedBase }); return error || !data || typeof data !== "object" ? null : data; };
+      const ms = v => Date.parse(v) || 0;
+      let st = null;
+      if (ask) { st = await stat(); if (!st) return null; if (!closedBase) closedBase = st.now; const { error } = await sb.rpc("hotlist_request_closed_sync"); if (error) return null; }
+      const t0 = Date.now();
+      for (;;) {
+        st = await stat(); if (!st) return null;
+        if (!closedBase) { closedBase = st.requested_at && ms(st.now) - ms(st.requested_at) < 300000 ? st.requested_at : st.now; continue; } // first look after a Refresh: count from when it was asked for
+        if (st.state !== "waiting" || Date.now() - t0 > 185000) break;
+        await new Promise(r => setTimeout(r, 4000));
+      }
+      const run = st.last_run || {}, waiting = st.state === "waiting", ran = !!st.last_run_at && (!st.requested_at || ms(st.last_run_at) >= ms(st.requested_at));
+      out = { changes: Array.isArray(st.changes) ? st.changes : [], waiting, busy: ran && run.busy === true, failed: !waiting && (!ran || (run.ok === false && run.busy !== true)), held: ran ? +run.held || 0 : 0 };
+      if (!waiting) closedBase = st.now;
+      closedAt = Date.now();
+    } catch (e) { out = null; } finally { closedBusy = false; }
+    return out;
+  }
+  // Reports keep their data in memory. Reload it, but never under an open report window.
+  async function repReload(n = 0) { const pop = document.querySelector(".lab-pop"); if (pop && !pop.closest("[hidden]") && n < 40) { setTimeout(() => repReload(n + 1), 3000); return; } await loadRepShips(); }
+  const dueSay = c => `${shortNum(String(c.order))} now ${c.new ? md(c.new) : "no due date"}`;
+  async function closedAfter(ask) {
+    let r = null; try { r = await closedSync(ask); } catch (e) {}
+    if (!r) return;
+    const n = r.changes.length;
+    if (n || !ask) { try { if (n) await loadAll(false); if (repAll) await repReload(); if (ships) await loadShips(); } catch (e) {} }
+    if (n) toast(`Shipped orders re-read from SOS. ${n === 1 ? "Due date updated: " : n + " due dates updated: "}${r.changes.slice(0, 3).map(dueSay).join(", ")}${n > 3 ? `, and ${n - 3} more` : ""}`, 9000);
+    else if (r.held) toast(`${r.held} due date changes on shipped orders are on hold: that many at once looks like a bad read from SOS`, 9000);
+    else if (!ask) toast(r.waiting || r.busy || r.failed ? "Board refreshed. Shipped orders could not be re-read just now; they are read again at 35 past the hour" : "Board and shipped orders are up to date with SOS", 4500);
+  }
+  // Opening Reports: ask for a read when this page has not checked for five minutes. Quiet unless a due date changed.
+  function closedCheck() { if (cust || !isAdmin || closedBusy || Date.now() - closedAt < 300000) return; closedAt = Date.now(); closedAfter(true); }
   let refreshing = false;
   $("#refreshBtn").addEventListener("click", async () => {
     if (refreshing) return; refreshing = true; const btn = $("#refreshBtn"); btn.disabled = true; btn.textContent = "Pulling from SOS…";
@@ -2264,6 +2304,7 @@ html:root[data-ui="new"][data-skin="studio"][data-theme="dark"] .gate .card .btn
         while (Date.now() - t0 < 75000) { await new Promise(r => setTimeout(r, 4000)); await loadAll(false); if (meta && meta.lastUpdated !== before) { done = true; break; } }
         toast(done ? "Board refreshed from SOS" : "SOS is taking a while; the board will update when it finishes");
       }
+      btn.textContent = "Checking shipped orders…"; await closedAfter(false); // the server re-reads shipped orders right after the open ones
     } catch (e) { toast("Couldn't start a refresh: " + (e.message || e)); await loadAll(false); }
     btn.disabled = false; btn.textContent = "Refresh"; refreshing = false;
   });
@@ -2275,7 +2316,7 @@ html:root[data-ui="new"][data-skin="studio"][data-theme="dark"] .gate .card .btn
   const paintTheme = () => { themeBtn.textContent = isDark() ? "Light mode" : "Dark mode"; };
   themeBtn.addEventListener("click", () => setTheme(isDark() ? "light" : "dark"));
   paintTheme();
-  let toastT; function toast(msg) { let t = $(".toast"); if (!t) { t = document.createElement("div"); t.className = "toast"; document.body.appendChild(t); } t.textContent = msg; clearTimeout(toastT); toastT = setTimeout(() => t.remove(), 2600); }
+  let toastT; function toast(msg, ms) { let t = $(".toast"); if (!t) { t = document.createElement("div"); t.className = "toast"; document.body.appendChild(t); } t.textContent = msg; clearTimeout(toastT); toastT = setTimeout(() => t.remove(), ms || 2600); }
 
   // ---------- TV mode ----------
   // URL switches for a screen that runs unattended:
