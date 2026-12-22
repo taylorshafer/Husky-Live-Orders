@@ -410,7 +410,7 @@ body.cust .tile:has(#tAllN){order:1} body.cust .tile.today{order:2} body.cust .t
 .rel-wrap{overflow-x:auto;max-width:100%} .rel-wrap .rel-t{width:100%;min-width:0} .rel-t th{white-space:nowrap} .rel-t td:first-child,.rel-t td.st,.rel-t td:last-child{white-space:nowrap} .rel-t td:nth-child(2){min-width:180px}
 html[data-ui="new"] #jobModal .modal-card{width:min(1480px,100%)} html[data-ui="new"] #jobModal .modal-body .detail-grid{grid-template-columns:minmax(0,2fr) minmax(320px,1fr)}
 .gt-legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin:10px 0 0} .gt-legend i{display:inline-block;width:18px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--accent)}
-.shipcol{display:none} body.cust .h-trk,body.cust .c-trk,body[data-view="recent"] .shipcol{display:table-cell} body.tv .shipcol{display:none!important} body.tv .c-notes,body.tv .h-notes{display:none!important} body.tv .strip .tile,body.tv th.sortable{pointer-events:none;cursor:default} body[data-view="recent"]:not(.cust) .c-notes,body[data-view="recent"]:not(.cust) .h-notes,body[data-view="recent"]:not(.cust) .c-own,body[data-view="recent"]:not(.cust) th[data-sort="owner"]{display:none!important} body[data-view="recent"]:not(.cust) .c-ord{display:none!important}
+.shipcol{display:none} body.cust .h-trk,body.cust .c-trk,body[data-view="recent"] .shipcol{display:table-cell} body.tv .shipcol{display:none!important} body.tv .c-notes,body.tv .h-notes{display:none!important} body.tv .strip .tile,body.tv th.sortable{pointer-events:none;cursor:default} .tile.sni{display:none} body.tv:not(.cust) .tile.sni.on{display:flex} body[data-view="recent"]:not(.cust) .c-notes,body[data-view="recent"]:not(.cust) .h-notes,body[data-view="recent"]:not(.cust) .c-own,body[data-view="recent"]:not(.cust) th[data-sort="owner"]{display:none!important} body[data-view="recent"]:not(.cust) .c-ord{display:none!important}
 .navbar{margin-bottom:14px} body.cust #locFilterWrap,body.cust label:has(#locFilter){display:none!important} body.cust #allBar{display:none!important}
 body:not(.cust) .cust-only{display:none!important} body.cust .c-rep,body.cust .tile.paper{display:none!important} body:not([data-view="recent"]) .c-shd,body:not([data-view="recent"]) .h-shd{display:none!important} .c-shd{font-size:12px;line-height:1.45;white-space:nowrap} .c-trk{font-size:12px;line-height:1.45;white-space:nowrap} .c-trk a,.rel-t a{color:inherit;text-decoration:underline;text-underline-offset:2px}
 .feed-box input{font-family:ui-monospace,Menlo,monospace}
@@ -1295,6 +1295,7 @@ html:root[data-ui="new"][data-skin="studio"][data-theme="dark"] .gate .card .btn
   <button type="button" class="tile soon" data-jump="soon"><span class="lbl">Next 2 days</span><span class="big num" id="tSoonN">–</span><span class="sub num" id="tSoonD">&nbsp;</span></button>
   <button type="button" class="tile paper" data-jump="paper" title="Orders waiting on material (ON HOLD - NEED PAPER). Click to list them."><span class="lbl">On hold for paper</span><span class="big num" id="tPaperN">–</span><span class="sub num" id="tPaperD">&nbsp;</span></button>
   <button type="button" class="tile" data-jump="all"><span class="lbl">In production</span><span class="big num" id="tAllN">–</span><span class="sub num" id="tAllD">&nbsp;</span></button>
+  <div class="tile sni" id="tSniTile"><span class="lbl">Shipped, not invoiced</span><span class="big num" id="tSniN">–</span><span class="sub num" id="tSniD">&nbsp;</span></div>
   <button type="button" class="tile ready" data-jump="ready" title="Finished and waiting to go out. Click to open the Ready to ship view."><span class="lbl">Ready to ship</span><span class="big num" id="tReadyN">–</span><span class="sub num" id="tReadyD">&nbsp;</span></button>
   <button type="button" class="tile hold" data-jump="held" title="Entered but not released to production yet. Click to open the Held view."><span class="lbl">Order entry</span><span class="big num" id="tOeN">–</span><span class="sub num" id="tOeD">&nbsp;</span></button>
   <button type="button" class="tile hold" data-jump="held" title="On hold. Click to open the Held view."><span class="lbl">On hold</span><span class="big num" id="tHoldN">–</span><span class="sub num" id="tHoldD">&nbsp;</span></button>
@@ -1576,7 +1577,17 @@ html:root[data-ui="new"][data-skin="studio"][data-theme="dark"] .gate .card .btn
 
   // ---------- render ----------
   const PAPER_LOC = "ON HOLD - NEED PAPER";
+  // TV recap: dollars shipped and not invoiced yet. Asked for at most every ten minutes, and only while in TV mode.
+  let sni = null, sniAt = 0, sniBusy = false;
+  function paintSni() { const el = $("#tSniTile"); if (!el) return; const ok = !!sni && !cust; el.classList.toggle("on", ok); if (ok) { const n = +sni.n || 0; $("#tSniN").textContent = money0(+sni.total || 0); $("#tSniD").textContent = `${n} shipment${n === 1 ? "" : "s"}`; } }
+  async function loadSni() {
+    if (!session || cust || sniBusy || Date.now() - sniAt < 600000) return; sniBusy = true; let got = null;
+    try { const { data, error } = await sb.rpc("hotlist_shipped_not_invoiced"); got = !error && data && typeof data === "object" && data.total != null ? data : null; } catch (e) { got = null; }
+    if (got) sni = got; // a failed read keeps the last figure on screen and tries again in a minute
+    sniAt = got ? Date.now() : Date.now() - 540000; sniBusy = false; paintSni(); if (document.body.classList.contains("tv")) requestAnimationFrame(fitTV);
+  }
   function renderTotals() {
+    paintSni();
     // The four production tiles only ever count the floor; the fifth counts what's parked off it.
     const t = { late: [0, 0], today: [0, 0], soon: [0, 0], all: [0, 0] }; let hold = 0, oe = 0, heldAmt = 0, oeAmt = 0, ready = 0, readyAmt = 0;
     // Overdue and Due today also count finished orders that have not shipped. A customer's tiles count every open order they can see in the list.
@@ -2059,7 +2070,7 @@ html:root[data-ui="new"][data-skin="studio"][data-theme="dark"] .gate .card .btn
     document.querySelector(".bar.actions").hidden = true;
     for (const t of document.querySelectorAll(".tile[title]")) t.removeAttribute("title");
   }
-  function render() { renderTotals(); renderFresh(); renderHeader(); renderLocOptions(); renderRows(); syncTasks(); }
+  function render() { if (document.body.classList.contains("tv")) loadSni(); renderTotals(); renderFresh(); renderHeader(); renderLocOptions(); renderRows(); syncTasks(); }
 
   // ---------- interactions ----------
   const onDetail = (ev, fn) => { rowsEl.addEventListener(ev, fn); $("#modalBody").addEventListener(ev, fn); };
@@ -2356,7 +2367,7 @@ html:root[data-ui="new"][data-skin="studio"][data-theme="dark"] .gate .card .btn
     const se = document.scrollingElement || de, wrap = document.querySelector(".wrap"), g1 = $("#grid"), g2 = $("#grid2");
     // Fits = nothing scrolls, and the two job columns sit inside the board instead of spilling into the margin
     const fitsW = () => se.scrollWidth <= se.clientWidth + 2 && g1.getBoundingClientRect().width + (g2.hidden ? 0 : g2.getBoundingClientRect().width) <= wrap.getBoundingClientRect().width + 1.5;
-    const tilesOK = () => ![...document.querySelectorAll("#locStrip .sub, #locStrip .big, .strip .sub")].some(e => e.scrollWidth > e.clientWidth + 1); // stop growing the tiles before a dollar figure clips
+    const tilesOK = () => ![...document.querySelectorAll("#locStrip .sub, #locStrip .big, .strip .sub, .strip .tile.sni .big")].some(e => e.scrollWidth > e.clientWidth + 1); // stop growing the tiles before a dollar figure clips
     const fitsH = () => contentH() <= have && se.scrollHeight <= se.clientHeight + 2;
     const fitH = () => {
       for (let i = 0; i < 6; i++) { // converge: the zoomed layout re-wraps, so measure, adjust, repeat
