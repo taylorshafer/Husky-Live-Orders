@@ -1528,6 +1528,32 @@ html:root[data-ui="new"][data-skin="studio"][data-hk] body:not(.tv) *::after{tra
 .nx-sw[aria-checked="true"] i{left:16px}
 .nx-sw:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 @media print{html[data-hk] #hkApp{display:none!important}}
+html:root[data-ui="new"][data-skin="studio"][data-hk] body:not(.tv) .foot>span:not(.fresh){display:none}
+html:root[data-ui="new"][data-skin="studio"][data-hk] body:not(.tv) #viewAsWrap{display:none!important}
+html:root[data-ui="new"][data-skin="studio"][data-hk] body:not(.tv) .hint.nx-how{display:none}
+html:root[data-ui="new"][data-skin="studio"][data-hk] body:not(.tv) .nx-howd{font-size:13px;line-height:18px;color:var(--text-2)}
+html:root[data-ui="new"][data-skin="studio"][data-hk] body:not(.tv) .nx-howd summary{cursor:pointer;color:var(--link);width:max-content}
+html:root[data-ui="new"][data-skin="studio"][data-hk] body:not(.tv) .nx-howd p{margin:6px 0 0;max-width:72ch}
+html:root[data-ui="new"][data-skin="studio"][data-hk] body:not(.tv) .seg.nx-seg{position:relative;isolation:isolate}
+html:root[data-ui="new"][data-skin="studio"][data-hk] body:not(.tv) .seg.nx-seg>button{position:relative;z-index:1}
+html:root[data-ui="new"][data-skin="studio"][data-hk] body:not(.tv) .seg.nx-seg>button[aria-pressed="true"]{background:none}
+html:root[data-ui="new"][data-skin="studio"][data-hk] body:not(.tv) .seg>.nx-li{position:absolute;z-index:0;border-radius:9px;background:var(--segment-on);box-shadow:0 1px 2px rgba(0,0,0,.14);pointer-events:none}
+html:root[data-ui="new"][data-skin="studio"][data-hk] body:not(.tv) .seg>.nx-li.mr{transition:right .36s cubic-bezier(.25,.55,.25,1),left .36s cubic-bezier(.25,.55,.25,1) .24s}
+html:root[data-ui="new"][data-skin="studio"][data-hk] body:not(.tv) .seg>.nx-li.ml{transition:left .36s cubic-bezier(.25,.55,.25,1),right .36s cubic-bezier(.25,.55,.25,1) .24s}
+html:root[data-ui="new"][data-skin="studio"][data-hk] body:not(.tv) select.nx-lsn{position:absolute!important;width:1px!important;height:1px!important;min-width:0!important;padding:0!important;margin:-1px!important;border:0!important;opacity:0!important;pointer-events:none!important;clip-path:inset(50%)}
+html:root[data-ui="new"][data-skin="studio"][data-hk] body:not(.tv) .nx-ls{position:relative;display:inline-flex;align-items:center;min-width:120px;max-width:100%;min-height:36px;padding:0 40px 0 12px;border:1px solid var(--text-2);border-radius:12px;background:var(--surface-2);color:var(--text);font:inherit;font-size:15px;line-height:20px;text-align:left;cursor:pointer;vertical-align:middle}
+html:root[data-ui="new"][data-skin="studio"][data-hk] body:not(.tv) .nx-ls:hover{background-image:linear-gradient(var(--hover),var(--hover))}
+html:root[data-ui="new"][data-skin="studio"][data-hk] body:not(.tv) .nx-ls:focus-visible{outline:2px solid var(--focus);outline-offset:0}
+html:root[data-ui="new"][data-skin="studio"][data-hk] body:not(.tv) .nx-ls:disabled{opacity:.55;cursor:not-allowed}
+html:root[data-ui="new"][data-skin="studio"][data-hk] body:not(.tv) .nx-ls[hidden]{display:none}
+html:root[data-ui="new"][data-skin="studio"][data-hk] body:not(.tv) .nx-ls .pv{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html:root[data-ui="new"][data-skin="studio"][data-hk] body:not(.tv) .nx-ls svg{position:absolute;right:11px;top:50%;width:16px;height:16px;margin-top:-8px;fill:none;stroke:var(--text-2);stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;pointer-events:none;transition:transform .18s cubic-bezier(.25,.55,.25,1)}
+html:root[data-ui="new"][data-skin="studio"][data-hk] body:not(.tv) .nx-ls[aria-expanded="true"] svg{transform:rotate(180deg)}
+@media (prefers-reduced-motion:reduce){html[data-hk] .seg>.nx-li,html[data-hk] .nx-ls svg{transition:none!important}}
+@media print{html[data-hk] .nx-ls,html[data-hk] .nx-howd{display:none!important}}
+html:root[data-ui="new"][data-skin="studio"][data-hk] body:not(.tv) .seg.rep-tabs.nx-seg>button[aria-pressed="true"]{border-bottom-color:transparent}
+html:root[data-ui="new"][data-skin="studio"][data-hk] body:not(.tv) .seg.rep-tabs>.nx-li{border-radius:0;background:var(--link);box-shadow:none}
+html:root[data-ui="new"][data-skin="studio"][data-hk] body:not(.tv) #qDHint.nx-quiet{visibility:hidden}
 /* HK-END */
 </style>
 </head>
@@ -3080,7 +3106,121 @@ td .nx-cap{display:inline}
 .wb-notes{margin:0;padding-left:18px;color:var(--text-2);font-size:calc(13px*var(--text-scale));line-height:18px;display:flex;flex-direction:column;gap:4px}
 .wb-notes:empty{display:none}
 @container main (max-width:820px){.wb-body{grid-template-columns:1fr;overflow:auto;gap:24px}.wb-form,.wb-res{overflow:visible;padding-bottom:8px}}
-@media (prefers-reduced-motion:reduce){.wb-rh .spin,.wb-wait .spin{animation:none}}</style></template><!-- HKTPL-END -->
+@media (prefers-reduced-motion:reduce){.wb-rh .spin,.wb-wait .spin{animation:none}}
+.hk .menu.nx-top{position:fixed;inset:auto;margin:0;border:0;pointer-events:auto}
+.nx-th .ic:last-child{display:none}
+.nxw[data-theme="dark"] .nx-th .ic:first-child{display:none}
+.nxw[data-theme="dark"] .nx-th .ic:last-child{display:block}
+.hk{--nx-band:color-mix(in srgb,var(--text) 7%,var(--mainbg));--nx-group:color-mix(in srgb,var(--link) 8%,var(--mainbg))}
+.hk .tb .th{background:var(--nx-band);color:var(--text);font-weight:600;border-bottom-color:var(--line-strong)}
+.hk .tb .jb,.hk .or-num{font-weight:600}
+.nx-acct-foot{flex:none;display:flex;justify-content:flex-start;padding:16px 24px;border-top:1px solid var(--line);background:var(--surface)}
+.nx-acct-foot .btn{gap:8px}
+.hk.nx-bare>.side{display:none}
+.nx-foot{margin-top:auto}
+#allo[hidden],#mq[hidden]{display:none}
+.al-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:var(--block-gap) var(--page-margin) 0;flex:none}
+.al-tile{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;row-gap:6px;column-gap:8px;padding:14px 18px 14px;border:1px solid var(--line-strong);border-radius:var(--radius-rail);background:var(--surface);color:var(--text);text-align:left;font:inherit;cursor:pointer;transition:background .2s var(--ease),border-color .2s var(--ease),transform .14s var(--ease)}
+.al-tile:hover{background:linear-gradient(var(--hover),var(--hover)),var(--surface)}
+.al-tile:active{transform:scale(.985)}
+.al-tile:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.al-tile .l{grid-column:1/-1;color:var(--text-2);font-size:calc(14px*var(--text-scale));line-height:20px}
+.al-tile .c{font-size:calc(28px*var(--text-scale));line-height:32px;font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.al-tile .a{color:var(--text-2);font-size:calc(14px*var(--text-scale));line-height:24px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.al-tile.late .c{color:var(--late)}
+.al-tile.today .c{color:var(--today)}
+.al-tile>.ic{position:absolute;top:14px;right:16px;color:var(--link);opacity:0;transform:scale(.6);transition:opacity .2s var(--ease),transform .3s var(--ease)}
+.al-tile[aria-pressed="true"]{border-color:var(--link);background:var(--selected);box-shadow:inset 0 0 0 1px var(--link)}
+.al-tile[aria-pressed="true"]>.ic{opacity:1;transform:none}
+.al-row{display:flex;gap:12px;align-items:center;margin:var(--block-gap) var(--page-margin) 0;flex:none}
+.al-row .seg{flex:1;min-width:0}
+.al-n{margin-left:8px;color:var(--text-2);font-size:calc(13px*var(--text-scale));font-weight:400;font-variant-numeric:tabular-nums}
+.hk .btn.al-view{flex:none;gap:8px;min-width:132px;justify-content:center;color:var(--link);border:1px solid var(--link);background:var(--selected)}
+.hk .btn.al-view[aria-expanded="true"]{box-shadow:inset 0 0 0 1px var(--link)}
+.hk .tbar.al-bar{display:flex;gap:8px}
+.al-bar .srch{flex:1 1 320px}
+.al-bar .sel{flex:0 0 200px}
+.al-bar .sel .fl{display:none}
+.hk .rows.al-rows{position:relative;z-index:0}
+.hk .tb.al-tb{table-layout:auto}
+.al-tb .w-job{width:132px}
+.al-tb .td .jb{border:0;background:none;padding:0;font:inherit;font-weight:600;color:var(--text);cursor:pointer}
+.al-tb .td.n b{font-weight:600}
+.al-tb .al-g .td{position:sticky;top:var(--table-header-height);z-index:1;height:44px;padding-top:0;padding-bottom:0;background:var(--nx-group);border-bottom-color:var(--line-strong);cursor:default}
+.al-tb .tbd .al-g:hover .td{background:var(--nx-group)}
+.al-gr{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.al-gb{display:inline-flex;align-items:center;gap:10px;min-height:36px;border:0;background:none;padding:0;font:inherit;color:var(--text);cursor:pointer}
+.al-gb b{font-weight:600;font-size:calc(15px*var(--text-scale))}
+.al-gb span,.al-ga{color:var(--text-2);font-size:calc(14px*var(--text-scale));font-variant-numeric:tabular-nums}
+.al-gb .nx-chev{transform:none}
+.al-gb[aria-expanded="false"] .nx-chev{transform:rotate(-90deg)}
+.al-k .al-tb .td{height:33px;padding-top:6px;padding-bottom:6px}
+.al-k .al-tb .al-g .td{height:36px;padding-top:0;padding-bottom:0}
+@media (pointer:coarse){.al-k .al-tb .td{height:44px;padding-top:11px;padding-bottom:11px}}
+.hk .tot.al-tot{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px}
+.al-tot .sumv{justify-self:end}
+.al-asof{color:var(--text-2);font-size:calc(13px*var(--text-scale));white-space:nowrap}
+.al-pop{position:absolute;z-index:9;width:min(400px,calc(100% - 16px));display:flex;flex-direction:column;border-radius:var(--radius-dialog);background:var(--float);color:var(--text);box-shadow:var(--shadow-float);overflow:auto;animation:hk-pop .18s var(--ease)}
+.al-ph{display:flex;align-items:center;justify-content:space-between;padding:16px 12px 4px 20px}
+.al-ph h2{margin:0;font-size:calc(17px*var(--text-scale));line-height:24px;font-weight:600;letter-spacing:-.01em}
+.al-pb{display:flex;flex-direction:column;gap:18px;padding:8px 20px 16px}
+.al-ps{display:flex;flex-direction:column;gap:8px}
+.al-pl{font-size:calc(14px*var(--text-scale));line-height:20px;font-weight:600}
+.al-cols{display:grid;grid-template-columns:1fr 1fr;gap:2px 12px}
+.al-ck{display:flex;align-items:center;gap:12px;min-height:36px;font-size:calc(15px*var(--text-scale));cursor:pointer}
+.al-ck input{width:18px;height:18px;margin:0;accent-color:var(--fill);cursor:pointer}
+.al-ck.off{color:var(--text-2);cursor:default}
+.al-ck i{font-style:normal;font-size:calc(12px*var(--text-scale));color:var(--text-2)}
+.al-pf{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 20px;padding:12px 0 16px;border-top:1px solid var(--line);color:var(--text-2);font-size:calc(13px*var(--text-scale))}
+@container main (max-width:760px){.al-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.al-row{flex-wrap:wrap}.al-tabs button .al-n{display:none}}
+.mq-tabs{margin:var(--block-gap) var(--page-margin) 0;overflow-x:auto;scrollbar-width:none;flex:none;gap:28px}
+.mq-tabs::-webkit-scrollbar{display:none}
+.mq-tabs button{flex:none;min-height:48px;padding:10px 0 14px;font-size:calc(17px*var(--text-scale));white-space:nowrap}
+.mq-tabs button[aria-selected="true"]{font-weight:600}
+.mq-sum{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:16px var(--page-margin) 0;color:var(--text-2);font-size:calc(17px*var(--text-scale));line-height:24px;flex:none}
+.mq-sum b{color:var(--text);font-weight:600;font-variant-numeric:tabular-nums}
+.mq-sum b.late,.mq-card b.late{color:var(--late)}
+.mq-sum b.today,.mq-card b.today{color:var(--today)}
+.mq-dot{width:4px;height:4px;border-radius:50%;background:var(--line-strong);align-self:center;margin:0 4px}
+.mq-rows{padding:0 var(--page-margin) 24px}
+.mq-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(232px,1fr));gap:12px;padding-top:4px}
+.mq-card{display:grid;grid-template-columns:1fr auto;gap:6px 12px;align-items:start;min-height:132px;padding:16px 18px;border:1px solid var(--line-strong);border-radius:var(--radius-rail);background:var(--surface);color:var(--text);text-align:left;font:inherit;cursor:pointer;transition:background .2s var(--ease),transform .14s var(--ease)}
+.mq-card:hover{background:linear-gradient(var(--hover),var(--hover)),var(--surface)}
+.mq-card:active{transform:scale(.985)}
+.mq-cn{font-size:calc(18px*var(--text-scale));line-height:24px;font-weight:600}
+.mq-cc{grid-row:span 2;font-size:calc(40px*var(--text-scale));line-height:44px;font-weight:600;letter-spacing:-.02em;text-align:right;font-variant-numeric:tabular-nums}
+.mq-cc small{display:block;font-size:calc(13px*var(--text-scale));line-height:16px;font-weight:400;letter-spacing:0;color:var(--text-2)}
+.mq-cs{display:flex;flex-direction:column;gap:2px;font-size:calc(15px*var(--text-scale));line-height:20px;color:var(--text-2)}
+.mq-cs b{font-weight:500}
+.mq-cx{grid-column:1/-1;align-self:end;color:var(--text-2);font-size:calc(13px*var(--text-scale));line-height:18px}
+.mq-list{list-style:none;margin:0;padding:4px 0 0;display:flex;flex-direction:column;gap:8px}
+.mq-row{display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;gap:8px 16px;width:100%;min-height:80px;padding:12px 20px 12px 12px;border:1px solid var(--line-strong);border-radius:var(--radius-rail);background:var(--surface);color:var(--text);text-align:left;font:inherit;cursor:pointer;transition:background .2s var(--ease),transform .14s var(--ease)}
+.mq-row:hover{background:linear-gradient(var(--hover),var(--hover)),var(--surface)}
+.mq-row:active{transform:scale(.99)}
+.mq-row.next{border-color:var(--link);box-shadow:inset 0 0 0 1px var(--link);background:var(--selected)}
+.mq-n{justify-self:center;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--surface-2);color:var(--text-2);font-size:calc(15px*var(--text-scale));font-weight:600;font-variant-numeric:tabular-nums}
+.mq-row.next .mq-n{background:var(--fill);color:var(--on-fill)}
+.mq-m{display:flex;flex-direction:column;gap:2px;min-width:0}
+.mq-j{display:flex;align-items:center;gap:10px;font-size:calc(20px*var(--text-scale));line-height:26px;font-weight:600;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.mq-j i{font-style:normal;padding:2px 8px;border-radius:8px;background:var(--fill);color:var(--on-fill);font-size:calc(12px*var(--text-scale));line-height:16px;font-weight:600;letter-spacing:.02em}
+.mq-j .ic{color:var(--text-2)}
+.mq-c{font-size:calc(17px*var(--text-scale));line-height:22px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mq-i{color:var(--text-2);font-size:calc(14px*var(--text-scale));line-height:20px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mq-due{display:flex;flex-direction:column;align-items:flex-end;gap:2px;white-space:nowrap}
+.mq-due b{font-size:calc(18px*var(--text-scale));line-height:24px;font-weight:600}
+.mq-due .urg{margin:0;font-size:calc(15px*var(--text-scale))}
+@media (prefers-reduced-motion:reduce){.al-tile,.al-tile>.ic,.mq-card,.mq-row{transition:none}.al-pop{animation:none}}
+.or-li h3{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.or-li h3 .cap{font-weight:400}
+.or-lines{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:var(--radius-control);overflow:hidden}
+.or-line{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:10px;align-items:start;padding:10px 12px;background:var(--surface)}
+.or-line+.or-line{border-top:1px solid var(--line)}
+.or-line .ln{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--surface-2);color:var(--text-2);font-size:calc(12px*var(--text-scale));font-weight:600;font-variant-numeric:tabular-nums}
+.or-line .lmain{display:flex;flex-direction:column;gap:2px;min-width:0}
+.or-line .lmain b{font-weight:600;font-size:calc(15px*var(--text-scale));line-height:20px}
+.or-line .lmain span,.or-line .lq span{color:var(--text-2);font-size:calc(13px*var(--text-scale));line-height:18px}
+.or-line .lq{display:flex;flex-direction:column;align-items:flex-end;gap:2px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.or-line .lq b{font-weight:600;font-size:calc(15px*var(--text-scale));line-height:20px}</style></template><!-- HKTPL-END -->
 <div class="gate" id="gate" hidden>
   <form class="card" id="loginForm">
     <svg class="logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2400 861" role="img" aria-label="Husky Labels"><g transform="translate(0.000000,861.000000) scale(0.100000,-0.100000)"><path class="lg-dark" d="M3753 8576 c-74 -59 -106 -106 -155 -231 -20 -50 -24 -62 -53 -165 -85 -299 -178 -1536 -110 -1469 2 3 12 57 20 120 25 177 30 212 63 399 92 522 172 869 226 969 19 36 60 39 96 6 9 -8 21 -15 26 -15 31 -1 230 -223 318 -354 112 -168 245 -418 291 -546 102 -287 136 -433 156 -666 44 -526 -185 -766 -461 -482 -133 137 -345 580 -410 856 -19 82 -33 59 -52 -84 -21 -164 -22 -278 -3 -389 19 -107 15 -114 -57 -93 -93 27 -256 58 -498 94 -166 25 -557 25 -653 0 -105 -28 -123 -25 -197 25 -36 25 -72 48 -80 52 -8 4 -28 16 -45 27 -16 11 -37 23 -45 27 -8 4 -42 25 -75 48 -34 23 -67 44 -75 48 -8 4 -28 16 -45 27 -16 11 -39 24 -50 30 -11 6 -32 18 -47 28 -14 9 -70 44 -123 77 -53 33 -108 68 -123 77 -15 10 -36 22 -47 28 -11 6 -32 18 -47 28 -15 9 -59 37 -98 62 -39 25 -83 53 -98 62 -15 10 -36 22 -47 28 -11 6 -33 19 -50 30 -16 11 -39 24 -50 30 -11 6 -32 18 -47 28 -39 25 -160 101 -183 115 -11 7 -39 24 -63 40 -24 15 -49 27 -56 27 -8 0 -19 7 -26 15 -7 8 -20 15 -29 15 -9 0 -25 7 -35 15 -37 28 -111 19 -140 -16 -37 -44 -41 -66 -41 -234 0 -222 25 -261 36 -57 13 243 40 258 207 115 459 -392 872 -956 876 -1196 2 -108 -97 -132 -234 -56 -8 4 -33 18 -55 30 -51 27 -105 69 -180 138 -81 76 -82 54 -4 -95 66 -128 142 -238 192 -280 50 -42 51 -48 7 -102 -41 -53 -104 -154 -131 -212 -33 -69 -70 -163 -78 -199 -5 -20 -23 -90 -40 -156 -44 -171 -51 -226 -24 -202 12 10 31 48 43 85 64 192 207 414 255 396 18 -7 65 -97 65 -125 0 -8 6 -35 14 -60 7 -24 22 -80 31 -124 10 -44 29 -123 43 -175 13 -52 28 -112 32 -133 18 -90 51 -70 61 36 5 39 13 106 18 147 6 41 11 109 11 150 1 356 180 791 361 878 201 97 264 -137 120 -443 -92 -194 -152 -323 -193 -415 -10 -25 -24 -53 -29 -62 -10 -19 -26 -62 -66 -178 -28 -80 -44 -243 -26 -261 10 -10 43 -2 43 11 0 4 25 45 56 91 31 46 60 93 65 104 5 11 19 36 30 55 12 19 44 73 72 120 214 358 403 495 682 494 167 0 264 -32 390 -127 133 -102 286 -322 345 -497 80 -236 259 -439 485 -549 39 -19 78 -38 87 -42 20 -10 102 -37 193 -64 33 -9 71 -22 85 -27 14 -6 39 -14 55 -18 49 -13 99 -32 203 -76 87 -37 108 -47 122 -55 8 -5 22 -12 30 -15 31 -13 97 -47 155 -79 33 -19 67 -37 75 -42 19 -9 194 -125 200 -133 3 -3 35 -29 71 -58 117 -91 224 -219 271 -322 44 -96 50 -120 55 -207 6 -89 5 -93 -14 -93 -11 0 -26 7 -33 15 -7 8 -18 15 -25 15 -8 0 -26 6 -42 14 -160 80 -372 136 -515 136 -96 0 -96 -1 -9 -100 95 -107 211 -293 211 -337 0 -16 -32 -17 -48 -1 -11 11 -68 35 -107 44 -11 3 -42 11 -70 19 -70 20 -209 45 -250 45 -42 0 -44 -10 -6 -58 47 -61 93 -173 78 -188 -3 -4 -63 3 -131 15 -338 57 -651 2 -901 -159 -16 -11 -43 -26 -60 -33 -16 -8 -54 -31 -84 -51 -29 -20 -55 -36 -57 -36 -15 0 -64 -47 -64 -61 0 -22 20 -29 83 -29 121 0 267 -23 267 -42 0 -10 -5 -18 -11 -18 -21 0 -408 -275 -444 -315 -5 -6 -30 -27 -55 -45 -381 -288 -977 -917 -1287 -1360 -136 -194 -333 -506 -333 -526 0 -2 -11 -22 -25 -44 -42 -66 -33 -100 14 -56 15 14 69 58 122 98 53 40 156 120 229 178 161 127 263 207 435 341 72 55 184 143 250 195 66 52 165 129 220 171 55 43 114 90 130 105 17 15 38 31 48 34 9 3 17 10 17 15 0 5 4 9 9 9 5 0 56 31 113 69 57 38 126 81 153 96 28 14 64 35 80 46 17 10 37 21 45 25 8 3 22 9 30 14 55 31 359 177 448 215 18 8 47 21 65 28 17 8 52 22 77 32 25 9 60 23 78 31 18 8 40 14 50 14 9 0 26 7 36 15 11 8 30 15 43 15 12 0 37 6 55 14 47 20 103 40 178 64 141 46 245 84 255 93 5 5 18 9 30 9 11 0 29 7 39 15 11 8 28 15 37 15 10 0 32 7 51 16 75 38 90 44 103 44 7 0 26 6 42 14 15 8 44 21 63 29 19 8 52 22 72 31 21 9 52 23 70 31 68 28 174 77 188 86 8 5 22 12 30 15 18 7 268 131 290 144 8 5 22 11 30 15 8 3 42 21 75 40 33 19 69 39 80 45 11 6 34 19 50 30 17 11 39 24 50 30 11 6 34 19 50 30 17 11 39 24 50 30 124 64 372 265 404 326 11 23 -6 253 -29 379 -73 407 -150 654 -298 955 -106 217 -223 392 -390 586 -222 258 -343 420 -474 634 -100 165 -256 497 -318 680 -5 14 -18 50 -30 80 -12 30 -32 87 -45 125 -168 493 -197 570 -280 750 -13 28 -35 79 -50 115 -38 94 -280 580 -331 667 -24 40 -44 75 -44 77 0 23 -196 328 -289 450 -136 178 -238 221 -338 142z M7780 6570 c-162 -28 -317 -198 -349 -381 -17 -103 -16 -3883 2 -3897 9 -8 144 -11 443 -9 l429 2 3 939 c1 676 5 943 13 953 10 11 161 13 883 11 l871 -3 3 -939 c1 -681 5 -943 13 -953 15 -17 845 -19 866 -1 11 8 13 402 13 2144 l0 2134 -22 5 c-13 3 -212 4 -443 3 l-420 -3 -3 -798 -2 -797 -883 2 -882 3 -5 795 -5 795 -240 1 c-132 1 -260 -2 -285 -6z M17752 5678 c-17 -17 -17 -3439 0 -3456 13 -13 880 -18 912 -6 14 6 16 79 16 733 0 457 4 739 10 762 13 46 50 84 109 110 110 48 291 -95 420 -334 39 -73 92 -171 132 -244 73 -134 89 -162 124 -228 21 -38 55 -103 77 -144 22 -41 52 -98 69 -128 87 -159 229 -421 266 -495 7 -14 20 -29 29 -32 24 -9 983 -6 988 3 3 5 -22 51 -57 104 -34 53 -93 146 -132 207 -38 61 -96 152 -129 203 -59 93 -93 146 -177 279 -26 40 -73 114 -105 165 -33 51 -90 142 -129 203 -38 61 -97 153 -130 205 -33 52 -78 123 -99 158 -22 34 -66 103 -97 152 -32 50 -79 124 -105 165 -47 74 -95 149 -170 265 -61 94 -61 90 -3 159 29 34 57 66 63 71 6 6 54 60 105 120 52 61 99 115 105 120 6 6 168 190 360 410 192 220 362 412 378 427 58 51 51 52 -398 44 -539 -9 -569 -17 -737 -201 -51 -55 -119 -129 -152 -165 -34 -36 -151 -164 -260 -285 -110 -120 -211 -231 -224 -245 -13 -14 -55 -61 -94 -105 -70 -80 -94 -101 -103 -92 -3 3 -5 245 -4 539 0 295 -2 543 -6 552 -8 21 -831 25 -852 4z M15580 5650 c-250 -40 -422 -103 -610 -224 -414 -267 -542 -925 -255 -1316 75 -102 262 -257 355 -295 8 -4 22 -11 30 -16 8 -5 22 -12 30 -15 8 -3 29 -11 45 -18 31 -14 84 -34 145 -55 59 -21 87 -29 260 -70 25 -5 83 -17 130 -26 349 -65 542 -125 712 -221 73 -42 128 -126 128 -198 0 -203 -183 -307 -537 -306 -420 1 -643 139 -683 422 -5 34 -15 65 -22 69 -7 5 -196 8 -420 8 -470 0 -434 9 -424 -102 29 -304 111 -503 275 -668 85 -84 171 -159 185 -159 4 0 22 -11 39 -24 36 -26 177 -96 195 -96 6 0 26 -6 44 -14 353 -148 1173 -131 1548 32 19 9 51 22 70 30 19 8 42 19 50 23 8 5 24 13 35 18 436 202 646 835 429 1297 -40 85 -127 198 -193 247 -83 64 -150 107 -165 107 -8 0 -19 7 -26 15 -7 8 -18 15 -25 15 -8 0 -28 8 -47 17 -65 32 -72 36 -97 43 -14 5 -51 18 -81 30 -30 12 -71 26 -90 30 -19 5 -60 16 -90 26 -107 32 -156 45 -215 59 -201 46 -255 57 -300 64 -68 11 -143 30 -183 47 -18 8 -41 14 -52 14 -10 0 -31 6 -47 14 -15 8 -59 29 -98 47 -152 71 -209 142 -209 260 -1 173 146 249 480 249 303 -1 433 -55 514 -217 32 -66 94 -143 114 -143 5 0 17 -6 25 -13 56 -45 112 -52 441 -52 l315 0 3 37 c3 40 -32 228 -48 259 -6 10 -10 25 -10 34 0 32 -92 205 -149 282 -86 116 -242 250 -344 293 -12 6 -29 14 -37 19 -14 8 -29 15 -123 55 -21 9 -44 16 -52 16 -8 0 -29 6 -47 14 -31 13 -93 28 -243 57 -107 21 -542 21 -675 -1z M20854 5629 c-3 -6 1 -27 9 -47 8 -21 23 -66 32 -102 9 -36 23 -83 30 -105 7 -22 27 -92 45 -155 43 -154 88 -295 150 -470 77 -220 139 -397 165 -475 14 -38 41 -115 60 -170 20 -55 53 -152 75 -215 22 -63 56 -160 75 -215 20 -55 53 -152 75 -215 22 -63 63 -180 91 -260 28 -80 61 -176 75 -215 13 -38 40 -115 59 -170 20 -55 54 -154 77 -220 23 -66 50 -145 60 -175 110 -314 74 -545 -100 -648 -106 -62 -209 -82 -428 -82 -126 0 -164 -3 -173 -14 -18 -21 -11 -660 7 -678 22 -22 601 -17 717 6 290 59 434 158 582 401 16 27 60 117 85 174 24 57 34 85 105 291 31 91 65 190 76 220 10 30 23 69 27 85 5 17 52 156 105 310 53 154 100 294 105 310 5 17 52 156 105 310 52 154 107 314 120 355 13 41 68 201 120 355 53 154 100 294 105 310 8 30 25 78 41 123 5 13 54 157 109 320 280 832 339 1005 349 1015 42 42 15 46 -311 47 -368 1 -466 -18 -553 -105 -77 -76 -73 -65 -260 -720 -21 -71 -51 -175 -67 -230 -16 -55 -35 -122 -43 -150 -8 -27 -27 -95 -43 -150 -16 -55 -44 -152 -62 -215 -18 -63 -52 -180 -75 -260 -53 -183 -101 -351 -117 -414 -13 -48 -34 -71 -42 -44 -2 7 -12 42 -21 78 -22 80 -41 151 -59 210 -8 25 -22 74 -31 110 -10 36 -23 83 -30 105 -7 22 -21 69 -30 105 -9 36 -23 83 -30 105 -7 22 -20 69 -30 105 -9 36 -23 83 -30 105 -7 22 -27 92 -45 155 -18 63 -45 158 -60 210 -15 52 -42 147 -60 210 -18 63 -45 158 -60 210 -15 52 -35 124 -45 160 -36 130 -129 395 -145 416 -16 18 -874 22 -886 3z M11392 5621 c-19 -12 -17 -2142 3 -2301 54 -440 228 -738 505 -863 8 -4 29 -16 45 -27 17 -11 37 -23 45 -26 22 -9 83 -36 102 -45 19 -10 71 -29 158 -58 259 -87 679 -101 955 -30 252 64 465 154 600 253 198 145 317 402 366 785 24 196 30 2289 6 2309 -35 29 -552 9 -604 -24 -12 -8 -28 -14 -35 -14 -41 0 -130 -107 -162 -195 -7 -20 -12 -359 -16 -1060 -6 -1137 -1 -1039 -65 -1190 -18 -42 -136 -165 -158 -165 -7 0 -18 -5 -25 -12 -86 -86 -568 -86 -654 0 -7 7 -18 12 -25 12 -24 0 -130 117 -157 173 -63 133 -60 71 -66 1332 l-5 1150 -400 2 c-220 1 -406 -1 -413 -6z M2491 4775 c-29 -7 -58 -18 -64 -24 -6 -6 -19 -11 -28 -11 -41 0 -170 -188 -155 -226 3 -8 15 -14 27 -14 12 0 44 -23 78 -57 76 -78 135 -98 282 -98 83 1 112 5 132 18 15 9 31 17 37 17 25 0 128 92 170 151 25 35 73 93 108 128 72 75 74 81 26 81 -19 0 -81 7 -137 14 -278 40 -379 44 -476 21z m178 -51 c66 -26 120 -120 106 -183 -42 -191 -320 -162 -320 34 0 116 109 191 214 149z M2521 4645 c-42 -49 -41 -84 4 -130 41 -41 97 -48 135 -17 l22 18 -25 17 c-48 31 -52 54 -17 87 45 42 35 60 -34 60 -49 0 -57 -3 -85 -35z M1112 4720 l-34 -21 18 -27 c14 -21 17 -44 15 -104 -3 -94 17 -147 78 -206 23 -22 41 -45 41 -52 0 -44 -470 -500 -515 -500 -4 0 -24 -13 -45 -30 -21 -16 -40 -30 -43 -30 -3 0 -34 -19 -69 -43 -35 -24 -70 -46 -78 -50 -8 -4 -28 -16 -45 -26 -16 -11 -52 -32 -80 -47 -27 -15 -77 -42 -110 -61 -33 -18 -71 -37 -84 -43 -40 -18 -10 -38 32 -21 17 7 46 16 62 20 17 4 39 12 50 18 11 5 35 17 53 26 19 9 40 17 47 17 7 0 26 6 42 14 15 8 46 22 68 32 22 9 47 21 55 26 8 4 22 11 30 14 35 15 157 77 185 95 17 10 37 22 45 26 296 141 698 647 650 818 -38 135 -253 225 -368 155z m244 -65 c122 -51 120 -206 -2 -259 -51 -22 -111 -2 -157 53 -86 102 35 258 159 206z M1261 4594 c-66 -55 -25 -154 65 -154 57 0 70 23 31 54 -34 27 -34 41 -2 62 30 20 32 40 6 54 -33 17 -68 11 -100 -16z M235 3425 c-143 -29 -189 -55 -205 -117 -6 -21 -15 -38 -20 -38 -16 0 -12 -174 4 -207 8 -15 22 -48 32 -73 43 -109 168 -249 269 -302 61 -31 74 -70 56 -160 -16 -74 -39 -95 -83 -78 -69 28 -187 140 -225 213 -28 55 -63 73 -63 32 0 -14 4 -25 10 -25 5 0 14 -19 21 -42 62 -232 337 -355 527 -237 17 11 26 10 49 -1 215 -105 782 -119 1127 -29 149 39 205 58 329 113 17 8 39 17 47 20 8 4 42 21 75 39 33 19 84 47 113 63 215 118 444 289 413 309 -6 3 -38 -9 -73 -26 -106 -53 -119 -59 -133 -59 -7 0 -26 -6 -42 -14 -50 -24 -97 -44 -118 -49 -11 -3 -45 -15 -75 -27 -30 -12 -68 -25 -85 -30 -16 -4 -41 -12 -55 -17 -63 -26 -245 -76 -420 -117 -360 -83 -734 -71 -990 32 -14 6 -32 13 -40 16 -8 4 -28 15 -45 26 -16 11 -39 24 -50 29 -36 16 -135 130 -135 155 0 23 40 106 85 176 31 47 203 240 215 240 6 0 10 9 10 19 0 19 -15 29 -144 100 -122 69 -257 92 -381 66z M2585 2318 c-33 -5 -107 -15 -165 -24 -127 -18 -193 -33 -393 -88 -28 -8 -61 -17 -72 -19 -11 -3 -54 -14 -95 -25 -84 -23 -231 -53 -360 -74 -245 -38 -661 0 -822 76 -63 30 -68 31 -68 14 1 -23 205 -145 287 -171 10 -3 45 -15 78 -27 152 -54 325 -86 526 -96 87 -4 147 -11 151 -18 13 -19 9 -85 -8 -124 -96 -224 -163 -599 -164 -912 0 -212 38 -590 60 -590 12 0 20 27 20 68 0 34 6 80 46 337 62 405 128 684 218 930 62 170 180 318 363 454 121 90 230 161 249 161 7 0 16 5 19 10 7 12 119 65 173 83 35 11 60 49 30 46 -7 -1 -40 -6 -73 -11z"/><path class="lg-grey" d="M19830 2010 c-30 -4 -80 -15 -111 -23 -51 -14 -74 -23 -119 -49 -8 -4 -24 -12 -35 -17 -35 -15 -121 -104 -151 -156 -152 -263 -81 -581 156 -703 25 -12 52 -26 60 -31 45 -24 64 -32 122 -51 80 -26 146 -45 228 -65 118 -30 265 -73 313 -93 145 -60 162 -253 28 -339 -108 -69 -417 -80 -492 -16 -8 7 -20 13 -26 13 -37 0 -109 105 -127 185 l-11 50 -171 3 c-205 3 -197 7 -179 -103 20 -119 56 -205 117 -280 36 -43 141 -125 161 -125 8 0 20 -7 27 -15 7 -8 22 -15 34 -15 12 0 26 -4 32 -10 47 -47 447 -67 619 -30 94 20 173 45 190 61 5 5 15 9 23 9 7 0 39 20 71 44 276 213 264 686 -21 826 -63 31 -273 99 -413 134 -190 47 -282 74 -305 91 -8 6 -28 17 -44 25 -162 81 -147 301 25 365 75 28 271 27 341 -1 61 -25 128 -81 168 -141 58 -86 95 -101 246 -102 129 -1 127 -2 114 86 -27 192 -116 323 -281 410 -34 18 -69 33 -78 33 -9 0 -36 8 -61 16 -52 19 -356 28 -450 14z M7505 1982 c-39 -13 -74 -44 -99 -87 l-26 -43 0 -847 c0 -465 2 -850 5 -856 11 -16 1250 -12 1264 5 8 9 11 63 9 167 l-3 154 -450 5 -450 5 -5 750 -5 750 -110 2 c-60 1 -119 -2 -130 -5z M10303 1983 c-31 -6 -91 -68 -102 -106 -5 -17 -30 -90 -56 -162 -26 -71 -61 -168 -77 -215 -17 -47 -37 -101 -44 -120 -7 -19 -36 -100 -64 -180 -28 -80 -58 -163 -66 -185 -8 -22 -26 -71 -39 -110 -13 -38 -33 -95 -45 -125 -12 -30 -32 -86 -45 -125 -13 -38 -38 -107 -54 -153 -17 -46 -37 -102 -45 -125 -9 -23 -29 -80 -46 -126 -17 -47 -28 -91 -26 -98 7 -18 369 -19 384 0 10 12 93 254 105 307 15 64 -2 61 381 61 380 -1 366 2 386 -63 33 -107 93 -285 102 -300 8 -16 28 -18 194 -18 200 0 211 3 185 53 -6 12 -15 36 -20 52 -5 17 -19 55 -31 85 -12 30 -32 87 -45 125 -13 39 -33 95 -45 125 -12 30 -32 87 -45 125 -13 39 -33 95 -45 125 -12 30 -27 73 -35 95 -7 22 -32 92 -55 155 -23 63 -48 133 -56 155 -7 22 -27 78 -45 125 -17 47 -37 103 -45 125 -7 22 -21 60 -30 85 -28 76 -84 231 -110 309 -41 122 -19 111 -222 110 -97 -1 -187 -4 -199 -6z m176 -405 c5 -13 33 -97 61 -188 29 -91 79 -246 112 -344 32 -99 58 -186 56 -194 -3 -15 -463 -22 -486 -8 -6 4 -1 33 13 73 13 38 44 136 71 218 26 83 67 210 91 284 23 74 43 142 43 151 0 35 26 40 39 8z M12426 1980 c-40 -12 -84 -57 -107 -107 -18 -41 -19 -71 -17 -885 l3 -843 500 1 c479 1 503 1 575 22 100 28 148 46 162 60 7 7 16 12 21 12 22 0 128 95 160 143 121 183 125 463 8 616 -30 39 -123 111 -145 111 -16 0 -46 26 -46 40 0 5 16 16 35 25 111 53 169 172 169 350 0 242 -80 351 -319 440 -56 21 -938 34 -999 15z m826 -324 c88 -33 126 -101 116 -206 -9 -95 -70 -149 -192 -170 -86 -15 -479 -13 -494 2 -17 17 -17 384 1 392 33 15 522 -1 569 -18z m20 -713 c111 -44 141 -92 142 -225 1 -113 -24 -163 -104 -208 l-45 -25 -295 0 -295 0 -3 225 c-1 123 0 230 2 237 9 22 542 18 598 -4z M14888 1983 c-37 -6 -89 -63 -105 -114 -10 -35 -13 -223 -13 -881 l0 -838 23 -5 c12 -3 312 -4 667 -3 l645 3 0 165 0 165 -480 5 -480 5 0 235 0 235 295 5 c246 4 301 8 330 22 69 32 99 91 100 195 0 102 36 93 -366 93 l-354 0 -5 23 c-3 12 -4 103 -3 202 l3 180 483 3 483 2 -3 153 -3 152 -595 1 c-327 1 -607 -1 -622 -3z M17193 1983 c-29 -6 -86 -63 -106 -106 -16 -32 -17 -108 -15 -884 l3 -848 615 -3 c338 -1 625 0 638 3 22 5 22 6 20 168 l-3 162 -450 5 -450 5 -5 750 -5 750 -110 1 c-60 1 -120 0 -132 -3z"/></g></svg>
@@ -5843,7 +5983,7 @@ td .nx-cap{display:inline}
   // system's stylesheet unchanged, so none of the page's older styles can reach it and none of its styles reach the page.
   // Presentation only: every number, list, filter result and action comes from the page's existing code above.
   var nxHost = null, nxRoot = null, nxF = { cell: "", station: "", rep: "", ful: "" }, nxDD = {}, nxCur = null, nxMenu = null, nxSideSig = "", nxSideShape = "", nxObs = null, nxPV = "", nxPVs = ""; // nxPV: a preview-only screen that is showing ("oreg"), or none
-  const NX_IC = {"fold": "<path d=\"M6 4h12a4 4 0 0 1 4 4v8a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8a4 4 0 0 1 4-4ZM9 4v16\"></path>", "hot": "<path d=\"M10 2C10.7 7.6 4 10 4 14.6a8 7.4 0 0 0 16 0c0-2.8-1.3-5.2-3-7.1-.1 2-1 3.4-2.1 4.2C15.6 7.3 13.4 4 10 2Z\"></path>", "all": "<path d=\"M3 5h2v2H3zM10 6h11M3 11h2v2H3zM10 12h11M3 17h2v2H3zM10 18h11\"></path>", "ready": "<path d=\"M3 7l9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5M12 12v10M7.5 4.5l9 5V13\"></path>", "held": "<path d=\"M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M9 8.5v7M15 8.5v7\"></path>", "recent": "<path d=\"M2 13l4 4L17 6M10 16l2 2L22 8\"></path>", "cal": "<path d=\"M6 2.5h12a3.5 3.5 0 0 1 3.5 3.5v12a3.5 3.5 0 0 1-3.5 3.5H6A3.5 3.5 0 0 1 2.5 18V6A3.5 3.5 0 0 1 6 2.5ZM2.5 7h19M7 12h.01M12 12h.01M17 12h.01M7 16.5h.01M12 16.5h.01\"></path>", "mach": "<path d=\"M2 20h20M3 20V6Q3 4 5 4H14Q16 4 16 6V20M16 8h3.5Q21 8 21 9.5V20M3 9h13M6.5 6.5H8M7.5 12.5h4a2 2 0 0 1 0 4h-4a2 2 0 0 1 0-4ZM18.5 11v1\"></path>", "fa": "<path d=\"M3 3v18M7 5h7v3H7zM12 11h9v3h-9zM7 17h9v3H7z\"></path>", "ship": "<path d=\"M2 17V5h12v12H8M14 9h4l4 5v3h-1M14 17h2M8 17a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0M21 17a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0\"></path>", "quote": "<path d=\"M5 2h10l4 4v16H5zM15 2v5h4M14.5 11H11a1.5 1.5 0 0 0 0 3h2a1.5 1.5 0 0 1 0 3H9.5M12 9.5V11M12 17v1.5\"></path>", "rep": "<path d=\"M3 20h18M5 16v-5M12 16V4M19 16V8\"></path>", "acct": "<path d=\"M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20ZM12 6.5a3 3 0 1 0 0 6 3 3 0 0 0 0-6ZM5.6 19.2c3.4-5 9.4-5 12.8 0\"></path>", "search": "<path d=\"M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14ZM20 20l-4-4\"></path>", "filters": "<path d=\"M4 6h16M7 12h10M10 18h4\"></path>", "chev": "<path d=\"m4 6 4 4 4-4\"></path>", "sort": "<path d=\"M8 13V3M4 7l4-4 4 4\"></path>", "export": "<path class=\"mv mv-down\" d=\"M12 4v11M7 11l5 5 5-5\"></path><path d=\"M5 20h14\"></path>", "check": "<path d=\"m5 12.5 4.5 4.5L19 7.5\"></path>", "more": "<path stroke-width=\"2.6\" d=\"M5 12h.01M12 12h.01M19 12h.01\"></path>", "out": "<path d=\"M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4M10 16l4-4-4-4M14 12H3\"></path>", "refresh": "<path d=\"M20 11a8 8 0 0 0-14.3-4.5L4 8M4 4v4h4M4 13a8 8 0 0 0 14.3 4.5L20 16M20 20v-4h-4\"></path>", "print": "<path d=\"M7 9V3h10v6M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2M7 14h10v7H7z\"></path>", "note": "<path d=\"M5 4h14a1 1 0 0 1 1 1v10l-5 5H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1ZM15 20v-5h5M8 9h8M8 13h5\"></path>", "close": "<path d=\"M6 6l12 12M18 6 6 18\"></path>", "planned": "<path d=\"M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM17 14v6M14 17h6\"></path>", "plus": "<path d=\"M12 5v14M5 12h14\"></path>"};
+  const NX_IC = {"fold": "<path d=\"M6 4h12a4 4 0 0 1 4 4v8a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8a4 4 0 0 1 4-4ZM9 4v16\"></path>", "hot": "<path d=\"M10 2C10.7 7.6 4 10 4 14.6a8 7.4 0 0 0 16 0c0-2.8-1.3-5.2-3-7.1-.1 2-1 3.4-2.1 4.2C15.6 7.3 13.4 4 10 2Z\"></path>", "all": "<path d=\"M3 5h2v2H3zM10 6h11M3 11h2v2H3zM10 12h11M3 17h2v2H3zM10 18h11\"></path>", "ready": "<path d=\"M3 7l9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5M12 12v10M7.5 4.5l9 5V13\"></path>", "held": "<path d=\"M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M9 8.5v7M15 8.5v7\"></path>", "recent": "<path d=\"M2 13l4 4L17 6M10 16l2 2L22 8\"></path>", "cal": "<path d=\"M6 2.5h12a3.5 3.5 0 0 1 3.5 3.5v12a3.5 3.5 0 0 1-3.5 3.5H6A3.5 3.5 0 0 1 2.5 18V6A3.5 3.5 0 0 1 6 2.5ZM2.5 7h19M7 12h.01M12 12h.01M17 12h.01M7 16.5h.01M12 16.5h.01\"></path>", "mach": "<path d=\"M2 20h20M3 20V6Q3 4 5 4H14Q16 4 16 6V20M16 8h3.5Q21 8 21 9.5V20M3 9h13M6.5 6.5H8M7.5 12.5h4a2 2 0 0 1 0 4h-4a2 2 0 0 1 0-4ZM18.5 11v1\"></path>", "fa": "<path d=\"M3 3v18M7 5h7v3H7zM12 11h9v3h-9zM7 17h9v3H7z\"></path>", "ship": "<path d=\"M2 17V5h12v12H8M14 9h4l4 5v3h-1M14 17h2M8 17a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0M21 17a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0\"></path>", "quote": "<path d=\"M5 2h10l4 4v16H5zM15 2v5h4M14.5 11H11a1.5 1.5 0 0 0 0 3h2a1.5 1.5 0 0 1 0 3H9.5M12 9.5V11M12 17v1.5\"></path>", "rep": "<path d=\"M3 20h18M5 16v-5M12 16V4M19 16V8\"></path>", "acct": "<path d=\"M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20ZM12 6.5a3 3 0 1 0 0 6 3 3 0 0 0 0-6ZM5.6 19.2c3.4-5 9.4-5 12.8 0\"></path>", "search": "<path d=\"M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14ZM20 20l-4-4\"></path>", "filters": "<path d=\"M4 6h16M7 12h10M10 18h4\"></path>", "chev": "<path d=\"m4 6 4 4 4-4\"></path>", "sort": "<path d=\"M8 13V3M4 7l4-4 4 4\"></path>", "export": "<path class=\"mv mv-down\" d=\"M12 4v11M7 11l5 5 5-5\"></path><path d=\"M5 20h14\"></path>", "check": "<path d=\"m5 12.5 4.5 4.5L19 7.5\"></path>", "more": "<path stroke-width=\"2.6\" d=\"M5 12h.01M12 12h.01M19 12h.01\"></path>", "out": "<path d=\"M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4M10 16l4-4-4-4M14 12H3\"></path>", "refresh": "<path d=\"M20 11a8 8 0 0 0-14.3-4.5L4 8M4 4v4h4M4 13a8 8 0 0 0 14.3 4.5L20 16M20 20v-4h-4\"></path>", "print": "<path d=\"M7 9V3h10v6M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2M7 14h10v7H7z\"></path>", "note": "<path d=\"M5 4h14a1 1 0 0 1 1 1v10l-5 5H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1ZM15 20v-5h5M8 9h8M8 13h5\"></path>", "close": "<path d=\"M6 6l12 12M18 6 6 18\"></path>", "planned": "<path d=\"M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM17 14v6M14 17h6\"></path>", "plus": "<path d=\"M12 5v14M5 12h14\"></path>", "moon": "<path d=\"M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z\"></path>", "sun": "<circle cx=\"12\" cy=\"12\" r=\"4\"></circle><path d=\"M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4\"></path>", "view": "<path d=\"M4 7h10M18 7h2M4 17h2M10 17h10\"></path><circle cx=\"16\" cy=\"7\" r=\"2\"></circle><circle cx=\"8\" cy=\"17\" r=\"2\"></circle>", "hide": "<path d=\"M4 6h16M4 12h16M4 18h16\"></path>"};
   const NX_STATION = { "READY FOR PRESS": "Ready for press", "ON FA": "FA", "ON EPSON 1": "Epson", "ON ROTOFLEX": "Rotoflex", "ON ABG": "ABG", "ON LASER": "Laser", "ON FOIL EMBOSS": "Foil and emboss", "ON SHEETER": "Sheeter", "ON KITTING": "Kitting", "ON SHRINKWRAP": "Shrinkwrap", "PARTIAL SHIPMENT": "Partial shipment", "PARTIALLY SHIPPED": "Partial shipment", "READY TO SHIP": "Ready to ship", "SHIPPED": "Shipped", "ORDER ENTRY": "Order entry", "ON HOLD": "On hold", "ON PRESS HOLD": "Press hold", "ON HOLD - PRESS PROOF": "Hold, press proof", "ON HOLD - NEED PAPER": "Hold, need paper", "SHIPPING HOLD": "Shipping hold" };
   // Display only: the SOS location is shown as a plain machine name. The value saved, filtered and sorted on is still the SOS location.
   const nxStation = loc => NX_STATION[loc] || (loc ? (s => s.charAt(0) + s.slice(1).toLowerCase())(String(loc).replace(/^ON\s+/, "")) : "–");
@@ -5876,6 +6016,7 @@ td .nx-cap{display:inline}
   // A segmented control or a row of tabs: the indicator reaches for the new place before it lets go of the old one.
   function nxSegSet(seg, now) {
     const bs = [...seg.querySelectorAll("button")]; let was = bs.findIndex(b => b.getAttribute("aria-checked") === "true"); if (was < 0) was = now;
+    if (was === now && seg.classList.contains("i" + now)) return; // already there: a second draw in the same moment must not cut the travel short
     bs.forEach((b, n) => { b.setAttribute("aria-checked", String(n === now)); if (b.hasAttribute("aria-selected")) b.setAttribute("aria-selected", String(n === now)); });
     seg.className = seg.className.replace(/\s*\b(i\d|mr|ml)\b/g, "") + " i" + now + (now > was ? " mr" : now < was ? " ml" : "");
   }
@@ -5888,7 +6029,7 @@ td .nx-cap{display:inline}
   function nxInkPlace() { const tb = nxQ(".nx-tabs"), ink = tb && tb.querySelector(".nx-ink"), b = tb && tb.querySelector('[aria-selected="true"]'); if (!ink || !b || !b.offsetWidth) return; ink.className = "nx-ink"; ink.style.left = b.offsetLeft + "px"; ink.style.right = (tb.clientWidth - b.offsetLeft - b.offsetWidth) + "px"; }
   const NX_GICO = { "Orders": "all", "Your orders": "all", "Production": "mach", "Supply and fulfilment": "ready", "Sales": "quote", "Insight": "rep", "Planned": "planned" }, NX_GOPEN = ["Orders", "Your orders", "Production"];
   const NX_GLABEL = { "Supply and fulfilment": "Supply & fulfillment" }; // shown as the navigation reference writes it; the group itself is unchanged
-  const NX_PVI = { "Orders": ["oreg", "Order Register", "Test"], "Sales": ["wbc", "Workbook check", "New"] }; // preview-only screens, by the menu group they sit under
+  const NX_PVI = { "Orders": ["oreg", "Order Register", "Test"], "Sales": ["wbc", "Workbook check", "New"], "Production": ["mq", "Machine queues", "New"] }; // preview-only screens, by the menu group they sit under
   const nxNavOpen = () => { try { return JSON.parse(localStorage.getItem("hl.nxnav") || "{}") || {}; } catch (e) { return {}; } };
   // What each access level may do, as the page itself states and enforces it (the levels table in Account, and who is offered Quotes, Reports and the admin sections).
   const NX_PERMS = [["Orders and production", [["View orders", 1, 1, 1, "Own only"], ["Add notes", 1, 1, 1, 0], ["Change due dates and locations (saved to SOS)", 1, 1, 0, 0]]], ["Sales and reporting", [["Quotes", 1, 0, 0, 0], ["Reports", 1, 0, 0, 0]]], ["Administration", [["Add users and change access levels", 1, 0, 0, 0], ["Customer logins and client portals", 1, 0, 0, 0]]]];
@@ -5902,6 +6043,7 @@ td .nx-cap{display:inline}
     wrap.innerHTML = `<div class="hk app lv0" id="app"><nav class="side" aria-label="Main"></nav><div class="main" id="main">
 <header class="hd"><h1 id="h1">Hot list</h1><div class="hda">
 <button type="button" class="btn ut prog" data-x="export"><span class="stk"><span class="on">${nxIco("export", 1)}<span>Export</span></span><span><span class="spin" aria-hidden="true"></span><span>Exporting…</span></span><span>${nxIco("check", 1)}<span>Exported</span></span></span></button>
+<button type="button" class="btn ib nx-th" data-x="theme" aria-label="Switch between light and dark">${nxIco("moon", 1)}${nxIco("sun", 1)}</button>
 <button type="button" class="btn ib" data-x="more" aria-label="More actions" aria-haspopup="menu" aria-expanded="false">${nxIco("more", 1)}</button></div></header>
 <div class="sum" role="group" aria-label="Filter by due date">${[["late", "Late", "Late"], ["today", "Due today", "Today"], ["tomorrow", "Due tomorrow", "Tomorrow"], ["later", "In 2 days", "In 2 days"]].map(([k, lf, ls]) => `<button type="button" class="sm ${k}" data-cell="${k}" aria-pressed="false"><span class="l"><span class="lf">${lf}</span><span class="ls">${ls}</span></span><span class="c">–</span><span class="a">–</span></button>`).join("")}</div>
 <div class="tbar g"><label class="srch">${nxIco("search", 1)}<input class="fld" type="search" id="q" aria-label="Search jobs" placeholder="Job, customer or PO" autocomplete="off"></label>
@@ -5909,16 +6051,16 @@ td .nx-cap{display:inline}
 <div class="filters" role="group" aria-label="Filters" style="max-height: none"><div class="fh"><h2>Filters</h2><button type="button" class="btn">Done</button></div>${[["station", "Station"], ["rep", "Rep"], ["ful", "Fulfillment"]].map(([k, t]) => `<label class="sel"><span class="fl">${t}</span><span class="sw"><span class="pl">${t}</span><span class="pv">All</span><button type="button" class="ddb" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-label="${t}: All" data-dd="${k}"></button><svg viewBox="0 0 16 16" aria-hidden="true">${NX_IC.chev || ""}</svg></span></label>`).join("")}</div></div>
 <section class="tw" aria-label="Jobs"><div class="rows"><div class="tblw"><table class="tb" aria-label="Hot list"><thead class="thd"><tr class="tr">${[["orderNum", "Job", "w-job"], ["customer", "Customer", ""], ["location", "Station", "w-st c-st"], ["rep", "Rep", "w-rep c-rep"], ["customerPO", "PO", "w-po c-po"], ["dueDate", "Due", "w-due"], ["stage", "Fulfillment", "w-ful"], ["amount", "Amount", "w-amt n"]].map(([k, t, c]) => `<th scope="col" class="th${c ? " " + c : ""}" data-sort="${k}"><button type="button" class="sb">${t}<svg class="ic" viewBox="0 0 16 16" aria-hidden="true">${NX_IC.sort || ""}</svg></button></th>`).join("")}</tr></thead><tbody class="tbd" id="tbd"></tbody></table></div><div id="est"></div></div>
 <div class="tot"><div class="cnt" id="cnt"></div><div class="sumv" id="sumv"></div></div></section>
-<div class="ft" id="ft"></div></div><div class="main" id="reg" hidden></div><div class="main" id="wbc" hidden></div></div>`;
-    try { const pv = sessionStorage.getItem("hl.nxpv"); nxPV = pv === "oreg" || pv === "wbc" ? pv : ""; } catch (e) { nxPV = ""; } nxPVs = "";
+<div class="ft" id="ft"></div></div><div class="main" id="allo" hidden></div><div class="main" id="reg" hidden></div><div class="main" id="wbc" hidden></div><div class="main" id="mq" hidden></div></div>`;
+    try { const pv = sessionStorage.getItem("hl.nxpv"); nxPV = pv === "oreg" || pv === "wbc" || pv === "mq" ? pv : ""; } catch (e) { nxPV = ""; } nxPVs = "";
     nxRoot.appendChild(wrap);
     document.body.appendChild(nxHost);
     nxRoot.addEventListener("click", nxClick);
     nxRoot.addEventListener("keydown", nxKey, true);
-    nxRoot.addEventListener("pointerdown", e => { if (nxCur && !nxCur.menu.contains(e.target) && !nxCur.sw.contains(e.target)) nxDdClose(false); if (nxMenu && !nxMenu.contains(e.target) && !e.target.closest('[data-x="more"]')) nxMoreClose(); }, true);
+    nxRoot.addEventListener("pointerdown", e => { alAway(e); if (nxCur && !nxCur.menu.contains(e.target) && !nxCur.sw.contains(e.target)) nxDdClose(false); if (nxMenu && !nxMenu.contains(e.target) && !e.target.closest('[data-x="more"]')) nxMoreClose(); }, true);
     nxRoot.addEventListener("change", e => { const b = e.target.closest && e.target.closest(".ddb"); if (!b || !e.detail || !(b.dataset.dd in nxF)) return; nxF[b.dataset.dd] = e.detail.value; renderRows(); });
     nxQ("#q").addEventListener("input", e => { const s = $("#search"); s.value = e.target.value; s.dispatchEvent(new Event("input")); });
-    window.addEventListener("resize", nxSize);
+    window.addEventListener("resize", nxSize); lgOn();
     nxObs = new MutationObserver(nxChrome); nxObs.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme", "data-stnav", "data-busy"] });
     if (window.ResizeObserver) new ResizeObserver(nxSize).observe(nxQ("#main"));
     nxChrome(); nxAcctIn();
@@ -5926,7 +6068,7 @@ td .nx-cap{display:inline}
   function nxUnmount() {
     if (!nxHost) return;
     nxDdClose(false); nxMoreClose(); nxAcctOut(); if (nxObs) nxObs.disconnect(); window.removeEventListener("resize", nxSize);
-    nxHost.remove(); nxHost = nxRoot = nxObs = null; nxSideSig = ""; nxSideShape = ""; orLeave(); wbLeave(); nxPV = nxPVs = ""; try { sessionStorage.removeItem("hl.nxpv"); } catch (e) {} nxF = { cell: "", station: "", rep: "", ful: "" };
+    nxHost.remove(); nxHost = nxRoot = nxObs = null; nxSideSig = ""; nxSideShape = ""; orLeave(); wbLeave(); lgOff(); nxPV = nxPVs = ""; try { sessionStorage.removeItem("hl.nxpv"); } catch (e) {} nxF = { cell: "", station: "", rep: "", ful: "" };
     delete document.documentElement.dataset.hkv;
   }
   // Theme and folded side menu follow the page's own settings.
@@ -5956,32 +6098,34 @@ td .nx-cap{display:inline}
     let h = `<button type="button" class="nv brand" data-x="fold" aria-expanded="${!min}" aria-label="Collapse or expand the sidebar" title="Collapse or expand the sidebar">${nxIco("fold")}<span class="t nx-logo">${logo ? logo.outerHTML : "Husky Labels"}</span></button>`;
     const acct = $("#stAcct"), groups = []; let g = null;
     for (const el of src.children) { if (el.classList.contains("st-lbl")) { g = { t: el.textContent.trim(), items: [] }; groups.push(g); continue; } if (!g) { g = { t: "", items: [] }; groups.push(g); } g.items.push(el); }
+    { const from = groups.find(x => x.t === "Orders"), to = groups.find(x => x.t === "Supply and fulfilment"), i = from && to ? from.items.findIndex(el => el.dataset.stView === "recent") : -1; if (i >= 0) to.items.push(from.items.splice(i, 1)[0]); }
     // Same items as last time: only the selection and the counts change, in place, so the selection fades across instead of the menu being redrawn.
     const shape = groups.map(g => g.t + ":" + g.items.map(el => (el.dataset.stView || "") + "|" + (el.querySelector(".st-t")?.textContent || "") + "|" + el.hasAttribute("aria-disabled")).join(",")).join(";") + "#" + ($("#stMe")?.textContent || "") + "#" + (acct && !acct.hidden ? acct.dataset.tip || "" : "") + "#" + (cust ? cust.key : "");
     if (shape === nxSideShape && side.querySelector(".nx-grp")) { const its = [...side.querySelectorAll(".nx-it:not([data-pv])")]; let k = 0;
       for (const b of side.querySelectorAll(".nx-it[data-pv]")) { if (b.dataset.pv === nxPV) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current"); }
       for (const g of groups) for (const el of g.items) { const b = its[k++]; if (!b) continue; const v = el.dataset.stView, n = el.querySelector(".st-n"), off = el.hasAttribute("aria-disabled");
         if (v && v === view && !nxPV) { b.setAttribute("aria-current", "page"); const gp = b.closest(".nx-grp"); if (gp.dataset.open !== "true") { gp.dataset.open = "true"; gp.querySelector(".nx-gh")?.setAttribute("aria-expanded", "true"); } } else b.removeAttribute("aria-current");
-        if (!off) { let c = b.querySelector(".n"); const txt = n && !n.hidden ? n.textContent : ""; if (txt) { if (!c) { c = document.createElement("span"); c.className = "n"; b.appendChild(c); } if (c.textContent !== txt) c.textContent = txt; } else if (c) c.remove(); } }
+        if (!off) { let c = b.querySelector(".n"); const txt = v === "all" && firstLoadDone ? String(alCount()) : n && !n.hidden ? n.textContent : ""; if (txt) { if (!c) { c = document.createElement("span"); c.className = "n"; b.appendChild(c); } if (c.textContent !== txt) c.textContent = txt; } else if (c) c.remove(); } }
       return; }
     nxSideShape = shape;
     if (acct && !acct.hidden) h += `<div class="sg"><span>${esc(acct.dataset.tip || "")}</span></div>`;
     for (const g of groups) { const pvIn = !cust && NX_PVI[g.t], isOpen = !g.t || (pvIn && nxPV === pvIn[0]) || g.items.some(el => el.dataset.stView === view) || (g.t in open ? !!open[g.t] : NX_GOPEN.includes(g.t));
       h += `<div class="nx-grp" data-g="${esc(g.t)}" data-open="${isOpen}">` + (g.t ? `<button type="button" class="nv nx-gh" data-x="grp" aria-expanded="${isOpen}" aria-label="${esc(g.t)}" title="${esc(g.t)}">${nxIco(NX_GICO[g.t] || "all")}<span class="t">${esc(NX_GLABEL[g.t] || g.t)}</span>${chev}</button>` : "") + `<div class="nx-items"><div class="nx-in">`;
       for (const el of g.items) { const v = el.dataset.stView, t = el.querySelector(".st-t")?.textContent || "", n = el.querySelector(".st-n"), off = el.hasAttribute("aria-disabled");
-        h += `<button type="button" class="nv nx-it"${v ? ` data-v="${esc(v)}"` : ""}${off ? ` aria-disabled="true"` : ""}${v && v === view && !nxPV ? ` aria-current="page"` : ""} aria-label="${esc(t)}" title="${esc(off ? el.dataset.tip || t : t)}"><span class="nx-sp"></span><span class="t">${esc(t)}</span>${off ? `<span class="n">Soon</span>` : n && !n.hidden ? `<span class="n">${esc(n.textContent)}</span>` : ""}</button>`; }
+        h += `<button type="button" class="nv nx-it"${v ? ` data-v="${esc(v)}"` : ""}${off ? ` aria-disabled="true"` : ""}${v && v === view && !nxPV ? ` aria-current="page"` : ""} aria-label="${esc(t)}" title="${esc(off ? el.dataset.tip || t : t)}"><span class="nx-sp"></span><span class="t">${esc(t)}</span>${off ? `<span class="n">Soon</span>` : v === "all" && firstLoadDone ? `<span class="n">${alCount()}</span>` : n && !n.hidden ? `<span class="n">${esc(n.textContent)}</span>` : ""}</button>`; }
       // Preview only: screens that exist in the preview alone (NX_PVI). They are not part of the current menu and nobody outside the preview is offered them.
       if (pvIn) h += `<button type="button" class="nv nx-it" data-pv="${pvIn[0]}"${nxPV === pvIn[0] ? ` aria-current="page"` : ""} aria-label="${pvIn[1]}, ${pvIn[2].toLowerCase()}" title="${pvIn[1]}, ${pvIn[2].toLowerCase()}"><span class="nx-sp"></span><span class="t">${pvIn[1]}</span><span class="n nx-tag">${pvIn[2]}</span></button>`;
       h += `</div></div></div>`; }
     const who = $("#stMe b")?.textContent || "", role = $("#stMe small")?.textContent || "", ini = $("#stMe .st-av")?.textContent || "";
-    h += `<div class="nx-foot"><button type="button" class="nv" data-proxy="#acctBtn" aria-label="Account" title="Account${who ? ": " + esc(who) + (role ? ", " + esc(role) : "") : ""}">${ini ? `<span class="nx-av">${esc(ini)}</span>` : nxIco("acct")}<span class="t">Account</span></button><button type="button" class="nv" data-proxy="#signOut" aria-label="Sign out" title="Sign out">${nxIco("out")}<span class="t">Sign out</span></button></div>`;
+    h += `<div class="nx-foot"><button type="button" class="nv" data-proxy="#acctBtn" aria-label="Account" title="Account${who ? ": " + esc(who) + (role ? ", " + esc(role) : "") : ""}">${ini ? `<span class="nx-av">${esc(ini)}</span>` : nxIco("acct")}<span class="t">Account</span></button></div>`;
     side.innerHTML = h;
   }
   function nxRender() {
     if (!nxRoot) return;
-    const pv = nxPV, hot = !pv && nxHot(); nxHost.dataset.mode = hot || pv ? "full" : "side"; nxQ("#main").hidden = !hot; nxQ("#reg").hidden = pv !== "oreg"; nxQ("#wbc").hidden = pv !== "wbc";
-    if (hot || pv) document.documentElement.dataset.hkv = pv || "hot"; else delete document.documentElement.dataset.hkv;
-    nxSide(); if (pv) { if (nxPVs !== pv) { nxPVs = pv; nxDdClose(false); nxMoreClose(); if (pv === "oreg") { orRender(); orFocus(); } else if (pv === "wbc") wbMount(); } return; } // a preview-only screen is drawn once when it opens; the board's own refreshes leave it alone
+    const pv = nxPV, hot = !pv && nxHot(), al = !pv && alOn(), full = hot || al || !!pv; nxHost.dataset.mode = full ? "full" : "side"; nxQ("#main").hidden = !hot; nxQ("#allo").hidden = !al; nxQ("#reg").hidden = pv !== "oreg"; nxQ("#wbc").hidden = pv !== "wbc"; nxQ("#mq").hidden = pv !== "mq";
+    if (full) document.documentElement.dataset.hkv = pv || (al ? "all" : "hot"); else delete document.documentElement.dataset.hkv;
+    nxSide(); if (pv) { if (nxPVs !== pv) { nxPVs = pv; nxDdClose(false); nxMoreClose(); if (pv === "oreg") { orRender(); orFocus(); } else if (pv === "wbc") wbMount(); } if (pv === "mq") mqRender(); return; }
+    if (al) { nxPVs = ""; alRender(); return; } // a preview-only screen is drawn once when it opens; the board's own refreshes leave it alone
     nxPVs = ""; if (!hot) { nxDdClose(false); nxMoreClose(); return; }
     // One pass over the page's own list. The summary cells count the list before a cell is pressed; the table shows it after.
     const keep = nxF.cell; nxF.cell = ""; const base = visibleJobs(); nxF.cell = keep;
@@ -6036,6 +6180,9 @@ td .nx-cap{display:inline}
           nv.setAttribute("aria-expanded", g.dataset.open); try { const o = nxNavOpen(); o[g.dataset.g] = g.dataset.open === "true"; localStorage.setItem("hl.nxnav", JSON.stringify(o)); } catch (x) {} return; } if (nv.dataset.proxy) { $(nv.dataset.proxy)?.click(); return; } if (nv.dataset.pv) { nxGo(nv.dataset.pv); return; } if (nv.dataset.v) { const was = nxPV; nxGo(""); setView(nv.dataset.v); if (was) nxRender(); } return; } }
     { const sm = hit(".sm"); if (sm) { nxF.cell = nxF.cell === sm.dataset.cell ? "" : sm.dataset.cell; renderRows(); return; } }
     { const th = hit("th[data-sort]"); if (th) { const k = th.dataset.sort; if (sortKey === k) sortDir = -sortDir; else { sortKey = k; sortDir = 1; } renderHeader(); renderRows(); return; } }
+    { const th = hit('[data-x="theme"]'); if (th) { setTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark"); return; } }
+    if (!nxPV && alOn() && alClick(e, hit)) return;
+    if (nxPV === "mq" && mqClick(e, hit)) return;
     { const x = hit("[data-x]"); if (x) { const k = x.dataset.x;
         if (k === "reset") nxReset();
         else if (k === "more") { if (nxMenu) nxMoreClose(); else nxMoreOpen(x); }
@@ -6046,7 +6193,7 @@ td .nx-cap{display:inline}
     { const fb = hit(".fbtn"), app = nxQ("#app"); if (fb) { const o = !app.classList.contains("f-open"); app.classList.toggle("f-open", o); fb.setAttribute("aria-expanded", String(o)); return; } if (hit(".fh .btn")) { app.classList.remove("f-open"); nxQ(".fbtn").setAttribute("aria-expanded", "false"); nxQ(".fbtn").focus(); return; } }
     { const tr = hit("tr.tr[data-id]"); if (tr) { openJob = openJob === tr.dataset.id ? null : tr.dataset.id; renderRows(); } }
   }
-  function nxGo(pv) { if (nxPV === pv) return; if (nxPV === "oreg") orLeave(); if (nxPV === "wbc") wbLeave(); nxPV = pv; nxPVs = ""; try { if (pv) sessionStorage.setItem("hl.nxpv", pv); else sessionStorage.removeItem("hl.nxpv"); } catch (e) {} if (pv) nxRender(); }
+  function nxGo(pv) { if (nxPV === pv) return; if (nxPV === "oreg") orLeave(); if (nxPV === "wbc") wbLeave(); alPop(false); nxPV = pv; nxPVs = ""; try { if (pv) sessionStorage.setItem("hl.nxpv", pv); else sessionStorage.removeItem("hl.nxpv"); } catch (e) {} if (pv) nxRender(); }
   function nxMoreOpen(btn) {
     const m = document.createElement("div"); m.className = "menu"; m.setAttribute("role", "menu"); m.setAttribute("aria-label", "More actions");
     m.innerHTML = `<button type="button" class="mi" role="menuitem" data-do="refresh">${nxIco("refresh")}<span>Refresh</span></button><button type="button" class="mi" role="menuitem" data-do="print">${nxIco("print")}<span>Print sheet</span></button>`;
@@ -6064,19 +6211,29 @@ td .nx-cap{display:inline}
     if (!n) { const e = document.createElement("div"); e.className = "mnone"; e.textContent = "No matching options"; nxCur.list.appendChild(e); }
   }
   function nxDdPlace() {
-    if (!nxCur) return; const m = nxCur.menu, rr = nxCur.root.getBoundingClientRect(), r = nxCur.sw.getBoundingClientRect(), W = window.innerWidth, H = window.innerHeight;
-    m.style.maxHeight = "none"; const w = Math.min(Math.max(160, r.width), W - 16); m.style.width = w + "px";
+    if (!nxCur) return; const m = nxCur.menu, r = nxCur.sw.getBoundingClientRect(), W = window.innerWidth, H = window.innerHeight;
+    if (r.bottom < 0 || r.top > H || r.right < 0 || r.left > W) return nxDdClose(false); // the trigger has scrolled out of sight
+    const rr = nxCur.top ? { left: 0, top: 0 } : nxCur.root.getBoundingClientRect();
+    m.style.maxHeight = "none"; m.style.width = "max-content"; const w = Math.min(Math.max(160, r.width, Math.ceil(m.getBoundingClientRect().width)), 420, W - 16); m.style.width = w + "px";
     const need = m.scrollHeight, below = H - r.bottom - 14, above = r.top - 14, up = below < need && above > below, maxH = Math.max(64, up ? above : below), h = Math.min(need, maxH);
     m.style.maxHeight = maxH + "px"; m.classList.toggle("up", up);
     m.style.left = (Math.max(8, Math.min(r.left, W - w - 8)) - rr.left) + "px"; m.style.top = ((up ? r.top - 6 - h : r.bottom + 6) - rr.top) + "px";
   }
-  function nxDdClose(focus) { if (!nxCur) return; const c = nxCur; nxCur = null; c.menu.remove(); c.btn.setAttribute("aria-expanded", "false"); if (focus) c.btn.focus({ preventScroll: true }); if (c.btn.dataset.dd === "or_cell") setTimeout(orAfterDd, 0); }
+  // While a menu is open it follows its trigger when anything scrolls or the window changes size, and a press anywhere else closes it (the page's own screens included).
+  const nxDdMove = e => { if (!nxCur) return; const t = e && e.composedPath ? e.composedPath()[0] : null; if (t && t.nodeType === 1 && nxCur.menu.contains(t)) return; nxDdPlace(); };
+  const nxDdAway = e => { if (!nxCur) return; const p = e.composedPath ? e.composedPath() : []; if (p.indexOf(nxCur.menu) < 0 && p.indexOf(nxCur.sw) < 0) nxDdClose(false); };
+  function nxDdWatch(on) { const f = on ? "addEventListener" : "removeEventListener"; window[f]("scroll", nxDdMove, true); window[f]("resize", nxDdMove); document[f]("pointerdown", nxDdAway, true); }
+  function nxDdClose(focus) { if (!nxCur) return; const c = nxCur; nxCur = null; nxDdWatch(false); c.menu.remove(); c.btn.setAttribute("aria-expanded", "false"); if (focus) c.btn.focus({ preventScroll: true }); if (c.btn.dataset.dd === "or_cell") setTimeout(orAfterDd, 0); }
   function nxDdOpen(b) {
     nxDdClose(false); nxMoreClose(); const d = nxDD[b.getAttribute("data-dd")]; if (!d || b.disabled) return;
     const m = document.createElement("div"), list = document.createElement("div"); m.className = "menu"; list.className = "mlist"; list.setAttribute("role", "listbox"); list.setAttribute("aria-label", d.label);
     if (d.opts.length > 12) { const q = document.createElement("input"); q.className = "fld"; q.type = "search"; q.placeholder = "Search options"; q.setAttribute("aria-label", "Search options"); q.autocomplete = "off"; q.addEventListener("input", () => { nxDdBuild(q.value); nxDdPlace(); }); m.appendChild(q); }
-    m.appendChild(list); nxCur = { btn: b, sw: b.closest(".sw"), root: b.closest(".hk"), menu: m, list, def: d, value: b.getAttribute("data-value") || "" }; nxDdBuild("");
-    nxCur.root.appendChild(m); nxDdPlace(); b.setAttribute("aria-expanded", "true");
+    try { b.scrollIntoView({ block: "nearest", inline: "nearest" }); } catch (e) {} // a trigger that is itself half out of view is brought in first
+    m.appendChild(list); nxCur = { btn: b, sw: b.closest(".sw") || b, root: b.closest(".hk") || nxQ("#app"), menu: m, list, def: d, value: b.getAttribute("data-value") || "", top: false }; nxDdBuild("");
+    nxCur.root.appendChild(m);
+    // The browser's top layer: above every panel and dialog, and outside anything that clips. Older browsers fall back to the box's own layer.
+    if (m.showPopover) { try { m.setAttribute("popover", "manual"); m.showPopover(); m.classList.add("nx-top"); nxCur.top = true; } catch (e) { m.removeAttribute("popover"); } }
+    nxDdPlace(); nxDdWatch(true); b.setAttribute("aria-expanded", "true");
     const on = m.querySelector(".mo[aria-selected=true]"), f = m.querySelector("input") || on || m.querySelector(".mo"); if (f) f.focus({ preventScroll: true }); if (on) on.scrollIntoView({ block: "nearest" });
   }
   function nxDdPick(v) {
@@ -6089,6 +6246,7 @@ td .nx-cap{display:inline}
   }
   function nxKey(e) {
     if (nxPV === "oreg" && !nxMenu && !nxCur && orKey(e)) return;
+    if (!nxCur && !nxMenu && e.key === "Escape" && alUI.pop) { e.preventDefault(); alPop(false, true); return; }
     const t = e.target, b = t.closest && t.closest(".ddb");
     if (nxMenu) { const os = [...nxMenu.querySelectorAll(".mi")], i = os.indexOf(nxRoot.activeElement);
       if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); nxMoreClose(true); } else if (e.key === "Tab") nxMoreClose(true);
@@ -6117,7 +6275,7 @@ td .nx-cap{display:inline}
     nxAcctObs = new MutationObserver(nxAcctSkin); nxAcctObs.observe(acct, { childList: true, subtree: true, attributes: true, attributeFilter: ["hidden"] }); nxAcctSkin();
   }
   function nxAcctOut() {
-    if (!nxAcctHome) return; nxAcctObs.disconnect(); nxAcctObs = null; const [par, nx] = nxAcctHome; nxAcctHome = null;
+    if (!nxAcctHome) return; nxAcctObs.disconnect(); nxAcctObs = null; const [par, nx] = nxAcctHome; nxAcctHome = null; acct.querySelector(".nx-acct-foot")?.remove();
     if (par) par.insertBefore(acct, nx && nx.parentNode === par ? nx : null); else acct.remove();
     for (const k of Object.keys(nxDD)) if (nxDD[k].native) delete nxDD[k];
     const x = acct.querySelector(".modal-x"); if (x) { x.className = "modal-x"; x.textContent = "✕"; }
@@ -6148,16 +6306,16 @@ td .nx-cap{display:inline}
             if (k === "Appearance") { const seg = dd.querySelector(".seg"), cap = dd.querySelector(".mut"); if (seg) { const bs = [...seg.querySelectorAll("button")], on = Math.max(0, bs.findIndex(b => b.getAttribute("aria-pressed") === "true")), was = nxPrev.theme == null ? on : nxPrev.theme;
                 seg.className = "seg n" + bs.length + " i" + was; seg.setAttribute("role", "radiogroup"); seg.setAttribute("aria-label", "Theme"); seg.prepend(mk("i", "segi")); bs.forEach((b, n) => { b.setAttribute("role", "radio"); b.setAttribute("aria-checked", String(n === was)); });
                 if (was !== on) requestAnimationFrame(() => requestAnimationFrame(() => nxSegSet(seg, on))); nxPrev.theme = on;
-                const f = mk("div", "ff s6", `<span class="fl2">Theme</span>`); f.appendChild(seg); P.appendChild(f); } if (cap) { cap.className = "nx-cap"; P.appendChild(cap); } }
+                const f = mk("div", "ff s6", `<span class="fl2">Theme</span>`); f.appendChild(seg); P.appendChild(f); } if (cap) cap.remove(); }
             else if (/^Preview/.test(k)) { const tg = dd.querySelector("[data-nx-toggle]"), cap = dd.querySelector(".mut"); if (tg) { const on = tg.getAttribute("aria-checked") === "true", was = nxPrev.hk == null ? !on : nxPrev.hk; tg.className = "tg"; tg.setAttribute("aria-checked", String(was)); if (was !== on) requestAnimationFrame(() => requestAnimationFrame(() => tg.setAttribute("aria-checked", String(on)))); nxPrev.hk = on;
-                const l = mk("label", "tgr s6"); l.appendChild(tg); l.appendChild(mk("span", "", "Preview new experience")); P.appendChild(l); } if (cap) { cap.className = "nx-cap"; P.appendChild(cap); } }
+                const l = mk("label", "tgr s6"); l.appendChild(tg); l.appendChild(mk("span", "", "Preview new experience")); P.appendChild(l); } if (cap) { cap.className = "nx-cap"; cap.textContent = "Shown to Taylor and Glenn only."; P.appendChild(cap); } }
             else { const row = mk("div", "nx-row", `<span class="nx-k"></span><span class="nx-v"></span>`); row.firstChild.textContent = k; row.lastChild.append(...dd.childNodes); A.appendChild(row); } }
           for (const p of s.querySelectorAll("p")) { for (const b of p.querySelectorAll("button")) b.className = "lnk"; L.appendChild(p); }
         } else if (/^Change your password/.test(t)) { const f = s.querySelector("form"); if (f) { f.classList.add("nx-pw"); S.appendChild(f); } }
         else { const sub = mk("div", "nx-sub"), cap = s.querySelector("h4 .mut"); if (cap) cap.className = "nx-cap"; for (const ch of [...s.children]) if (!ch.matches(".det-h, h4")) sub.appendChild(ch);
           if (/^Team and permissions/.test(t)) team = { sub, cap }; else if (/^Add a Husky user/.test(t)) add = sub; else if (/^What each access level/.test(t)) levels = sub;
           else { const h = mk("h3", "t-section"); h.textContent = t; const c = sec(""); c.appendChild(h); if (cap) c.appendChild(cap); c.appendChild(sub); cust.push(c); } } }
-      S.appendChild(mk("div", "nx-actions", `<button type="button" class="btn" data-proxy="#signOut">Sign out</button>`));
+      { const card = acct.querySelector(".modal-card"); if (card && !card.querySelector(".nx-acct-foot")) card.appendChild(mk("div", "nx-acct-foot", `<button type="button" class="btn" data-proxy="#signOut">${nxIco("out", 1)}<span>Sign out</span></button>`)); } // Sign out sits at the foot of the Account panel
       const va = $("#viewAs"); if (va && va.options.length > 1) { const c = sec("View as a customer"), f = mk("div", "ff s6", `<span class="fl2">See the board as one customer sees it</span>`); c.appendChild(f); f.appendChild(mk("span")); cust.unshift(c); c._va = va; }
       // the three sections
       const panes = [["General", [A, S, P, L].filter(e => e.children.length > 1)]], tm = [];
@@ -6194,7 +6352,7 @@ td .nx-cap{display:inline}
       for (const e of W.querySelectorAll(".nx-sub table")) e.classList.add("tb"); for (const e of W.querySelectorAll(".nx-sub thead")) e.classList.add("thd"); for (const e of W.querySelectorAll(".nx-sub tbody")) e.classList.add("tbd");
       for (const e of W.querySelectorAll(".nx-sub tr")) e.classList.add("tr"); for (const e of W.querySelectorAll(".nx-sub th")) e.classList.add("th"); for (const e of W.querySelectorAll(".nx-sub td")) e.classList.add("td");
       for (const e of W.querySelectorAll('input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"])')) e.classList.add("fld");
-      for (const e of W.querySelectorAll("button.primary")) e.classList.add("pri"); for (const e of W.querySelectorAll("button.acct-link")) e.className = "lnk";
+      for (const e of W.querySelectorAll("button.primary")) e.classList.add("pri"); for (const e of W.querySelectorAll("button.acct-link")) e.className = "lnk"; for (const e of W.querySelectorAll("p.mut")) if (/^At least 8 characters\. /.test(e.textContent)) e.textContent = "At least 8 characters.";
       for (const e of W.querySelectorAll(".mut")) e.classList.add("nx-cap"); for (const e of W.querySelectorAll("form.acct-add")) e.classList.add("nx-form");
       for (const e of W.querySelectorAll(".nx-pw label")) e.classList.add("nx-f");
       for (const e of W.querySelectorAll("select:not(.nx-native)")) nxSelFor(e, e.name === "role" ? "Access level" : "");
@@ -6249,6 +6407,11 @@ td .nx-cap{display:inline}
     switch (ty) { case "money": return money(v); case "pct": return (v * 100).toFixed(1) + "%"; case "date": { const p = String(v).split("-"); return +p[1] + "/" + +p[2] + "/" + p[0].slice(2); } case "int": return Number(v).toLocaleString("en-US"); case "dec": return String(Math.round(v * 1000) / 1000); default: return String(v); }
   }
   // Made-up orders, dated around today so the grid always looks current.
+  // Made-up line items for a test order: versions of one label, sharing the order's size, with quantities that add up to the order's.
+  const OR_ITEM = ["Front label", "Back label", "Neck label", "Lid label", "Wrap label", "Seal"], OR_STOCK = ["White gloss paper", "Clear film", "White film", "Textured paper"], OR_FIN = ["Gloss laminate", "Matte laminate", "Varnish"];
+  function orLines(row, a) { const n = Math.max(1, Math.min(4, row.vers || 1)), each = Math.floor(row.qty / n / 250) * 250 || 250, out = [];
+    for (let k = 0; k < n; k++) out.push({ item: OR_ITEM[(a + k) % OR_ITEM.length] + (n > 1 ? ", version " + (k + 1) : ""), qty: k === n - 1 ? Math.max(250, row.qty - each * (n - 1)) : each, size: row.web + " x " + row.rpt + " in", stock: OR_STOCK[a % OR_STOCK.length], fin: OR_FIN[(a >> 2) % OR_FIN.length], amt: 0 });
+    const tq = out.reduce((t, l) => t + l.qty, 0); let left = Math.round(row.oval * 100); out.forEach((l, k) => { const c = k === out.length - 1 ? left : Math.round(row.oval * 100 * l.qty / tq); l.amt = c / 100; left -= c; }); return out; }
   function orSeed() {
     const t0 = new Date(); t0.setHours(12, 0, 0, 0); const day = n => { const d = new Date(t0); d.setDate(d.getDate() + Math.round(n)); return orISO(d); }, rows = [], N = 26, r2 = x => Math.round(x * 100) / 100;
     for (let i = 0; i < N; i++) { const a = (i * 37 + 11) % 97, age = (N - i) * 1.7 + 1, stat = i === 9 ? "Cancelled" : i < 13 ? "Shipped" : i < 22 ? OR_SOS[(i * 5) % 12] : OR_PRE[i % 3], moved = i % 5 === 3, shipped = stat === "Shipped";
@@ -6257,13 +6420,14 @@ td .nx-cap{display:inline}
         due0, due, proof: stat === "Waiting on art" || stat === "Proof hold" ? null : day(-age + 2 + a % 3), proofBy: "", ship: shipped ? day(-age + 9 + a % 8 + (moved ? 3 : 0) + (a % 6 === 5 ? 2 : -(a % 3))) : null,
         qty, vers: 1 + a % 4, web, rpt, how: a % 9 === 4 ? "Shared" : a % 3 === 2 ? "Flexo" : "Digital", amt: oval, oval, isub: shipped ? oval : null, frt: shipped ? r2(14 + a % 55) : null, tax: shipped && a % 4 === 0 ? r2(10 + a % 20) : null,
         cost, msi: r2(qty * web * rpt / 1000), cMat: r2(cost * 9 / 20), cLam: r2(cost * 2 / 20), cInk: r2(cost * 3 / 20), cLab: r2(cost * 6 / 20) };
+      row.lines = orLines(row, a);
       if (row.proof) row.proofBy = "Sample teammate"; if (moved) row.hist = [{ t: t0.getTime() - Math.max(1, age - 4) * 864e5, who: "Sample teammate", from: due0, to: due, why: OR_WHY[a % 2] }];
       if (stat === "Cancelled") row.cwhy = OR_CWHY[0];
       rows.push(row); }
     const b = rows[6]; rows.push(Object.assign({}, b, { num: b.num + "-1", recv: day(-6), stat: "FA", due0: day(4), due: day(4), ship: null, proof: day(-5), isub: null, frt: null, tax: null, notes: "Replacement for " + b.num, tags: [] }));
-    return { v: 1, seq: N, rows, log: [] };
+    return { v: 2, seq: N, rows, log: [] };
   }
-  function orLoad() { if (orS) return; try { const j = JSON.parse(localStorage.getItem(OR_KEY) || "null"); if (j && j.v === 1 && Array.isArray(j.rows) && Array.isArray(j.log)) orS = j; } catch (e) {} if (!orS) orS = orSeed(); try { orUI.w = JSON.parse(localStorage.getItem(OR_KEY + ".w") || "{}") || {}; } catch (e) {} }
+  function orLoad() { if (orS) return; try { const j = JSON.parse(localStorage.getItem(OR_KEY) || "null"); if (j && (j.v === 1 || j.v === 2) && Array.isArray(j.rows) && Array.isArray(j.log)) orS = j; } catch (e) {} if (!orS) orS = orSeed(); try { orUI.w = JSON.parse(localStorage.getItem(OR_KEY + ".w") || "{}") || {}; } catch (e) {} }
   function orSave(msg) { orUI.t = Date.now(); try { localStorage.setItem(OR_KEY, JSON.stringify(orS)); orFoot("saved", msg); return true; } catch (e) { orFoot("err"); return false; } }
   function orFoot(kind, msg) {
     const f = nxQ("#orft"); if (!f) return; const t = orUI.t ? new Date(orUI.t).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" }) : "";
@@ -6279,9 +6443,9 @@ td .nx-cap{display:inline}
     const el = nxQ("#reg"); if (!el || el.firstChild) return;
     el.innerHTML = `<header class="hd"><h1>Order Register<span class="or-test">Test mode</span></h1><div class="hda">
 <button type="button" class="btn ut prog" data-or="export"><span class="stk"><span class="on">${nxIco("export", 1)}<span>Export</span></span><span><span class="spin" aria-hidden="true"></span><span>Exporting…</span></span><span>${nxIco("check", 1)}<span>Exported</span></span></span></button>
-<button type="button" class="btn pri" data-or="new">${nxIco("plus", 1)}<span>New order</span></button>
+<button type="button" class="btn pri" data-or="new">${nxIco("plus", 1)}<span>New order</span></button><button type="button" class="btn ib nx-th" data-x="theme" aria-label="Switch between light and dark">${nxIco("moon", 1)}${nxIco("sun", 1)}</button>
 <button type="button" class="btn ib" data-or="more" aria-label="More actions" aria-haspopup="menu" aria-expanded="false">${nxIco("more", 1)}</button></div></header>
-<div class="note or-note"><span><b>Test mode.</b> Sample orders, kept in this browser only. Nothing here uses a real job number, saves to SOS, changes the database or notifies anyone.</span><span>Still open with Glenn: which due date scores past on-time, and what PO Amount includes.</span></div>
+<div class="note or-note"><span><b>Test mode.</b> Sample orders only. Nothing is saved to SOS.</span></div>
 <div class="tbar or-bar"><label class="srch">${nxIco("search", 1)}<input class="fld" type="search" id="orq" aria-label="Search test orders" placeholder="Job, customer, PO or note" autocomplete="off"></label>
 ${orSel("or_stat", "Status", [["", "All"], ["pre", "Before SOS"], ["prod", "In production"], ["shipped", "Shipped"], ["cancelled", "Cancelled"]])}${orSel("or_rep", "Rep", [["", "All"]].concat(OR_REPS.map(r => [r, r])))}${orSel("or_grp", "Columns", OR_GRP.map((g, i) => [i ? String(i) : "", g]))}
 <span class="or-sp"></span><div class="or-as"><span id="oras">Trying as</span><div class="seg n2 i0" role="radiogroup" aria-labelledby="oras"><i class="segi" aria-hidden="true"></i><button type="button" role="radio" aria-checked="true" data-or-role="fin">Financial editor</button><button type="button" role="radio" aria-checked="false" data-or-role="mate">Teammate</button></div></div></div>
@@ -6459,14 +6623,14 @@ ${orSel("or_stat", "Status", [["", "All"], ["pre", "Before SOS"], ["prod", "In p
     const host = nxQ("#reg"); if (!host) return; let a = host.querySelector(".insp:not(.or-out)"); const r = orUI.open && orS.rows.find(x => x.num === orUI.open);
     if (!r) { orUI.open = null; if (a) { a.classList.add("or-out"); if (a.animate && !nxCalm()) a.animate([{ opacity: 1, transform: "none" }, { opacity: 0, transform: "translateX(24px)" }], { duration: 180, easing: NX_E }).onfinish = () => a.remove(); else a.remove(); } return; }
     if (!a) { a = document.createElement("aside"); a.className = "insp drawer or-insp"; a.setAttribute("aria-label", "Order details, test mode"); host.appendChild(a); }
-    const i = orRows.indexOf(r), kv = (k, v) => `<div class="kv"><span>${k}</span><span>${v || "–"}</span></div>`, f = (k, ty) => esc(orFmt(r[k], ty)), log = orS.log.filter(l => l.num === r.num).slice(0, 8), when = t => new Date(t).toLocaleString("en-US", { month: "numeric", day: "numeric", hour: "numeric", minute: "2-digit" });
+    const i = orRows.indexOf(r), kv = (k, v) => `<div class="kv"><span>${k}</span><span>${v || "–"}</span></div>`, f = (k, ty) => esc(orFmt(r[k], ty)), log = orS.log.filter(l => l.num === r.num).slice(0, 8), L = r.lines || (r.lines = orLines(r, (parseInt(String(r.num).replace(/\D/g, "").slice(-4), 10) * 37 + 11) % 97)), when = t => new Date(t).toLocaleString("en-US", { month: "numeric", day: "numeric", hour: "numeric", minute: "2-digit" });
     a.innerHTML = `<div class="ih"><h2>${esc(r.num)}</h2><span class="pos">${i >= 0 ? (i + 1) + " of " + orRows.length : ""}</span><span style="flex:1"></span><button type="button" class="btn ib or-up" data-or="prev" aria-label="Previous order"${i <= 0 ? " disabled" : ""}>${nxIco("chev", 1)}</button><button type="button" class="btn ib" data-or="next" aria-label="Next order"${i < 0 || i >= orRows.length - 1 ? " disabled" : ""}>${nxIco("chev", 1)}</button><button type="button" class="btn ib" data-or="close" aria-label="Close order details">${nxIco("close", 1)}</button></div>
 <div class="ibody"><div style="display:flex;flex-direction:column;gap:14px"><div class="cust">${esc(r.cust || "No customer yet")}</div><div class="kf"><div><span>Status</span><span>${esc(r.stat)}</span></div><div><span>Due</span><span>${f("due", "date") || "–"}</span></div><div><span>PO Amount</span><span>${f("amt", "money") || "–"}</span></div><div><span>Sales rep</span><span>${esc(r.rep || "–")}</span></div></div></div>
+<section class="sec or-li"><h3>Line items<span class="cap">${L.length} item${L.length === 1 ? "" : "s"} · ${Number(r.qty || 0).toLocaleString("en-US")} labels</span></h3>${L.length ? `<div class="or-lines">` + L.map((l, n) => `<div class="or-line"><span class="ln">${n + 1}</span><div class="lmain"><b>${esc(l.item)}</b><span>${esc([l.size, l.stock, l.fin].filter(Boolean).join(" · "))}</span></div><div class="lq"><b>${Number(l.qty || 0).toLocaleString("en-US")}</b><span>${money(l.amt || 0)}</span></div></div>`).join("") + `</div>` : `<p class="cap">No line items on this order.</p>`}</section>
 <section class="sec"><h3>Dates</h3>${kv("Date received", f("recv", "date"))}${kv("Original due", f("due0", "date"))}${kv("Due date", f("due", "date"))}${kv("Proof approval", f("proof", "date") + (r.proof && r.proofBy ? " · " + esc(r.proofBy) : ""))}${kv("Shipped", f("ship", "date"))}${r.cwhy ? kv("Cancelled", esc(r.cwhy)) : ""}</section>
-<section class="sec"><h3>Due date history</h3>${(r.hist || []).length ? `<div class="or-hl">` + r.hist.slice().reverse().map(h => `<div><b>${esc(orFmt(h.from, "date"))} to ${esc(orFmt(h.to, "date"))}</b>${h.why ? " · " + esc(h.why) : ""}<br>${esc(h.who)}, ${when(h.t)}</div>`).join("") + `</div>` : `<p class="cap">No changes. The original promised date still stands.</p>`}</section>
-<section class="sec"><h3>Change history</h3>${log.length ? `<div class="or-hl">` + log.map(l => `<div><b>${esc(l.col)}</b>: ${esc(l.from || "blank")} to ${esc(l.to || "blank")}${l.why ? " · " + esc(l.why) : ""}<br>${esc(l.who)}, ${when(l.t)}</div>`).join("") + `</div>` : `<p class="cap">Nothing changed yet in this test.</p>`}</section>
-<section class="sec"><h3>Replacement order</h3><p class="cap">A replacement keeps the original number with -1, -2 and so on.</p><div><button type="button" class="btn" data-or="repl">Add replacement order</button></div></section>
-<p class="cap">Test order. Sample data only.</p></div>`;
+<section class="sec"><h3>Due date history</h3>${(r.hist || []).length ? `<div class="or-hl">` + r.hist.slice().reverse().map(h => `<div><b>${esc(orFmt(h.from, "date"))} to ${esc(orFmt(h.to, "date"))}</b>${h.why ? " · " + esc(h.why) : ""}<br>${esc(h.who)}, ${when(h.t)}</div>`).join("") + `</div>` : `<p class="cap">No changes.</p>`}</section>
+<section class="sec"><h3>Change history</h3>${log.length ? `<div class="or-hl">` + log.map(l => `<div><b>${esc(l.col)}</b>: ${esc(l.from || "blank")} to ${esc(l.to || "blank")}${l.why ? " · " + esc(l.why) : ""}<br>${esc(l.who)}, ${when(l.t)}</div>`).join("") + `</div>` : `<p class="cap">No changes.</p>`}</section>
+<section class="sec"><h3>Replacement order</h3><div><button type="button" class="btn" data-or="repl">Add replacement order</button></div></section></div>`;
   }
   function orClick(e, hit) {
     const reg = nxQ("#reg"); if (!reg || reg.hidden || !reg.contains(e.target)) return false;
@@ -6501,7 +6665,7 @@ ${orSel("or_stat", "Status", [["", "All"], ["pre", "Before SOS"], ["prod", "In p
   function wbDefaults() { wbV = {}; for (const f of wbF.fields) wbV[f.k] = f.type === "yn" ? false : f.def !== undefined ? f.def : ""; }
   function wbMount() {
     const el = nxQ("#wbc"); if (!el || el.firstChild) return;
-    el.innerHTML = `<header class="hd"><h1><span id="wbt">Workbook check</span><span class="or-test">Preview</span></h1><div class="hda"><button type="button" class="btn ut" data-wb="clear">Clear</button></div></header>
+    el.innerHTML = `<header class="hd"><h1><span id="wbt">Workbook check</span><span class="or-test">Preview</span></h1><div class="hda"><button type="button" class="btn ut" data-wb="clear">Clear</button><button type="button" class="btn ib nx-th" data-x="theme" aria-label="Switch between light and dark">${nxIco("moon", 1)}${nxIco("sun", 1)}</button></div></header>
 <div class="note or-note" id="wbabout" hidden></div>
 <div class="wb-body"><section class="wb-form" aria-label="The item, as typed on the workbook"></section>
 <section class="wb-res" aria-label="The answer"><div id="wbmsg" aria-live="polite"></div><div id="wbtbl"></div>
@@ -6570,6 +6734,213 @@ ${orSel("or_stat", "Status", [["", "All"], ["pre", "Before SOS"], ["prod", "In p
   }
   function wbLeave() { clearTimeout(wbT); }
   // WBC-END
+  // ALL-START
+  // All open, Held and Ready to ship in the new look: one screen with a tab for each stage (Taylor's layout, Dec 30).
+  // Presentation only. The jobs, their stage, their urgency and the search are the page's own (jobs, isHeld, isPinned, classify, matchQ);
+  // a row opens the page's own order panel. What each person sets under View is kept in their browser.
+  const AL_KEY = "hl.nxview", AL_TABS = [["all", "All"], ["held", "Held"], ["prod", "In production"], ["ready", "Ready to ship"]], AL_TILES = [["", "Open orders"], ["late", "Overdue"], ["today", "Due today"], ["soon", "Next 2 days"]];
+  const AL_COLS = [["station", "Station"], ["rep", "Rep"], ["po", "PO"], ["item", "Item"], ["due", "Due"], ["amount", "Amount"]], AL_GROUPS = [["station", "Station"], ["rep", "Rep"], ["customer", "Customer"], ["none", "None"]];
+  var alUI = { tab: "all", tile: "", q: "", station: "", rep: "", sk: "dueDate", sd: 1, closed: {}, view: null, pop: false, list: [] };
+  const alOn = () => nxOn() && !cust && !document.body.classList.contains("tv") && (view === "all" || view === "held" || view === "ready");
+  const alEl = s => nxQ("#allo " + s), alStage = j => isPinned(j) ? "prod" : isHeld(j) ? "held" : j.stage === "ready" ? "ready" : j.stage === "production" ? "prod" : "";
+  const alCount = () => { const seen = new Set(); for (const j of [...jobs, ...closedJobs.filter(isPinned)]) if (alStage(j)) seen.add(j.orderNum); return seen.size; };
+  const alUrg = c => c.cls === "late" ? "late" : c.cls === "today" ? "today" : c.cls === "soon" ? "soon" : "";
+  function alView() {
+    if (alUI.view) return alUI.view; let v = {}; try { v = JSON.parse(localStorage.getItem(AL_KEY) || "{}") || {}; } catch (e) {}
+    return (alUI.view = { g: AL_GROUPS.some(g => g[0] === v.g) ? v.g : "station", d: v.d === "k" ? "k" : "c", cols: Object.assign({ station: 1, rep: 1, po: 1, item: 0, due: 1, amount: 1 }, v.cols && typeof v.cols === "object" ? v.cols : {}) });
+  }
+  const alKeep = () => { try { localStorage.setItem(AL_KEY, JSON.stringify(alUI.view)); } catch (e) {} };
+  function alMount() {
+    const el = nxQ("#allo"); if (!el || el.firstChild) return;
+    const sel = (k, t) => `<label class="sel"><span class="fl">${t}</span><span class="sw"><span class="pl">${t}</span><span class="pv">All</span><button type="button" class="ddb" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-label="${t}: All" data-dd="${k}"></button><svg viewBox="0 0 16 16" aria-hidden="true">${NX_IC.chev || ""}</svg></span></label>`;
+    el.innerHTML = `<header class="hd"><h1 id="alh1">All open</h1><div class="hda"><button type="button" class="btn ib nx-th" data-x="theme" aria-label="Switch between light and dark">${nxIco("moon", 1)}${nxIco("sun", 1)}</button><button type="button" class="btn ib" data-al="more" aria-label="More actions" aria-haspopup="menu" aria-expanded="false">${nxIco("more", 1)}</button></div></header>
+<div class="al-tiles" role="group" aria-label="Filter by due date">${AL_TILES.map(([k, t]) => `<button type="button" class="al-tile${k ? " " + k : ""}" data-altile="${k}" aria-pressed="${k === alUI.tile}"><span class="l">${t}</span>${nxIco("check", 1)}<span class="c">–</span><span class="a">–</span></button>`).join("")}</div>
+<div class="al-row"><div class="seg n4 i0 al-tabs" role="radiogroup" aria-label="Stage"><i class="segi" aria-hidden="true"></i>${AL_TABS.map(([k, t]) => `<button type="button" role="radio" aria-checked="false" data-altab="${k}">${t}<span class="al-n"></span></button>`).join("")}</div>
+<button type="button" class="btn al-view" data-al="view" aria-haspopup="dialog" aria-expanded="false">${nxIco("view", 1)}<span>View</span></button></div>
+<div class="tbar al-bar"><label class="srch">${nxIco("search", 1)}<input class="fld" type="search" id="alq" aria-label="Search open orders" placeholder="Job, customer, PO or item" autocomplete="off"></label>${sel("al_station", "Station")}${sel("al_rep", "Rep")}</div>
+<section class="tw" aria-label="Open orders"><div class="rows al-rows"><table class="tb al-tb"><thead class="thd"><tr class="tr"></tr></thead><tbody class="tbd"></tbody></table><div id="alest"></div></div>
+<div class="tot al-tot"><div class="cnt"></div><div class="al-asof"></div><div class="sumv">Total<b>–</b></div></div></section>`;
+    el.addEventListener("input", e => { if (e.target.id === "alq") { alUI.q = e.target.value; alRender(); } });
+    el.addEventListener("change", e => { const b = e.target.closest && e.target.closest(".ddb"), c = e.target.closest && e.target.closest("[data-alc]");
+      if (c) { alView().cols[c.dataset.alc] = c.checked ? 1 : 0; alKeep(); alRender(); return; }
+      if (!b || !e.detail) return; if (b.dataset.dd === "al_station") alUI.station = e.detail.value; else if (b.dataset.dd === "al_rep") alUI.rep = e.detail.value; else return; alRender(); });
+  }
+  function alRender() {
+    const el = nxQ("#allo"); if (!el || el.hidden) return; alMount(); const V = alView(), q = alUI.q.trim().toLowerCase();
+    // the nav item chooses the tab: Held and Ready to ship land on their own tab; All open keeps All or In production
+    if (view === "held") alUI.tab = "held"; else if (view === "ready") alUI.tab = "ready"; else if (alUI.tab === "held" || alUI.tab === "ready") alUI.tab = "all";
+    const seen = new Set(), pool = []; for (const j of [...jobs, ...closedJobs.filter(isPinned)]) { const s = alStage(j); if (!s || seen.has(j.orderNum)) continue; seen.add(j.orderNum); pool.push(Object.assign({}, j, { _c: classify(j), _s: s })); }
+    const st = [...new Set(pool.map(j => j.location).filter(Boolean))].sort((a, b) => (LOC_ORDER.indexOf(a) - LOC_ORDER.indexOf(b)) || a.localeCompare(b)), reps = [...new Set(pool.map(j => j.rep || "").filter(Boolean))].sort();
+    if (alUI.station && !st.includes(alUI.station)) alUI.station = ""; if (alUI.rep && !reps.includes(alUI.rep)) alUI.rep = "";
+    nxDD.al_station = { label: "Station", opts: [["", "All"]].concat(st.map(x => [x, nxStation(x)])) }; nxDD.al_rep = { label: "Rep", opts: [["", "All"]].concat(reps.map(x => [x, x])) };
+    for (const [k, v] of [["al_station", alUI.station], ["al_rep", alUI.rep]]) { const b = alEl(`.ddb[data-dd="${k}"]`), o = nxDD[k].opts.find(x => x[0] === v), sw = b.closest(".sw"); b.setAttribute("data-value", v); sw.querySelector(".pv").textContent = v && o ? o[1] : "All"; sw.classList.toggle("on", !!v); b.setAttribute("aria-label", nxDD[k].label + ": " + (v && o ? o[1] : "All")); }
+    const base = pool.filter(j => (!q || matchQ(j, q)) && (!alUI.station || j.location === alUI.station) && (!alUI.rep || (j.rep || "") === alUI.rep));
+    const staged = base.filter(j => alUI.tab === "all" || j._s === alUI.tab), list = staged.filter(j => !alUI.tile || alUrg(j._c) === alUI.tile);
+    alEl("#alh1").textContent = view === "held" ? "Held" : view === "ready" ? "Ready to ship" : "All open";
+    // tiles and tabs
+    for (const b of el.querySelectorAll(".al-tile")) { const k = b.dataset.altile, g = k ? staged.filter(j => alUrg(j._c) === k) : staged; b.setAttribute("aria-pressed", String(k === alUI.tile));
+      if (firstLoadDone) { nxNum(b.querySelector(".c"), g.length, v => String(Math.round(v))); nxNum(b.querySelector(".a"), nxCents(g), money); } else { b.querySelector(".c").textContent = "–"; b.querySelector(".a").textContent = "–"; } }
+    { const seg = alEl(".al-tabs"), now = AL_TABS.findIndex(t => t[0] === alUI.tab); [...seg.querySelectorAll("button")].forEach((b, n) => { b.querySelector(".al-n").textContent = firstLoadDone ? String(AL_TABS[n][0] === "all" ? base.length : base.filter(j => j._s === AL_TABS[n][0]).length) : ""; });
+      if (!seg.querySelector('[aria-checked="true"]')) { seg.className = "seg n4 al-tabs i" + now; seg.querySelectorAll("button")[now].setAttribute("aria-checked", "true"); } else nxSegSet(seg, now); }
+    // columns as set under View; the grouped column is left out, since each group already names it
+    const cols = [["orderNum", "Job", "w-job"], ["customer", "Customer", ""]].concat([["station", "location", "Station", "w-st"], ["rep", "rep", "Rep", "w-rep"], ["po", "customerPO", "PO", "w-po"], ["item", "item", "Item", ""], ["due", "dueDate", "Due", "w-due"], ["amount", "amount", "Amount", "w-amt n"]].filter(c => V.cols[c[0]] && !(V.g === "station" && c[0] === "station") && !(V.g === "rep" && c[0] === "rep")).map(c => [c[1], c[2], c[3]]));
+    if (V.g === "customer") cols.splice(1, 1);
+    alEl("thead tr").innerHTML = cols.map(([k, t, c]) => `<th scope="col" class="th${c ? " " + c : ""}" data-alsort="${k}"${alUI.sk === k ? ` aria-sort="${alUI.sd > 0 ? "ascending" : "descending"}"` : ""}><button type="button" class="sb">${t}<svg class="ic" viewBox="0 0 16 16" aria-hidden="true">${NX_IC.sort || ""}</svg></button></th>`).join("");
+    const item = j => { const L = (j.details && j.details.lines) || []; return L.length ? (L[0].item || "") + (L.length > 1 ? " +" + (L.length - 1) : "") : ""; }, val = (j, k) => k === "item" ? item(j) : k === "amount" ? Number(j.amount) || 0 : k === "location" ? LOC_ORDER.indexOf(j.location) : (j[k] || "");
+    list.sort((a, b) => { const x = val(a, alUI.sk), y = val(b, alUI.sk); return ((typeof x === "number" ? x - y : String(x).localeCompare(String(y), undefined, { numeric: true })) * alUI.sd) || String(a.dueDate).localeCompare(String(b.dueDate)) || a.orderNum.localeCompare(b.orderNum); });
+    const gk = j => V.g === "station" ? (j.location || "") : V.g === "rep" ? (j.rep || "") : V.g === "customer" ? j.customer : "", gname = k => V.g === "station" ? (k ? nxStation(k) : "No location") : k || (V.g === "rep" ? "No rep" : "–");
+    const keys = V.g === "none" ? [""] : [...new Set(list.map(gk))].sort((a, b) => V.g === "station" ? ((LOC_ORDER.indexOf(a) < 0 ? 99 : LOC_ORDER.indexOf(a)) - (LOC_ORDER.indexOf(b) < 0 ? 99 : LOC_ORDER.indexOf(b))) || a.localeCompare(b) : a.localeCompare(b));
+    const note = n => n ? `<span class="nx-nt" title="${n} note${n === 1 ? "" : "s"} on this order" aria-label="${n} note${n === 1 ? "" : "s"}">${nxIco("note", 1)}</span>` : "";
+    const cell = (j, k) => { const c = j._c;
+      if (k === "orderNum") { const n = ((notes[j.orderNum] || {}).notes || []).length; return `<td class="td"><button type="button" class="jb" aria-label="Open job ${esc(j.orderNum)}, ${esc(j.customer)}">${esc(j.orderNum)}</button>${note(n)}</td>`; }
+      if (k === "customer") return `<td class="td" title="${esc(j.customer)}">${esc(j.customer)}</td>`;
+      if (k === "location") return `<td class="td" title="${esc(j.location || "")}">${esc(nxStation(j.location))}</td>`;
+      if (k === "rep") return `<td class="td q" title="${esc(j.rep || "")}">${esc(j.rep || "–")}</td>`;
+      if (k === "customerPO") return `<td class="td q" title="${esc(j.customerPO || "")}">${esc(j.customerPO || "–")}</td>`;
+      if (k === "item") return `<td class="td q" title="${esc(item(j))}">${esc(item(j) || "–")}</td>`;
+      if (k === "dueDate") { const late = c.cls === "late" && c.delta < 0, u = late ? `${-c.delta} day${c.delta === -1 ? "" : "s"} late` : c.cls === "today" ? "Due today" : c.cls === "soon" && c.delta === 1 ? "Tomorrow" : ""; return `<td class="td"><span class="dd">${esc(nxDay(j.dueDate))}</span>${u ? `<span class="urg${late ? " late" : c.cls === "today" ? " today" : ""}">${u}</span>` : ""}</td>`; }
+      return `<td class="td n"><b>${money(Number(j.amount) || 0)}</b></td>`; };
+    alEl("tbody").innerHTML = keys.map(k => { const g = V.g === "none" ? list : list.filter(j => gk(j) === k), shut = !!alUI.closed[V.g + ":" + k];
+      return (V.g === "none" ? "" : `<tr class="tr al-g"><td class="td" colspan="${cols.length}"><div class="al-gr"><button type="button" class="al-gb" data-alg="${esc(k)}" aria-expanded="${!shut}"><svg class="nx-chev" viewBox="0 0 16 16" aria-hidden="true">${NX_IC.chev || ""}</svg><b>${esc(gname(k))}</b><span>${g.length} job${g.length === 1 ? "" : "s"}</span></button><span class="al-ga">${money(nxCents(g))}</span></div></td></tr>`)
+        + (shut ? "" : g.map(j => `<tr class="tr" data-id="${esc(j.orderNum)}" aria-current="${openJob === j.orderNum}">${cols.map(c => cell(j, c[0])).join("")}</tr>`).join("")); }).join("");
+    alUI.list = list; alUI.cols = cols; el.classList.toggle("al-k", V.d === "k");
+    const filtered = !!(q || alUI.station || alUI.rep || alUI.tile);
+    alEl("#alest").innerHTML = list.length || !firstLoadDone ? "" : `<div class="empty"><h2>No jobs match</h2><p>${filtered ? "Nothing here fits this search and these filters." : "Nothing is open at this stage."}</p>${filtered ? `<button type="button" class="btn" data-al="reset">Reset filters</button>` : ""}</div>`;
+    alEl(".cnt").innerHTML = !firstLoadDone ? `<span>Loading jobs</span>` : `<span>${filtered ? list.length + " of " + staged.length : list.length} job${(filtered ? staged.length : list.length) === 1 ? "" : "s"}</span>` + (filtered ? `<button type="button" class="lnk" data-al="reset">Reset filters</button>` : "");
+    alEl(".al-asof").textContent = ($("#freshText") || {}).textContent || "";
+    { const tv = alEl(".sumv"); tv.firstChild.textContent = filtered ? "Filtered total" : "Total"; if (firstLoadDone) nxNum(tv.querySelector("b"), nxCents(list), money); else tv.querySelector("b").textContent = "–"; }
+    if (alUI.pop) alPopFill();
+  }
+  // Table view: how the list is grouped, how tall its rows are and which columns show. One person's choice, kept in their browser.
+  function alPopFill() {
+    const p = alEl(".al-pop"); if (!p) return; const V = alView(), gi = AL_GROUPS.findIndex(g => g[0] === V.g), ck = (k, t, fixed, why) => `<label class="al-ck${fixed ? " off" : ""}"><input type="checkbox"${fixed ? " disabled" : ` data-alc="${k}"`}${(fixed && !why) || (!fixed && V.cols[k]) ? " checked" : ""}><span>${t}</span>${fixed ? `<i>${why || "Fixed"}</i>` : ""}</label>`;
+    const body = p.querySelector(".al-pb"), had = body.firstChild;
+    if (!had) body.innerHTML = `<div class="al-ps"><div class="al-pl" id="alg">Group by</div><div class="seg n4 i${gi}" role="radiogroup" aria-labelledby="alg"><i class="segi" aria-hidden="true"></i>${AL_GROUPS.map(([k, t], n) => `<button type="button" role="radio" aria-checked="${n === gi}" data-algrp="${k}">${t}</button>`).join("")}</div></div>
+<div class="al-ps"><div class="al-pl" id="ald">Row density</div><div class="seg n2 i${V.d === "k" ? 1 : 0}" role="radiogroup" aria-labelledby="ald"><i class="segi" aria-hidden="true"></i><button type="button" role="radio" aria-checked="${V.d !== "k"}" data-alden="c">Comfortable</button><button type="button" role="radio" aria-checked="${V.d === "k"}" data-alden="k">Compact</button></div></div>
+<div class="al-ps"><div class="al-pl">Columns</div><div class="al-cols"></div></div>`;
+    else { nxSegSet(body.querySelectorAll(".seg")[0], gi); nxSegSet(body.querySelectorAll(".seg")[1], V.d === "k" ? 1 : 0); }
+    // the column list is rebuilt only when the grouping changes, so a tick keeps the keyboard where it is
+    const cl = body.querySelector(".al-cols"); if (cl.dataset.g !== V.g) { cl.dataset.g = V.g; cl.innerHTML = ck("", "Job", 1) + ck("", "Customer", 1, V.g === "customer" ? "Grouped" : "") + AL_COLS.map(([k, t]) => (V.g === k ? ck(k, t, 1, "Grouped") : ck(k, t))).join(""); }
+    else for (const c of cl.querySelectorAll("[data-alc]")) c.checked = !!V.cols[c.dataset.alc];
+  }
+  function alPop(open, focus) {
+    const el = nxQ("#allo"), b = alEl('[data-al="view"]'); if (!el || !b) return; let p = el.querySelector(".al-pop");
+    if (!open) { if (p) { alUI.pop = false; b.setAttribute("aria-expanded", "false"); const done = () => p.remove(); if (p.animate && !nxCalm()) p.animate([{ opacity: 1, transform: "none" }, { opacity: 0, transform: "translateY(-6px) scale(.98)" }], { duration: 140, easing: NX_E }).onfinish = done; else done(); p.classList.add("out"); if (focus) b.focus({ preventScroll: true }); } return; }
+    if (p && !p.classList.contains("out")) return; nxDdClose(false); nxMoreClose();
+    p = document.createElement("div"); p.className = "al-pop"; p.setAttribute("role", "dialog"); p.setAttribute("aria-label", "Table view");
+    p.innerHTML = `<div class="al-ph"><h2>Table view</h2><button type="button" class="btn ib" data-al="viewx" aria-label="Close table view">${nxIco("close", 1)}</button></div><div class="al-pb"></div><div class="al-pf"><span>Saved on this browser</span><button type="button" class="lnk" data-al="viewreset">Reset view</button></div>`;
+    el.appendChild(p); alUI.pop = true; b.setAttribute("aria-expanded", "true"); alPopFill();
+    const r = b.getBoundingClientRect(), er = el.getBoundingClientRect(); p.style.top = (r.bottom - er.top + 8) + "px"; p.style.right = Math.max(8, er.right - r.right) + "px"; p.style.maxHeight = Math.max(240, window.innerHeight - r.bottom - 24) + "px";
+    p.querySelector("[data-algrp][aria-checked=true]").focus({ preventScroll: true });
+  }
+  const alAway = e => { if (!alUI.pop) return; const p = alEl(".al-pop"); if (p && !p.contains(e.target) && !(e.target.closest && e.target.closest('[data-al="view"]'))) alPop(false); };
+  function alExport() {
+    const q = v => { v = v == null ? "" : String(v); if (/^[=+\-@]/.test(v)) v = "'" + v; return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }, cols = [["orderNum", "Job"], ["customer", "Customer"], ["location", "Station"], ["rep", "Rep"], ["customerPO", "PO"], ["dueDate", "Due"], ["_s", "Stage"], ["amount", "Amount"]];
+    const out = [cols.map(c => c[1]).join(",")].concat(alUI.list.map(j => cols.map(([k]) => k === "amount" ? (Number(j.amount) || 0).toFixed(2) : q(k === "location" ? nxStation(j.location) : k === "_s" ? (AL_TABS.find(t => t[0] === j._s) || [])[1] : j[k])).join(",")));
+    const a = document.createElement("a"), url = URL.createObjectURL(new Blob(["\ufeff" + out.join("\r\n")], { type: "text/csv" })); a.href = url; a.download = "husky-open-orders-" + todayISO() + ".csv"; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 4000);
+  }
+  function alClick(e, hit) {
+    const el = nxQ("#allo"); if (!el || el.hidden || !el.contains(e.target)) return false; const V = alView();
+    const t = hit("[data-altile]"); if (t) { alUI.tile = alUI.tile === t.dataset.altile ? "" : t.dataset.altile; nxTap(); alRender(); return true; }
+    const tb = hit("[data-altab]"); if (tb) { const k = tb.dataset.altab; if (k === alUI.tab) return true; alUI.tab = k; nxTap(); const v = k === "held" ? "held" : k === "ready" ? "ready" : "all"; if (v !== view) setView(v); else alRender(); return true; }
+    const g = hit("[data-algrp]"); if (g) { V.g = g.dataset.algrp; alKeep(); nxTap(); alRender(); return true; }
+    const d = hit("[data-alden]"); if (d) { V.d = d.dataset.alden; alKeep(); nxTap(); alRender(); return true; }
+    const gb = hit("[data-alg]"); if (gb) { const k = V.g + ":" + gb.dataset.alg; alUI.closed[k] = !alUI.closed[k]; alRender(); return true; }
+    const s = hit("[data-alsort]"); if (s) { const k = s.dataset.alsort; if (alUI.sk === k) alUI.sd = -alUI.sd; else { alUI.sk = k; alUI.sd = 1; } alRender(); return true; }
+    const a = hit("[data-al]"); if (a) { const k = a.dataset.al;
+      if (k === "view") alPop(!alUI.pop); else if (k === "viewx") alPop(false, true); else if (k === "viewreset") { alUI.view = null; try { localStorage.removeItem(AL_KEY); } catch (x) {} alUI.closed = {}; alEl(".al-pb").innerHTML = ""; alRender(); }
+      else if (k === "reset") { alUI.q = alUI.station = alUI.rep = alUI.tile = ""; alEl("#alq").value = ""; alRender(); }
+      else if (k === "more") { a.setAttribute("aria-expanded", "true"); orMenu(a, "", [["Export what is listed", "export"], ["Refresh", "refresh"], ["Print sheet", "print"]], v => { a.setAttribute("aria-expanded", "false"); if (v === "export") alExport(); else $(v === "refresh" ? "#refreshBtn" : "#printBtn").click(); }); }
+      return true; }
+    const tr = hit("tr.tr[data-id]"); if (tr) { openJob = openJob === tr.dataset.id ? null : tr.dataset.id; renderRows(); return true; }
+    return false;
+  }
+  // ALL-END
+  // MQ-START
+  // Machine queues, preview only: what is waiting at each station, laid out for the 10.5 inch iPads on the floor (1112 x 834 across, 834 x 1112 upright).
+  // Read only, and live: the same jobs as the board (in production, by their SOS location), redrawn at every refresh. Nothing here moves a job or writes anywhere.
+  const MQ_KEY = "hl.nxmq";
+  var mqUI = { st: null, bare: false };
+  const mqEl = s => nxQ("#mq " + s);
+  function mqState() { if (mqUI.st === null) { mqUI.st = ""; try { const v = JSON.parse(localStorage.getItem(MQ_KEY) || "{}") || {}; if (typeof v.st === "string") mqUI.st = v.st; mqUI.bare = !!v.bare; } catch (e) {} } return mqUI; }
+  const mqKeep = () => { try { localStorage.setItem(MQ_KEY, JSON.stringify({ st: mqUI.st, bare: mqUI.bare })); } catch (e) {} };
+  function mqMount() {
+    const el = nxQ("#mq"); if (!el || el.firstChild) return;
+    el.innerHTML = `<header class="hd"><h1 id="mqh1">Machine queues</h1><div class="hda"><button type="button" class="btn ut" data-mq="bare" aria-pressed="false">${nxIco("hide", 1)}<span>Station mode</span></button><button type="button" class="btn ib nx-th" data-x="theme" aria-label="Switch between light and dark">${nxIco("moon", 1)}${nxIco("sun", 1)}</button></div></header>
+<div class="mq-tabs nx-tabs" role="tablist" aria-label="Stations"></div>
+<div class="mq-sum" aria-live="polite"></div>
+<section class="tw" aria-label="Queue"><div class="rows mq-rows"></div></section>
+<div class="ft" id="mqft"></div>`;
+    if (typeof ResizeObserver === "function") new ResizeObserver(mqInk).observe(mqEl(".mq-tabs"));
+  }
+  // The underline sits under the chosen station. When the layout changes (the side menu hides, the iPad turns) it is put back without travelling.
+  function mqInk() { const tabs = mqEl(".mq-tabs"), ink = tabs && tabs.querySelector(".nx-ink"), b = tabs && tabs.querySelector('[aria-selected="true"]'); if (!ink || !b || !b.offsetWidth) return; const L = b.offsetLeft + "px", R = (tabs.clientWidth - b.offsetLeft - b.offsetWidth) + "px"; if (ink.style.left === L && ink.style.right === R) return; ink.className = "nx-ink"; ink.style.left = L; ink.style.right = R; }
+  function mqRender() {
+    const el = nxQ("#mq"); if (!el || el.hidden) return; mqMount(); const S = mqState();
+    const pool = [...jobs.filter(j => j.stage === "production" || isPinned(j)), ...closedJobs.filter(isPinned)].map(j => Object.assign({}, j, { _c: classify(j) }));
+    const rank = c => c.cls === "late" ? 0 : c.cls === "today" ? 1 : 2, by = (a, b) => (rank(a._c) - rank(b._c)) || String(a.dueDate).localeCompare(String(b.dueDate)) || a.orderNum.localeCompare(b.orderNum);
+    const sts = [...new Set(pool.map(j => j.location || ""))].sort((a, b) => ((LOC_ORDER.indexOf(a) < 0 ? 99 : LOC_ORDER.indexOf(a)) - (LOC_ORDER.indexOf(b) < 0 ? 99 : LOC_ORDER.indexOf(b))) || a.localeCompare(b));
+    if (S.st && !sts.includes(S.st)) { sts.push(S.st); sts.sort((a, b) => ((LOC_ORDER.indexOf(a) < 0 ? 99 : LOC_ORDER.indexOf(a)) - (LOC_ORDER.indexOf(b) < 0 ? 99 : LOC_ORDER.indexOf(b))) || a.localeCompare(b)); } // an iPad stays on its station even when that queue is empty
+    const at = k => pool.filter(j => (j.location || "") === k).sort(by), late = l => l.filter(j => j._c.cls === "late").length, today = l => l.filter(j => j._c.cls === "today").length;
+    nxQ("#app").classList.toggle("nx-bare", S.bare); const bb = mqEl('[data-mq="bare"]'); bb.setAttribute("aria-pressed", String(S.bare)); bb.lastElementChild.textContent = S.bare ? "Show menu" : "Station mode";
+    // station tabs: every station that holds a job, in floor order
+    const tabs = mqEl(".mq-tabs"), want = [""].concat(sts), sig = want.map(k => k + ":" + (k ? at(k).length : pool.length)).join("|");
+    if (tabs.dataset.sig !== sig) { tabs.dataset.sig = sig; tabs.innerHTML = want.map(k => `<button type="button" role="tab" data-mqst="${esc(k)}" aria-selected="${k === S.st}">${k ? esc(nxStation(k)) : "All stations"}<span class="al-n">${k ? at(k).length : pool.length}</span></button>`).join("") + `<i class="nx-ink"></i>`; mqInk(); }
+    else { const bs = [...tabs.querySelectorAll("button")], now = want.indexOf(S.st); if (bs[now] && bs[now].getAttribute("aria-selected") !== "true") { nxInk(tabs, now); bs[now].scrollIntoView({ block: "nearest", inline: "nearest" }); } else mqInk(); }
+    const rows = mqEl(".mq-rows"), due = j => { const c = j._c, lt = c.cls === "late" && c.delta < 0, u = lt ? `${-c.delta} day${c.delta === -1 ? "" : "s"} late` : c.cls === "today" ? "Due today" : c.cls === "soon" && c.delta === 1 ? "Tomorrow" : ""; return `<span class="mq-due"><b>${esc(nxDay(j.dueDate))}</b>${u ? `<span class="urg${lt ? " late" : c.cls === "today" ? " today" : ""}">${u}</span>` : ""}</span>`; };
+    mqEl("#mqh1").textContent = S.st ? nxStation(S.st) : "Machine queues";
+    if (!S.st) { // every station at a glance: how much is waiting, and how urgent
+      mqEl(".mq-sum").innerHTML = firstLoadDone ? `<b>${pool.length}</b> job${pool.length === 1 ? "" : "s"} in production<span class="mq-dot"></span><b class="late">${late(pool)}</b> late<span class="mq-dot"></span><b class="today">${today(pool)}</b> due today` : "Loading jobs";
+      rows.innerHTML = sts.length ? `<div class="mq-grid">` + sts.map(k => { const l = at(k), n = l[0]; return `<button type="button" class="mq-card" data-mqst="${esc(k)}"><span class="mq-cn">${esc(k ? nxStation(k) : "No location")}</span><span class="mq-cc">${l.length}<small>job${l.length === 1 ? "" : "s"}</small></span><span class="mq-cs">${late(l) ? `<b class="late">${late(l)} late</b>` : ""}${today(l) ? `<b class="today">${today(l)} due today</b>` : ""}${!late(l) && !today(l) ? `<span>Nothing late or due today</span>` : ""}</span><span class="mq-cx">${n ? "Next: " + esc(n.orderNum) + ", due " + esc(nxDay(n.dueDate)) : ""}</span></button>`; }).join("") + `</div>` : (firstLoadDone ? `<div class="empty"><p>Nothing is in production right now.</p></div>` : "");
+    } else { const l = at(S.st);
+      mqEl(".mq-sum").innerHTML = `<b>${l.length}</b> job${l.length === 1 ? "" : "s"} waiting<span class="mq-dot"></span><b class="late">${late(l)}</b> late<span class="mq-dot"></span><b class="today">${today(l)}</b> due today`;
+      rows.innerHTML = l.length ? `<ol class="mq-list">` + l.map((j, n) => { const L = (j.details && j.details.lines) || [], N = notes[j.orderNum] || {}, it = L.length ? (L[0].item || "") + (L.length > 1 ? " +" + (L.length - 1) + " more" : "") : "";
+        return `<li><button type="button" class="mq-row${n ? "" : " next"}" data-id="${esc(j.orderNum)}" aria-label="Open job ${esc(j.orderNum)}, ${esc(j.customer)}"><span class="mq-n">${n + 1}</span><span class="mq-m"><span class="mq-j">${esc(j.orderNum)}${n ? "" : `<i>Up next</i>`}${(N.notes || []).length ? nxIco("note", 1) : ""}</span><span class="mq-c">${esc(j.customer)}</span>${it || j.customerPO ? `<span class="mq-i">${esc([it, j.customerPO ? "PO " + j.customerPO : ""].filter(Boolean).join(" · "))}</span>` : ""}</span>${due(j)}</button></li>`; }).join("") + `</ol>` : `<div class="empty"><p>Nothing is waiting at this station.</p></div>`; }
+    mqEl("#mqft").textContent = ($("#freshText") || {}).textContent || "";
+  }
+  function mqClick(e, hit) {
+    const el = nxQ("#mq"); if (!el || el.hidden || !el.contains(e.target)) return false; const S = mqState();
+    const s = hit("[data-mqst]"); if (s) { S.st = s.dataset.mqst; mqKeep(); nxTap(); mqRender(); mqEl(".mq-rows").scrollTop = 0; return true; }
+    const b = hit('[data-mq="bare"]'); if (b) { S.bare = !S.bare; mqKeep(); mqRender(); return true; }
+    const r = hit(".mq-row[data-id]"); if (r) { openJob = openJob === r.dataset.id ? null : r.dataset.id; renderRows(); return true; }
+    return false;
+  }
+  // MQ-END
+  // LG-START
+  // The page's own screens that are not rebuilt yet, while the new look is on. Presentation only:
+  // their tab rows get the elastic indicator, their plain selects open the shared menu (each one still sets the page's own control,
+  // so the page's own handler does the work), and the reports' method note folds under "How this is calculated".
+  var lgObs = null, lgT = 0, lgPos = new Map(), lgSel = new WeakMap(), lgN = 0;
+  function lgScan() {
+    lgT = 0; if (!nxOn() || !nxRoot) return; const seen = {};
+    for (const seg of document.querySelectorAll(".seg")) { if (seg.closest("#hkApp") || !seg.offsetParent) continue;
+      const base = seg.className.replace(/\s*nx-seg\b/, ""), key = base + "|" + (seen[base] = (seen[base] || 0) + 1), ul = seg.classList.contains("rep-tabs"), b = seg.querySelector(':scope > button[aria-pressed="true"]'); let ind = seg.querySelector(":scope > .nx-li");
+      if (!ind) { ind = document.createElement("i"); ind.className = "nx-li"; ind.setAttribute("aria-hidden", "true"); seg.insertBefore(ind, seg.firstChild); seg.classList.add("nx-seg"); }
+      if (!b) { ind.style.opacity = "0"; continue; }
+      const L = b.offsetLeft, R = seg.clientWidth - b.offsetLeft - b.offsetWidth, T = ul ? b.offsetTop + b.offsetHeight - 2 : b.offsetTop, was = lgPos.get(key), now = L + "," + R + "," + T; if (ind.dataset.at === now) continue;
+      ind.style.top = T + "px"; ind.style.height = (ul ? 2 : b.offsetHeight) + "px";
+      if (was && was !== now && ind.dataset.at === undefined && !nxCalm()) { const p = was.split(","); ind.style.transition = "none"; ind.style.left = p[0] + "px"; ind.style.right = p[1] + "px"; void ind.offsetWidth; ind.style.transition = ""; }
+      ind.className = "nx-li" + (ind.dataset.at || was ? (L > +(ind.dataset.at || was).split(",")[0] ? " mr" : " ml") : ""); ind.style.opacity = "1"; ind.style.left = L + "px"; ind.style.right = R + "px"; ind.dataset.at = now; lgPos.set(key, now); }
+    for (const sel of document.querySelectorAll("select")) { if (sel.closest("#hkApp")) continue; let p = lgSel.get(sel);
+      if (!p || !p.isConnected) { p = document.createElement("button"); p.type = "button"; p.className = "nx-ls"; p.setAttribute("aria-haspopup", "listbox"); p.setAttribute("aria-expanded", "false"); p.setAttribute("data-dd", "lg"); p.innerHTML = `<span class="pv"></span><svg viewBox="0 0 16 16" aria-hidden="true">${NX_IC.chev || ""}</svg>`; p._sel = sel; sel.classList.add("nx-lsn"); sel.setAttribute("tabindex", "-1"); sel.after(p); lgSel.set(sel, p); }
+      const t = (sel.selectedOptions[0] || {}).textContent || "", lab = sel.getAttribute("aria-label") || (sel.labels && sel.labels[0] ? sel.labels[0].textContent.replace(t, "").trim().split("\n")[0].slice(0, 40) : "") || "Choose";
+      if (p.firstChild.textContent !== t) p.firstChild.textContent = t; if (p.hidden !== !!sel.hidden) p.hidden = !!sel.hidden; if (p.disabled !== sel.disabled) p.disabled = sel.disabled; if (p.getAttribute("aria-label") !== lab + ": " + t) p.setAttribute("aria-label", lab + ": " + t); }
+    { const dh = document.getElementById("qDHint"); if (dh) dh.classList.toggle("nx-quiet", dh.textContent === "Prices update as you type."); } // the quoter's status line speaks only when there is something to fix
+    for (const h of document.querySelectorAll(".hint")) { if (h.classList.contains("nx-how") || !/On-time figures count/.test(h.textContent)) continue; h.classList.add("nx-how");
+      const d = document.createElement("details"); d.className = "nx-howd"; d.innerHTML = `<summary>How this is calculated</summary><p></p>`; d.lastChild.textContent = h.textContent; h.after(d); }
+  }
+  const lgLater = () => { if (!lgT) lgT = requestAnimationFrame(lgScan); };
+  const lgClick = e => { const p = e.target.closest && e.target.closest(".nx-ls"); if (!p || p.disabled || !p._sel || !nxRoot) return; e.preventDefault(); const sel = p._sel, opts = [];
+    for (const o of sel.options) if (!o.disabled || o.selected) opts.push([o.value, o.textContent, o.parentNode && o.parentNode.tagName === "OPTGROUP" ? o.parentNode.label : ""]);
+    nxDD.lg = { label: (p.getAttribute("aria-label") || "Choose").split(":")[0], opts, native: sel }; p.setAttribute("data-value", sel.value); if (nxCur && nxCur.btn === p) nxDdClose(true); else nxDdOpen(p); };
+  const lgKeyDown = e => { const p = e.target.closest && e.target.closest(".nx-ls"); if (p && (e.key === "ArrowDown" || e.key === "ArrowUp") && !nxCur) { e.preventDefault(); p.click(); } };
+  function lgOn() { if (lgObs) return; lgObs = new MutationObserver(lgLater); lgObs.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["aria-pressed", "hidden", "disabled", "class"] }); document.addEventListener("click", lgClick); document.addEventListener("keydown", lgKeyDown); window.addEventListener("resize", lgLater); document.addEventListener("change", lgLater, true); lgLater(); }
+  function lgOff() {
+    if (!lgObs) return; lgObs.disconnect(); lgObs = null; if (lgT) cancelAnimationFrame(lgT); lgT = 0; document.removeEventListener("click", lgClick); document.removeEventListener("keydown", lgKeyDown); window.removeEventListener("resize", lgLater); document.removeEventListener("change", lgLater, true);
+    for (const x of document.querySelectorAll(".nx-ls, .nx-li, .nx-howd")) x.remove(); for (const s of document.querySelectorAll("select.nx-lsn")) { s.classList.remove("nx-lsn"); s.removeAttribute("tabindex"); }
+    for (const s of document.querySelectorAll(".nx-seg")) s.classList.remove("nx-seg"); for (const h of document.querySelectorAll(".nx-how")) h.classList.remove("nx-how"); for (const h of document.querySelectorAll(".nx-quiet")) h.classList.remove("nx-quiet"); lgPos.clear(); lgSel = new WeakMap(); delete nxDD.lg;
+  }
+  // LG-END
   // HKAPP-END
   // HK-END
   // STUDIO-END
