@@ -3037,7 +3037,50 @@ td .nx-cap{display:inline}
 .or-tb .or-x .td.or-fz{color:var(--text-2)}
 .or-num{line-height:inherit;min-height:0;height:auto;vertical-align:baseline}
 .or-tag{vertical-align:middle}
-.or-bar .sel:has([data-dd="or_grp"]){flex-basis:200px}</style></template><!-- HKTPL-END -->
+.or-bar .sel:has([data-dd="or_grp"]){flex-basis:200px}
+#wbc[hidden]{display:none}
+.wb-body{flex:1;min-height:0;display:grid;grid-template-columns:minmax(320px,420px) minmax(0,1fr);gap:32px;margin:var(--block-gap) var(--page-margin) 0}
+.wb-form{min-height:0;overflow:auto;display:flex;flex-direction:column;gap:8px;padding:2px 8px 32px 2px;scrollbar-width:thin}
+.wb-f{display:grid;grid-template-columns:minmax(0,1fr) 148px;align-items:center;gap:12px;min-height:var(--control-height)}
+.wb-f.wide{grid-template-columns:minmax(0,1fr) 220px}
+.wb-l{font-size:calc(14px*var(--text-scale));line-height:20px;color:var(--text)}
+.wb-c{margin-left:8px;color:var(--text-2);font-size:calc(12px*var(--text-scale));font-variant-numeric:tabular-nums}
+.wb-f .fld{width:100%;min-width:0}
+.wb-f .sel{display:block;min-width:0;grid-column:auto}
+.wb-f .sel .sw{width:100%}
+.wb-f .sel .pv{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wb-yn{justify-self:start}
+.wb-res{min-height:0;min-width:0;overflow:auto;display:flex;flex-direction:column;gap:16px;padding-bottom:32px;scrollbar-width:thin}
+.wb-rh{display:flex;align-items:center;gap:10px;min-height:28px}
+.wb-rh h2{margin:0}
+.wb-rh .spin,.wb-wait .spin{display:inline-block;width:14px;height:14px;border:2px solid var(--line-strong);border-top-color:var(--text-2);border-radius:50%;animation:hk-spin .8s linear infinite}
+.wb-rh .spin[hidden]{display:none}
+.wb-wait{display:flex;align-items:center;gap:10px;min-height:var(--control-height);color:var(--text-2);font-size:calc(14px*var(--text-scale))}
+.hk .note.wb-bad{margin:0;color:var(--late);justify-content:space-between}
+.wb-scroll{overflow-x:auto}
+.hk .tb.wb-tb{width:100%;table-layout:auto}
+.wb-tb .tbd .tr{cursor:default}
+.wb-tb .th{position:static}
+.wb-tb .th:first-child,.wb-tb .td:first-child{padding-left:0}
+.wb-tb .wb-cell{width:56px;color:var(--text-2);font-size:calc(12px*var(--text-scale));font-variant-numeric:tabular-nums}
+.wb-tb .n{font-variant-numeric:tabular-nums}
+.wb-tb .wb-key .td{font-weight:600}
+.wb-tb .wb-on{background:var(--surface-2)}
+.wb-tb .wb-ex{color:var(--text-2)}
+.wb-tb .wb-gap .td{height:32px;padding-top:12px;border-bottom-color:var(--line-strong);color:var(--text-2);font-size:calc(12px*var(--text-scale));line-height:16px}
+.wb-q{border:0;background:none;padding:2px 6px;margin-right:-6px;border-radius:8px;font:inherit;color:inherit;cursor:pointer}
+.wb-q:hover{background:var(--hover)}
+.wb-q[aria-pressed="true"]{color:var(--link);font-weight:600}
+.wb-ok{display:inline-flex;align-items:center;gap:6px;color:var(--success,var(--link))}
+.wb-off{color:var(--late);font-weight:500}
+.wb-x{display:flex;flex-direction:column;gap:8px}
+.wb-x[hidden]{display:none}
+.wb-x textarea.fld{width:100%;max-width:420px;min-height:88px;padding:8px 12px;resize:vertical;font-variant-numeric:tabular-nums;line-height:20px}
+.wb-sum{min-height:20px;font-size:calc(14px*var(--text-scale))}
+.wb-notes{margin:0;padding-left:18px;color:var(--text-2);font-size:calc(13px*var(--text-scale));line-height:18px;display:flex;flex-direction:column;gap:4px}
+.wb-notes:empty{display:none}
+@container main (max-width:820px){.wb-body{grid-template-columns:1fr;overflow:auto;gap:24px}.wb-form,.wb-res{overflow:visible;padding-bottom:8px}}
+@media (prefers-reduced-motion:reduce){.wb-rh .spin,.wb-wait .spin{animation:none}}</style></template><!-- HKTPL-END -->
 <div class="gate" id="gate" hidden>
   <form class="card" id="loginForm">
     <svg class="logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2400 861" role="img" aria-label="Husky Labels"><g transform="translate(0.000000,861.000000) scale(0.100000,-0.100000)"><path class="lg-dark" d="M3753 8576 c-74 -59 -106 -106 -155 -231 -20 -50 -24 -62 -53 -165 -85 -299 -178 -1536 -110 -1469 2 3 12 57 20 120 25 177 30 212 63 399 92 522 172 869 226 969 19 36 60 39 96 6 9 -8 21 -15 26 -15 31 -1 230 -223 318 -354 112 -168 245 -418 291 -546 102 -287 136 -433 156 -666 44 -526 -185 -766 -461 -482 -133 137 -345 580 -410 856 -19 82 -33 59 -52 -84 -21 -164 -22 -278 -3 -389 19 -107 15 -114 -57 -93 -93 27 -256 58 -498 94 -166 25 -557 25 -653 0 -105 -28 -123 -25 -197 25 -36 25 -72 48 -80 52 -8 4 -28 16 -45 27 -16 11 -37 23 -45 27 -8 4 -42 25 -75 48 -34 23 -67 44 -75 48 -8 4 -28 16 -45 27 -16 11 -39 24 -50 30 -11 6 -32 18 -47 28 -14 9 -70 44 -123 77 -53 33 -108 68 -123 77 -15 10 -36 22 -47 28 -11 6 -32 18 -47 28 -15 9 -59 37 -98 62 -39 25 -83 53 -98 62 -15 10 -36 22 -47 28 -11 6 -33 19 -50 30 -16 11 -39 24 -50 30 -11 6 -32 18 -47 28 -39 25 -160 101 -183 115 -11 7 -39 24 -63 40 -24 15 -49 27 -56 27 -8 0 -19 7 -26 15 -7 8 -20 15 -29 15 -9 0 -25 7 -35 15 -37 28 -111 19 -140 -16 -37 -44 -41 -66 -41 -234 0 -222 25 -261 36 -57 13 243 40 258 207 115 459 -392 872 -956 876 -1196 2 -108 -97 -132 -234 -56 -8 4 -33 18 -55 30 -51 27 -105 69 -180 138 -81 76 -82 54 -4 -95 66 -128 142 -238 192 -280 50 -42 51 -48 7 -102 -41 -53 -104 -154 -131 -212 -33 -69 -70 -163 -78 -199 -5 -20 -23 -90 -40 -156 -44 -171 -51 -226 -24 -202 12 10 31 48 43 85 64 192 207 414 255 396 18 -7 65 -97 65 -125 0 -8 6 -35 14 -60 7 -24 22 -80 31 -124 10 -44 29 -123 43 -175 13 -52 28 -112 32 -133 18 -90 51 -70 61 36 5 39 13 106 18 147 6 41 11 109 11 150 1 356 180 791 361 878 201 97 264 -137 120 -443 -92 -194 -152 -323 -193 -415 -10 -25 -24 -53 -29 -62 -10 -19 -26 -62 -66 -178 -28 -80 -44 -243 -26 -261 10 -10 43 -2 43 11 0 4 25 45 56 91 31 46 60 93 65 104 5 11 19 36 30 55 12 19 44 73 72 120 214 358 403 495 682 494 167 0 264 -32 390 -127 133 -102 286 -322 345 -497 80 -236 259 -439 485 -549 39 -19 78 -38 87 -42 20 -10 102 -37 193 -64 33 -9 71 -22 85 -27 14 -6 39 -14 55 -18 49 -13 99 -32 203 -76 87 -37 108 -47 122 -55 8 -5 22 -12 30 -15 31 -13 97 -47 155 -79 33 -19 67 -37 75 -42 19 -9 194 -125 200 -133 3 -3 35 -29 71 -58 117 -91 224 -219 271 -322 44 -96 50 -120 55 -207 6 -89 5 -93 -14 -93 -11 0 -26 7 -33 15 -7 8 -18 15 -25 15 -8 0 -26 6 -42 14 -160 80 -372 136 -515 136 -96 0 -96 -1 -9 -100 95 -107 211 -293 211 -337 0 -16 -32 -17 -48 -1 -11 11 -68 35 -107 44 -11 3 -42 11 -70 19 -70 20 -209 45 -250 45 -42 0 -44 -10 -6 -58 47 -61 93 -173 78 -188 -3 -4 -63 3 -131 15 -338 57 -651 2 -901 -159 -16 -11 -43 -26 -60 -33 -16 -8 -54 -31 -84 -51 -29 -20 -55 -36 -57 -36 -15 0 -64 -47 -64 -61 0 -22 20 -29 83 -29 121 0 267 -23 267 -42 0 -10 -5 -18 -11 -18 -21 0 -408 -275 -444 -315 -5 -6 -30 -27 -55 -45 -381 -288 -977 -917 -1287 -1360 -136 -194 -333 -506 -333 -526 0 -2 -11 -22 -25 -44 -42 -66 -33 -100 14 -56 15 14 69 58 122 98 53 40 156 120 229 178 161 127 263 207 435 341 72 55 184 143 250 195 66 52 165 129 220 171 55 43 114 90 130 105 17 15 38 31 48 34 9 3 17 10 17 15 0 5 4 9 9 9 5 0 56 31 113 69 57 38 126 81 153 96 28 14 64 35 80 46 17 10 37 21 45 25 8 3 22 9 30 14 55 31 359 177 448 215 18 8 47 21 65 28 17 8 52 22 77 32 25 9 60 23 78 31 18 8 40 14 50 14 9 0 26 7 36 15 11 8 30 15 43 15 12 0 37 6 55 14 47 20 103 40 178 64 141 46 245 84 255 93 5 5 18 9 30 9 11 0 29 7 39 15 11 8 28 15 37 15 10 0 32 7 51 16 75 38 90 44 103 44 7 0 26 6 42 14 15 8 44 21 63 29 19 8 52 22 72 31 21 9 52 23 70 31 68 28 174 77 188 86 8 5 22 12 30 15 18 7 268 131 290 144 8 5 22 11 30 15 8 3 42 21 75 40 33 19 69 39 80 45 11 6 34 19 50 30 17 11 39 24 50 30 11 6 34 19 50 30 17 11 39 24 50 30 124 64 372 265 404 326 11 23 -6 253 -29 379 -73 407 -150 654 -298 955 -106 217 -223 392 -390 586 -222 258 -343 420 -474 634 -100 165 -256 497 -318 680 -5 14 -18 50 -30 80 -12 30 -32 87 -45 125 -168 493 -197 570 -280 750 -13 28 -35 79 -50 115 -38 94 -280 580 -331 667 -24 40 -44 75 -44 77 0 23 -196 328 -289 450 -136 178 -238 221 -338 142z M7780 6570 c-162 -28 -317 -198 -349 -381 -17 -103 -16 -3883 2 -3897 9 -8 144 -11 443 -9 l429 2 3 939 c1 676 5 943 13 953 10 11 161 13 883 11 l871 -3 3 -939 c1 -681 5 -943 13 -953 15 -17 845 -19 866 -1 11 8 13 402 13 2144 l0 2134 -22 5 c-13 3 -212 4 -443 3 l-420 -3 -3 -798 -2 -797 -883 2 -882 3 -5 795 -5 795 -240 1 c-132 1 -260 -2 -285 -6z M17752 5678 c-17 -17 -17 -3439 0 -3456 13 -13 880 -18 912 -6 14 6 16 79 16 733 0 457 4 739 10 762 13 46 50 84 109 110 110 48 291 -95 420 -334 39 -73 92 -171 132 -244 73 -134 89 -162 124 -228 21 -38 55 -103 77 -144 22 -41 52 -98 69 -128 87 -159 229 -421 266 -495 7 -14 20 -29 29 -32 24 -9 983 -6 988 3 3 5 -22 51 -57 104 -34 53 -93 146 -132 207 -38 61 -96 152 -129 203 -59 93 -93 146 -177 279 -26 40 -73 114 -105 165 -33 51 -90 142 -129 203 -38 61 -97 153 -130 205 -33 52 -78 123 -99 158 -22 34 -66 103 -97 152 -32 50 -79 124 -105 165 -47 74 -95 149 -170 265 -61 94 -61 90 -3 159 29 34 57 66 63 71 6 6 54 60 105 120 52 61 99 115 105 120 6 6 168 190 360 410 192 220 362 412 378 427 58 51 51 52 -398 44 -539 -9 -569 -17 -737 -201 -51 -55 -119 -129 -152 -165 -34 -36 -151 -164 -260 -285 -110 -120 -211 -231 -224 -245 -13 -14 -55 -61 -94 -105 -70 -80 -94 -101 -103 -92 -3 3 -5 245 -4 539 0 295 -2 543 -6 552 -8 21 -831 25 -852 4z M15580 5650 c-250 -40 -422 -103 -610 -224 -414 -267 -542 -925 -255 -1316 75 -102 262 -257 355 -295 8 -4 22 -11 30 -16 8 -5 22 -12 30 -15 8 -3 29 -11 45 -18 31 -14 84 -34 145 -55 59 -21 87 -29 260 -70 25 -5 83 -17 130 -26 349 -65 542 -125 712 -221 73 -42 128 -126 128 -198 0 -203 -183 -307 -537 -306 -420 1 -643 139 -683 422 -5 34 -15 65 -22 69 -7 5 -196 8 -420 8 -470 0 -434 9 -424 -102 29 -304 111 -503 275 -668 85 -84 171 -159 185 -159 4 0 22 -11 39 -24 36 -26 177 -96 195 -96 6 0 26 -6 44 -14 353 -148 1173 -131 1548 32 19 9 51 22 70 30 19 8 42 19 50 23 8 5 24 13 35 18 436 202 646 835 429 1297 -40 85 -127 198 -193 247 -83 64 -150 107 -165 107 -8 0 -19 7 -26 15 -7 8 -18 15 -25 15 -8 0 -28 8 -47 17 -65 32 -72 36 -97 43 -14 5 -51 18 -81 30 -30 12 -71 26 -90 30 -19 5 -60 16 -90 26 -107 32 -156 45 -215 59 -201 46 -255 57 -300 64 -68 11 -143 30 -183 47 -18 8 -41 14 -52 14 -10 0 -31 6 -47 14 -15 8 -59 29 -98 47 -152 71 -209 142 -209 260 -1 173 146 249 480 249 303 -1 433 -55 514 -217 32 -66 94 -143 114 -143 5 0 17 -6 25 -13 56 -45 112 -52 441 -52 l315 0 3 37 c3 40 -32 228 -48 259 -6 10 -10 25 -10 34 0 32 -92 205 -149 282 -86 116 -242 250 -344 293 -12 6 -29 14 -37 19 -14 8 -29 15 -123 55 -21 9 -44 16 -52 16 -8 0 -29 6 -47 14 -31 13 -93 28 -243 57 -107 21 -542 21 -675 -1z M20854 5629 c-3 -6 1 -27 9 -47 8 -21 23 -66 32 -102 9 -36 23 -83 30 -105 7 -22 27 -92 45 -155 43 -154 88 -295 150 -470 77 -220 139 -397 165 -475 14 -38 41 -115 60 -170 20 -55 53 -152 75 -215 22 -63 56 -160 75 -215 20 -55 53 -152 75 -215 22 -63 63 -180 91 -260 28 -80 61 -176 75 -215 13 -38 40 -115 59 -170 20 -55 54 -154 77 -220 23 -66 50 -145 60 -175 110 -314 74 -545 -100 -648 -106 -62 -209 -82 -428 -82 -126 0 -164 -3 -173 -14 -18 -21 -11 -660 7 -678 22 -22 601 -17 717 6 290 59 434 158 582 401 16 27 60 117 85 174 24 57 34 85 105 291 31 91 65 190 76 220 10 30 23 69 27 85 5 17 52 156 105 310 53 154 100 294 105 310 5 17 52 156 105 310 52 154 107 314 120 355 13 41 68 201 120 355 53 154 100 294 105 310 8 30 25 78 41 123 5 13 54 157 109 320 280 832 339 1005 349 1015 42 42 15 46 -311 47 -368 1 -466 -18 -553 -105 -77 -76 -73 -65 -260 -720 -21 -71 -51 -175 -67 -230 -16 -55 -35 -122 -43 -150 -8 -27 -27 -95 -43 -150 -16 -55 -44 -152 -62 -215 -18 -63 -52 -180 -75 -260 -53 -183 -101 -351 -117 -414 -13 -48 -34 -71 -42 -44 -2 7 -12 42 -21 78 -22 80 -41 151 -59 210 -8 25 -22 74 -31 110 -10 36 -23 83 -30 105 -7 22 -21 69 -30 105 -9 36 -23 83 -30 105 -7 22 -20 69 -30 105 -9 36 -23 83 -30 105 -7 22 -27 92 -45 155 -18 63 -45 158 -60 210 -15 52 -42 147 -60 210 -18 63 -45 158 -60 210 -15 52 -35 124 -45 160 -36 130 -129 395 -145 416 -16 18 -874 22 -886 3z M11392 5621 c-19 -12 -17 -2142 3 -2301 54 -440 228 -738 505 -863 8 -4 29 -16 45 -27 17 -11 37 -23 45 -26 22 -9 83 -36 102 -45 19 -10 71 -29 158 -58 259 -87 679 -101 955 -30 252 64 465 154 600 253 198 145 317 402 366 785 24 196 30 2289 6 2309 -35 29 -552 9 -604 -24 -12 -8 -28 -14 -35 -14 -41 0 -130 -107 -162 -195 -7 -20 -12 -359 -16 -1060 -6 -1137 -1 -1039 -65 -1190 -18 -42 -136 -165 -158 -165 -7 0 -18 -5 -25 -12 -86 -86 -568 -86 -654 0 -7 7 -18 12 -25 12 -24 0 -130 117 -157 173 -63 133 -60 71 -66 1332 l-5 1150 -400 2 c-220 1 -406 -1 -413 -6z M2491 4775 c-29 -7 -58 -18 -64 -24 -6 -6 -19 -11 -28 -11 -41 0 -170 -188 -155 -226 3 -8 15 -14 27 -14 12 0 44 -23 78 -57 76 -78 135 -98 282 -98 83 1 112 5 132 18 15 9 31 17 37 17 25 0 128 92 170 151 25 35 73 93 108 128 72 75 74 81 26 81 -19 0 -81 7 -137 14 -278 40 -379 44 -476 21z m178 -51 c66 -26 120 -120 106 -183 -42 -191 -320 -162 -320 34 0 116 109 191 214 149z M2521 4645 c-42 -49 -41 -84 4 -130 41 -41 97 -48 135 -17 l22 18 -25 17 c-48 31 -52 54 -17 87 45 42 35 60 -34 60 -49 0 -57 -3 -85 -35z M1112 4720 l-34 -21 18 -27 c14 -21 17 -44 15 -104 -3 -94 17 -147 78 -206 23 -22 41 -45 41 -52 0 -44 -470 -500 -515 -500 -4 0 -24 -13 -45 -30 -21 -16 -40 -30 -43 -30 -3 0 -34 -19 -69 -43 -35 -24 -70 -46 -78 -50 -8 -4 -28 -16 -45 -26 -16 -11 -52 -32 -80 -47 -27 -15 -77 -42 -110 -61 -33 -18 -71 -37 -84 -43 -40 -18 -10 -38 32 -21 17 7 46 16 62 20 17 4 39 12 50 18 11 5 35 17 53 26 19 9 40 17 47 17 7 0 26 6 42 14 15 8 46 22 68 32 22 9 47 21 55 26 8 4 22 11 30 14 35 15 157 77 185 95 17 10 37 22 45 26 296 141 698 647 650 818 -38 135 -253 225 -368 155z m244 -65 c122 -51 120 -206 -2 -259 -51 -22 -111 -2 -157 53 -86 102 35 258 159 206z M1261 4594 c-66 -55 -25 -154 65 -154 57 0 70 23 31 54 -34 27 -34 41 -2 62 30 20 32 40 6 54 -33 17 -68 11 -100 -16z M235 3425 c-143 -29 -189 -55 -205 -117 -6 -21 -15 -38 -20 -38 -16 0 -12 -174 4 -207 8 -15 22 -48 32 -73 43 -109 168 -249 269 -302 61 -31 74 -70 56 -160 -16 -74 -39 -95 -83 -78 -69 28 -187 140 -225 213 -28 55 -63 73 -63 32 0 -14 4 -25 10 -25 5 0 14 -19 21 -42 62 -232 337 -355 527 -237 17 11 26 10 49 -1 215 -105 782 -119 1127 -29 149 39 205 58 329 113 17 8 39 17 47 20 8 4 42 21 75 39 33 19 84 47 113 63 215 118 444 289 413 309 -6 3 -38 -9 -73 -26 -106 -53 -119 -59 -133 -59 -7 0 -26 -6 -42 -14 -50 -24 -97 -44 -118 -49 -11 -3 -45 -15 -75 -27 -30 -12 -68 -25 -85 -30 -16 -4 -41 -12 -55 -17 -63 -26 -245 -76 -420 -117 -360 -83 -734 -71 -990 32 -14 6 -32 13 -40 16 -8 4 -28 15 -45 26 -16 11 -39 24 -50 29 -36 16 -135 130 -135 155 0 23 40 106 85 176 31 47 203 240 215 240 6 0 10 9 10 19 0 19 -15 29 -144 100 -122 69 -257 92 -381 66z M2585 2318 c-33 -5 -107 -15 -165 -24 -127 -18 -193 -33 -393 -88 -28 -8 -61 -17 -72 -19 -11 -3 -54 -14 -95 -25 -84 -23 -231 -53 -360 -74 -245 -38 -661 0 -822 76 -63 30 -68 31 -68 14 1 -23 205 -145 287 -171 10 -3 45 -15 78 -27 152 -54 325 -86 526 -96 87 -4 147 -11 151 -18 13 -19 9 -85 -8 -124 -96 -224 -163 -599 -164 -912 0 -212 38 -590 60 -590 12 0 20 27 20 68 0 34 6 80 46 337 62 405 128 684 218 930 62 170 180 318 363 454 121 90 230 161 249 161 7 0 16 5 19 10 7 12 119 65 173 83 35 11 60 49 30 46 -7 -1 -40 -6 -73 -11z"/><path class="lg-grey" d="M19830 2010 c-30 -4 -80 -15 -111 -23 -51 -14 -74 -23 -119 -49 -8 -4 -24 -12 -35 -17 -35 -15 -121 -104 -151 -156 -152 -263 -81 -581 156 -703 25 -12 52 -26 60 -31 45 -24 64 -32 122 -51 80 -26 146 -45 228 -65 118 -30 265 -73 313 -93 145 -60 162 -253 28 -339 -108 -69 -417 -80 -492 -16 -8 7 -20 13 -26 13 -37 0 -109 105 -127 185 l-11 50 -171 3 c-205 3 -197 7 -179 -103 20 -119 56 -205 117 -280 36 -43 141 -125 161 -125 8 0 20 -7 27 -15 7 -8 22 -15 34 -15 12 0 26 -4 32 -10 47 -47 447 -67 619 -30 94 20 173 45 190 61 5 5 15 9 23 9 7 0 39 20 71 44 276 213 264 686 -21 826 -63 31 -273 99 -413 134 -190 47 -282 74 -305 91 -8 6 -28 17 -44 25 -162 81 -147 301 25 365 75 28 271 27 341 -1 61 -25 128 -81 168 -141 58 -86 95 -101 246 -102 129 -1 127 -2 114 86 -27 192 -116 323 -281 410 -34 18 -69 33 -78 33 -9 0 -36 8 -61 16 -52 19 -356 28 -450 14z M7505 1982 c-39 -13 -74 -44 -99 -87 l-26 -43 0 -847 c0 -465 2 -850 5 -856 11 -16 1250 -12 1264 5 8 9 11 63 9 167 l-3 154 -450 5 -450 5 -5 750 -5 750 -110 2 c-60 1 -119 -2 -130 -5z M10303 1983 c-31 -6 -91 -68 -102 -106 -5 -17 -30 -90 -56 -162 -26 -71 -61 -168 -77 -215 -17 -47 -37 -101 -44 -120 -7 -19 -36 -100 -64 -180 -28 -80 -58 -163 -66 -185 -8 -22 -26 -71 -39 -110 -13 -38 -33 -95 -45 -125 -12 -30 -32 -86 -45 -125 -13 -38 -38 -107 -54 -153 -17 -46 -37 -102 -45 -125 -9 -23 -29 -80 -46 -126 -17 -47 -28 -91 -26 -98 7 -18 369 -19 384 0 10 12 93 254 105 307 15 64 -2 61 381 61 380 -1 366 2 386 -63 33 -107 93 -285 102 -300 8 -16 28 -18 194 -18 200 0 211 3 185 53 -6 12 -15 36 -20 52 -5 17 -19 55 -31 85 -12 30 -32 87 -45 125 -13 39 -33 95 -45 125 -12 30 -32 87 -45 125 -13 39 -33 95 -45 125 -12 30 -27 73 -35 95 -7 22 -32 92 -55 155 -23 63 -48 133 -56 155 -7 22 -27 78 -45 125 -17 47 -37 103 -45 125 -7 22 -21 60 -30 85 -28 76 -84 231 -110 309 -41 122 -19 111 -222 110 -97 -1 -187 -4 -199 -6z m176 -405 c5 -13 33 -97 61 -188 29 -91 79 -246 112 -344 32 -99 58 -186 56 -194 -3 -15 -463 -22 -486 -8 -6 4 -1 33 13 73 13 38 44 136 71 218 26 83 67 210 91 284 23 74 43 142 43 151 0 35 26 40 39 8z M12426 1980 c-40 -12 -84 -57 -107 -107 -18 -41 -19 -71 -17 -885 l3 -843 500 1 c479 1 503 1 575 22 100 28 148 46 162 60 7 7 16 12 21 12 22 0 128 95 160 143 121 183 125 463 8 616 -30 39 -123 111 -145 111 -16 0 -46 26 -46 40 0 5 16 16 35 25 111 53 169 172 169 350 0 242 -80 351 -319 440 -56 21 -938 34 -999 15z m826 -324 c88 -33 126 -101 116 -206 -9 -95 -70 -149 -192 -170 -86 -15 -479 -13 -494 2 -17 17 -17 384 1 392 33 15 522 -1 569 -18z m20 -713 c111 -44 141 -92 142 -225 1 -113 -24 -163 -104 -208 l-45 -25 -295 0 -295 0 -3 225 c-1 123 0 230 2 237 9 22 542 18 598 -4z M14888 1983 c-37 -6 -89 -63 -105 -114 -10 -35 -13 -223 -13 -881 l0 -838 23 -5 c12 -3 312 -4 667 -3 l645 3 0 165 0 165 -480 5 -480 5 0 235 0 235 295 5 c246 4 301 8 330 22 69 32 99 91 100 195 0 102 36 93 -366 93 l-354 0 -5 23 c-3 12 -4 103 -3 202 l3 180 483 3 483 2 -3 153 -3 152 -595 1 c-327 1 -607 -1 -622 -3z M17193 1983 c-29 -6 -86 -63 -106 -106 -16 -32 -17 -108 -15 -884 l3 -848 615 -3 c338 -1 625 0 638 3 22 5 22 6 20 168 l-3 162 -450 5 -450 5 -5 750 -5 750 -110 1 c-60 1 -120 0 -132 -3z"/></g></svg>
@@ -5845,6 +5888,7 @@ td .nx-cap{display:inline}
   function nxInkPlace() { const tb = nxQ(".nx-tabs"), ink = tb && tb.querySelector(".nx-ink"), b = tb && tb.querySelector('[aria-selected="true"]'); if (!ink || !b || !b.offsetWidth) return; ink.className = "nx-ink"; ink.style.left = b.offsetLeft + "px"; ink.style.right = (tb.clientWidth - b.offsetLeft - b.offsetWidth) + "px"; }
   const NX_GICO = { "Orders": "all", "Your orders": "all", "Production": "mach", "Supply and fulfilment": "ready", "Sales": "quote", "Insight": "rep", "Planned": "planned" }, NX_GOPEN = ["Orders", "Your orders", "Production"];
   const NX_GLABEL = { "Supply and fulfilment": "Supply & fulfillment" }; // shown as the navigation reference writes it; the group itself is unchanged
+  const NX_PVI = { "Orders": ["oreg", "Order Register", "Test"], "Sales": ["wbc", "Workbook check", "New"] }; // preview-only screens, by the menu group they sit under
   const nxNavOpen = () => { try { return JSON.parse(localStorage.getItem("hl.nxnav") || "{}") || {}; } catch (e) { return {}; } };
   // What each access level may do, as the page itself states and enforces it (the levels table in Account, and who is offered Quotes, Reports and the admin sections).
   const NX_PERMS = [["Orders and production", [["View orders", 1, 1, 1, "Own only"], ["Add notes", 1, 1, 1, 0], ["Change due dates and locations (saved to SOS)", 1, 1, 0, 0]]], ["Sales and reporting", [["Quotes", 1, 0, 0, 0], ["Reports", 1, 0, 0, 0]]], ["Administration", [["Add users and change access levels", 1, 0, 0, 0], ["Customer logins and client portals", 1, 0, 0, 0]]]];
@@ -5865,8 +5909,8 @@ td .nx-cap{display:inline}
 <div class="filters" role="group" aria-label="Filters" style="max-height: none"><div class="fh"><h2>Filters</h2><button type="button" class="btn">Done</button></div>${[["station", "Station"], ["rep", "Rep"], ["ful", "Fulfillment"]].map(([k, t]) => `<label class="sel"><span class="fl">${t}</span><span class="sw"><span class="pl">${t}</span><span class="pv">All</span><button type="button" class="ddb" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-label="${t}: All" data-dd="${k}"></button><svg viewBox="0 0 16 16" aria-hidden="true">${NX_IC.chev || ""}</svg></span></label>`).join("")}</div></div>
 <section class="tw" aria-label="Jobs"><div class="rows"><div class="tblw"><table class="tb" aria-label="Hot list"><thead class="thd"><tr class="tr">${[["orderNum", "Job", "w-job"], ["customer", "Customer", ""], ["location", "Station", "w-st c-st"], ["rep", "Rep", "w-rep c-rep"], ["customerPO", "PO", "w-po c-po"], ["dueDate", "Due", "w-due"], ["stage", "Fulfillment", "w-ful"], ["amount", "Amount", "w-amt n"]].map(([k, t, c]) => `<th scope="col" class="th${c ? " " + c : ""}" data-sort="${k}"><button type="button" class="sb">${t}<svg class="ic" viewBox="0 0 16 16" aria-hidden="true">${NX_IC.sort || ""}</svg></button></th>`).join("")}</tr></thead><tbody class="tbd" id="tbd"></tbody></table></div><div id="est"></div></div>
 <div class="tot"><div class="cnt" id="cnt"></div><div class="sumv" id="sumv"></div></div></section>
-<div class="ft" id="ft"></div></div><div class="main" id="reg" hidden></div></div>`;
-    try { const pv = sessionStorage.getItem("hl.nxpv"); nxPV = pv === "oreg" ? pv : ""; } catch (e) { nxPV = ""; } nxPVs = "";
+<div class="ft" id="ft"></div></div><div class="main" id="reg" hidden></div><div class="main" id="wbc" hidden></div></div>`;
+    try { const pv = sessionStorage.getItem("hl.nxpv"); nxPV = pv === "oreg" || pv === "wbc" ? pv : ""; } catch (e) { nxPV = ""; } nxPVs = "";
     nxRoot.appendChild(wrap);
     document.body.appendChild(nxHost);
     nxRoot.addEventListener("click", nxClick);
@@ -5882,7 +5926,7 @@ td .nx-cap{display:inline}
   function nxUnmount() {
     if (!nxHost) return;
     nxDdClose(false); nxMoreClose(); nxAcctOut(); if (nxObs) nxObs.disconnect(); window.removeEventListener("resize", nxSize);
-    nxHost.remove(); nxHost = nxRoot = nxObs = null; nxSideSig = ""; nxSideShape = ""; orLeave(); nxPV = nxPVs = ""; try { sessionStorage.removeItem("hl.nxpv"); } catch (e) {} nxF = { cell: "", station: "", rep: "", ful: "" };
+    nxHost.remove(); nxHost = nxRoot = nxObs = null; nxSideSig = ""; nxSideShape = ""; orLeave(); wbLeave(); nxPV = nxPVs = ""; try { sessionStorage.removeItem("hl.nxpv"); } catch (e) {} nxF = { cell: "", station: "", rep: "", ful: "" };
     delete document.documentElement.dataset.hkv;
   }
   // Theme and folded side menu follow the page's own settings.
@@ -5922,12 +5966,12 @@ td .nx-cap{display:inline}
       return; }
     nxSideShape = shape;
     if (acct && !acct.hidden) h += `<div class="sg"><span>${esc(acct.dataset.tip || "")}</span></div>`;
-    for (const g of groups) { const pvIn = g.t === "Orders" && !cust, isOpen = !g.t || (pvIn && !!nxPV) || g.items.some(el => el.dataset.stView === view) || (g.t in open ? !!open[g.t] : NX_GOPEN.includes(g.t));
+    for (const g of groups) { const pvIn = !cust && NX_PVI[g.t], isOpen = !g.t || (pvIn && nxPV === pvIn[0]) || g.items.some(el => el.dataset.stView === view) || (g.t in open ? !!open[g.t] : NX_GOPEN.includes(g.t));
       h += `<div class="nx-grp" data-g="${esc(g.t)}" data-open="${isOpen}">` + (g.t ? `<button type="button" class="nv nx-gh" data-x="grp" aria-expanded="${isOpen}" aria-label="${esc(g.t)}" title="${esc(g.t)}">${nxIco(NX_GICO[g.t] || "all")}<span class="t">${esc(NX_GLABEL[g.t] || g.t)}</span>${chev}</button>` : "") + `<div class="nx-items"><div class="nx-in">`;
       for (const el of g.items) { const v = el.dataset.stView, t = el.querySelector(".st-t")?.textContent || "", n = el.querySelector(".st-n"), off = el.hasAttribute("aria-disabled");
         h += `<button type="button" class="nv nx-it"${v ? ` data-v="${esc(v)}"` : ""}${off ? ` aria-disabled="true"` : ""}${v && v === view && !nxPV ? ` aria-current="page"` : ""} aria-label="${esc(t)}" title="${esc(off ? el.dataset.tip || t : t)}"><span class="nx-sp"></span><span class="t">${esc(t)}</span>${off ? `<span class="n">Soon</span>` : n && !n.hidden ? `<span class="n">${esc(n.textContent)}</span>` : ""}</button>`; }
-      // Preview only: the Order Register in test mode sits under Orders. It is not part of the current menu and nobody outside the preview is offered it.
-      if (pvIn) h += `<button type="button" class="nv nx-it" data-pv="oreg"${nxPV === "oreg" ? ` aria-current="page"` : ""} aria-label="Order Register, test mode" title="Order Register, test mode"><span class="nx-sp"></span><span class="t">Order Register</span><span class="n nx-tag">Test</span></button>`;
+      // Preview only: screens that exist in the preview alone (NX_PVI). They are not part of the current menu and nobody outside the preview is offered them.
+      if (pvIn) h += `<button type="button" class="nv nx-it" data-pv="${pvIn[0]}"${nxPV === pvIn[0] ? ` aria-current="page"` : ""} aria-label="${pvIn[1]}, ${pvIn[2].toLowerCase()}" title="${pvIn[1]}, ${pvIn[2].toLowerCase()}"><span class="nx-sp"></span><span class="t">${pvIn[1]}</span><span class="n nx-tag">${pvIn[2]}</span></button>`;
       h += `</div></div></div>`; }
     const who = $("#stMe b")?.textContent || "", role = $("#stMe small")?.textContent || "", ini = $("#stMe .st-av")?.textContent || "";
     h += `<div class="nx-foot"><button type="button" class="nv" data-proxy="#acctBtn" aria-label="Account" title="Account${who ? ": " + esc(who) + (role ? ", " + esc(role) : "") : ""}">${ini ? `<span class="nx-av">${esc(ini)}</span>` : nxIco("acct")}<span class="t">Account</span></button><button type="button" class="nv" data-proxy="#signOut" aria-label="Sign out" title="Sign out">${nxIco("out")}<span class="t">Sign out</span></button></div>`;
@@ -5935,9 +5979,9 @@ td .nx-cap{display:inline}
   }
   function nxRender() {
     if (!nxRoot) return;
-    const pv = nxPV, hot = !pv && nxHot(); nxHost.dataset.mode = hot || pv ? "full" : "side"; nxQ("#main").hidden = !hot; nxQ("#reg").hidden = pv !== "oreg";
+    const pv = nxPV, hot = !pv && nxHot(); nxHost.dataset.mode = hot || pv ? "full" : "side"; nxQ("#main").hidden = !hot; nxQ("#reg").hidden = pv !== "oreg"; nxQ("#wbc").hidden = pv !== "wbc";
     if (hot || pv) document.documentElement.dataset.hkv = pv || "hot"; else delete document.documentElement.dataset.hkv;
-    nxSide(); if (pv) { if (nxPVs !== pv) { nxPVs = pv; nxDdClose(false); nxMoreClose(); orRender(); orFocus(); } return; } // a preview-only screen is drawn once when it opens; the board's own refreshes leave it alone
+    nxSide(); if (pv) { if (nxPVs !== pv) { nxPVs = pv; nxDdClose(false); nxMoreClose(); if (pv === "oreg") { orRender(); orFocus(); } else if (pv === "wbc") wbMount(); } return; } // a preview-only screen is drawn once when it opens; the board's own refreshes leave it alone
     nxPVs = ""; if (!hot) { nxDdClose(false); nxMoreClose(); return; }
     // One pass over the page's own list. The summary cells count the list before a cell is pressed; the table shows it after.
     const keep = nxF.cell; nxF.cell = ""; const base = visibleJobs(); nxF.cell = keep;
@@ -5976,6 +6020,7 @@ td .nx-cap{display:inline}
         if (bt.classList.contains("pri")) bt.animate([{ transform: "scale(.92)" }, { transform: "scale(1)" }], { duration: 220, easing: NX_E });
         const mv = bt.querySelector(".mv"); if (mv) mv.animate([{ transform: "none" }, { transform: mv.classList.contains("mv-left") ? "translateX(-5px)" : mv.classList.contains("mv-up") ? "translateY(-4px)" : "translateY(4px)", offset: .45 }, { transform: "none" }], { duration: 600, easing: NX_E }); } }
     if (nxPV === "oreg" && orClick(e, hit)) return;
+    if (nxPV === "wbc" && wbClick(e, hit)) return;
     { const tb = hit("[data-tab]"); if (tb) { const n = +tb.dataset.tab; nxPrev.tab = n; nxTap(); nxSegSet(tb.closest(".seg"), n); for (const p of nxRoot.querySelectorAll(".nx-pane")) p.hidden = +p.dataset.n !== n; nxInkPlace(); return; } }
     { const sb = hit("[data-sub]"); if (sb) { const n = +sb.dataset.sub; nxPrev.sub = n; nxTap(); nxInk(sb.closest(".nx-tabs"), n); for (const p of nxRoot.querySelectorAll(".nx-subpane")) p.hidden = +p.dataset.n !== n; return; } }
     { const ad = hit("[data-x=\"adduser\"]"); if (ad) { const box = nxQ(".nx-add"); nxPrev.add = !(box.dataset.open === "true"); box.dataset.open = String(nxPrev.add); ad.setAttribute("aria-expanded", String(nxPrev.add)); if (nxPrev.add) box.querySelector("input")?.focus({ preventScroll: true }); return; } }
@@ -6001,7 +6046,7 @@ td .nx-cap{display:inline}
     { const fb = hit(".fbtn"), app = nxQ("#app"); if (fb) { const o = !app.classList.contains("f-open"); app.classList.toggle("f-open", o); fb.setAttribute("aria-expanded", String(o)); return; } if (hit(".fh .btn")) { app.classList.remove("f-open"); nxQ(".fbtn").setAttribute("aria-expanded", "false"); nxQ(".fbtn").focus(); return; } }
     { const tr = hit("tr.tr[data-id]"); if (tr) { openJob = openJob === tr.dataset.id ? null : tr.dataset.id; renderRows(); } }
   }
-  function nxGo(pv) { if (nxPV === pv) return; if (nxPV === "oreg") orLeave(); nxPV = pv; nxPVs = ""; try { if (pv) sessionStorage.setItem("hl.nxpv", pv); else sessionStorage.removeItem("hl.nxpv"); } catch (e) {} if (pv) nxRender(); }
+  function nxGo(pv) { if (nxPV === pv) return; if (nxPV === "oreg") orLeave(); if (nxPV === "wbc") wbLeave(); nxPV = pv; nxPVs = ""; try { if (pv) sessionStorage.setItem("hl.nxpv", pv); else sessionStorage.removeItem("hl.nxpv"); } catch (e) {} if (pv) nxRender(); }
   function nxMoreOpen(btn) {
     const m = document.createElement("div"); m.className = "menu"; m.setAttribute("role", "menu"); m.setAttribute("aria-label", "More actions");
     m.innerHTML = `<button type="button" class="mi" role="menuitem" data-do="refresh">${nxIco("refresh")}<span>Refresh</span></button><button type="button" class="mi" role="menuitem" data-do="print">${nxIco("print")}<span>Print sheet</span></button>`;
@@ -6012,10 +6057,10 @@ td .nx-cap{display:inline}
   function nxMoreClose(focus) { if (!nxMenu) return; nxMenu.remove(); nxMenu = null; const b = nxQ('[data-x="more"]'); if (b) { b.setAttribute("aria-expanded", "false"); if (focus) b.focus({ preventScroll: true }); } orAfterMenu(); }
   // The shared dropdown: the design system's reference behavior. One menu, anchored to the trigger that opened it, never clipped, focus returned on close.
   function nxDdBuild(q) {
-    const d = nxCur.def, qq = (q || "").trim().toLowerCase(); let n = 0; nxCur.list.innerHTML = "";
-    const G = document.createElement("div"); G.className = "mgrp"; G.setAttribute("role", "group"); const c = document.createElement("div"); c.className = "mcat"; G.appendChild(c);
-    for (const o of d.opts.filter(o => !qq || o[1].toLowerCase().indexOf(qq) >= 0)) { n++; const b = document.createElement("button"); b.className = "mo"; b.type = "button"; b.setAttribute("role", "option"); b.setAttribute("aria-selected", o[0] === nxCur.value ? "true" : "false"); b.setAttribute("data-v", o[0]); b.innerHTML = "<span></span>" + nxIco("check", 1); b.firstChild.textContent = o[1]; G.appendChild(b); }
-    nxCur.list.appendChild(G);
+    const d = nxCur.def, qq = (q || "").trim().toLowerCase(); let n = 0, G = null, gn = null; nxCur.list.innerHTML = "";
+    const grp = t => { G = document.createElement("div"); G.className = "mgrp"; G.setAttribute("role", "group"); const c = document.createElement("div"); c.className = "mcat"; c.textContent = t; G.appendChild(c); nxCur.list.appendChild(G); gn = t; };
+    for (const o of d.opts.filter(o => !qq || o[1].toLowerCase().indexOf(qq) >= 0)) { if (!G || (o[2] || "") !== gn) grp(o[2] || ""); n++; const b = document.createElement("button"); b.className = "mo"; b.type = "button"; b.setAttribute("role", "option"); b.setAttribute("aria-selected", o[0] === nxCur.value ? "true" : "false"); b.setAttribute("data-v", o[0]); b.innerHTML = "<span></span>" + nxIco("check", 1); b.firstChild.textContent = o[1]; G.appendChild(b); }
+    if (!G) grp("");
     if (!n) { const e = document.createElement("div"); e.className = "mnone"; e.textContent = "No matching options"; nxCur.list.appendChild(e); }
   }
   function nxDdPlace() {
@@ -6437,6 +6482,94 @@ ${orSel("or_stat", "Status", [["", "All"], ["pre", "Before SOS"], ["prod", "In p
   }
   function orLeave() { if (orUI.ed && orUI.ed.inp) orUI.ed.inp.remove(); orUI.ed = null; nxQ("#reg .toast")?.remove(); }
   // OREG-END
+  // WBC-START
+  // Workbook check, preview only (Taylor and Glenn, with the preview switched on).
+  // One item is typed the way it is typed on the quoter workbook; the pricing server answers with the workbook's own rows, so the two can be compared.
+  // This file knows nothing about pricing: the fields, their names, the rows, their names and every number come from the server, which answers
+  // Global Admins only. Nothing is saved, no quote number is used, and what is pasted in from the workbook is never stored or sent anywhere.
+  const WB_KEY = "hl.wbc.form";
+  var wbF = null, wbV = {}, wbR = null, wbSeq = 0, wbT = 0, wbState = "", wbErr = "", wbX = "", wbQ = 0;
+  const wbEl = s => nxQ("#wbc " + s), wbHas = v => Array.isArray(v) ? v.length > 0 : v !== undefined && v !== null && String(v).trim() !== "" && v !== false;
+  function wbFmt(v, f) {
+    if (v === null || v === undefined) return "–"; const loc = d => v.toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d });
+    return f === "usd" ? money(v) : f === "usd5" ? "$" + v.toFixed(5) : f === "pct" ? (v * 100).toFixed(2) + "%" : f === "int" ? Math.round(v).toLocaleString("en-US") : f === "num1" ? loc(1) : loc(2);
+  }
+  // "500, 1000, 2,500" is three quantities; a comma inside a number is kept as a thousands mark.
+  const wbQtys = s => String(s || "").split(/[;\s]+/).map(t => t.replace(/,+$/, "")).flatMap(t => /^\d{1,3}(,\d{3})+(\.\d+)?$/.test(t) ? [t.replace(/,/g, "")] : t.split(",")).map(parseFloat).filter(n => n > 0);
+  function wbSheet() { const o = {}; for (const f of wbF.fields) { const v = wbV[f.k]; o[f.k] = f.type === "qtys" ? wbQtys(v).slice(0, f.max || 6) : f.type === "yn" ? !!v : v === undefined ? "" : v; } return o; }
+  function wbSave() { try { localStorage.setItem(WB_KEY, JSON.stringify(wbV)); } catch (e) {} }
+  function wbDefaults() { wbV = {}; for (const f of wbF.fields) wbV[f.k] = f.type === "yn" ? false : f.def !== undefined ? f.def : ""; }
+  function wbMount() {
+    const el = nxQ("#wbc"); if (!el || el.firstChild) return;
+    el.innerHTML = `<header class="hd"><h1><span id="wbt">Workbook check</span><span class="or-test">Preview</span></h1><div class="hda"><button type="button" class="btn ut" data-wb="clear">Clear</button></div></header>
+<div class="note or-note" id="wbabout" hidden></div>
+<div class="wb-body"><section class="wb-form" aria-label="The item, as typed on the workbook"></section>
+<section class="wb-res" aria-label="The answer"><div id="wbmsg" aria-live="polite"></div><div id="wbtbl"></div>
+<div class="wb-x" hidden><label class="t-section" for="wbx">Compare with Excel</label><textarea class="fld" id="wbx" rows="3" spellcheck="false" autocomplete="off"></textarea><div class="wb-sum" id="wbsum" aria-live="polite"></div></div>
+<ul class="wb-notes" id="wbnotes"></ul></section></div>`;
+    el.addEventListener("input", e => { const t = e.target; if (t.id === "wbx") { wbX = t.value; wbRes(); return; } const k = t.dataset && t.dataset.wbk; if (!k) return; wbV[k] = t.value; wbSave(); wbRun(); });
+    el.addEventListener("change", e => { const b = e.target.closest && e.target.closest(".ddb"); if (!b || !e.detail || b.dataset.dd.indexOf("wb_") !== 0) return; wbV[b.dataset.dd.slice(3)] = e.detail.value; wbSave(); wbRun(true); });
+    wbLoad();
+  }
+  async function wbLoad() {
+    wbState = "loading"; wbRes();
+    try { const o = await qCall({ action: "checkform" }); if (!o.form || !Array.isArray(o.form.fields)) throw new Error("The pricing server sent no form."); wbF = o.form; }
+    catch (e) { wbF = null; wbState = "down"; wbErr = e.message || "Not available."; return wbRes(); }
+    wbDefaults(); try { const saved = JSON.parse(localStorage.getItem(WB_KEY) || "null"); if (saved && typeof saved === "object") for (const f of wbF.fields) if (f.k in saved && (f.type !== "pick" || f.options.some(o => o.v === saved[f.k]))) wbV[f.k] = saved[f.k]; } catch (e) {}
+    wbForm(); wbRun(true);
+  }
+  function wbForm() {
+    const t = wbEl("#wbt"); if (wbF.title) t.textContent = wbF.title; const a = wbEl("#wbabout"); a.hidden = !wbF.about; a.textContent = wbF.about || "";
+    wbEl(".wb-form").innerHTML = wbF.fields.map(f => { const id = "wb_" + f.k, v = wbV[f.k], lab = `<label class="wb-l" for="${id}">${esc(f.label)}${f.cell ? `<span class="wb-c">${esc(f.cell)}</span>` : ""}</label>`; let c;
+      if (f.type === "pick") { const gs = [...new Set(f.options.map(o => o.g || ""))].sort((a, b) => (b === "Stocked") - (a === "Stocked")); nxDD[id] = { label: f.label, opts: gs.flatMap(g => f.options.filter(o => (o.g || "") === g).map(o => [o.v, o.t, g])) }; const cur = f.options.find(o => o.v === v);
+        c = `<span class="sel"><span class="sw"><span class="pv">${esc(cur ? cur.t : "Choose")}</span><button type="button" class="ddb" id="${id}" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-label="${esc(f.label + ": " + (cur ? cur.t : "not chosen"))}" data-dd="${id}" data-value="${esc(cur ? cur.v : "")}"></button><svg viewBox="0 0 16 16" aria-hidden="true">${NX_IC.chev || ""}</svg></span></span>`; }
+      else if (f.type === "yn") c = `<span class="tgr wb-yn"><button type="button" class="tg" id="${id}" role="switch" aria-checked="${!!v}" data-wbyn="${esc(f.k)}"><i></i></button><span>${v ? "Yes" : "No"}</span></span>`;
+      else c = `<input class="fld" id="${id}" type="text" data-wbk="${esc(f.k)}" value="${esc(v === undefined ? "" : String(v))}" placeholder="${esc(f.type === "qtys" ? "Up to " + (f.max || 6) + ", with commas between" : f.ph || "")}" autocomplete="off" spellcheck="false"${f.type === "text" ? "" : ` inputmode="decimal"`}>`;
+      return `<div class="wb-f${f.type === "qtys" || f.type === "pick" ? " wide" : ""}">${lab}${c}</div>`; }).join("");
+  }
+  // Prices a moment after the last change. A newer answer always wins over an older one.
+  function wbRun(now) {
+    clearTimeout(wbT); wbT = setTimeout(async () => { if (!wbF) return; const miss = wbF.fields.filter(f => f.need && !(f.type === "qtys" ? wbQtys(wbV[f.k]).length : wbHas(wbV[f.k]))).map(f => f.label);
+      if (miss.length) { wbSeq++; wbR = null; wbState = "need"; wbErr = miss.join(", "); return wbRes(); }
+      const n = ++wbSeq; wbState = "busy"; wbRes();
+      try { const o = await qCall({ action: "check", sheet: wbSheet() }); if (n !== wbSeq) return; wbR = o.check; wbState = "ok"; if (wbQ >= (wbR.qtys || []).length) wbQ = 0; }
+      catch (e) { if (n !== wbSeq) return; wbState = "err"; wbErr = e.message || "Not available."; }
+      wbRes(); }, now ? 0 : 400);
+  }
+  // What was copied out of the workbook: one value per line (or per tab). Each is held to the precision it was shown with.
+  function wbPasted() {
+    const parts = wbX.indexOf("\n") < 0 && wbX.indexOf("\t") >= 0 ? wbX.split("\t") : wbX.replace(/\r/g, "").replace(/\n+$/, "").split("\n");
+    return wbX.trim() ? parts.map(p => { const raw = p.trim(), pc = /%\s*$/.test(raw), t = raw.replace(/[$,%\s]/g, ""), n = /^\(?-?\d*\.?\d+\)?$/.test(t) ? parseFloat(t.replace(/[()]/g, "")) * (/^\(/.test(t) ? -1 : 1) : NaN, dec = (t.split(".")[1] || "").replace(/\D/g, "").length;
+      return isFinite(n) ? { raw, v: pc ? n / 100 : n, tol: 0.5 * Math.pow(10, -(dec + (pc ? 2 : 0))) + 1e-9 } : { raw, v: null, tol: 0 }; }) : [];
+  }
+  function wbRes() {
+    const msg = wbEl("#wbmsg"), tbl = wbEl("#wbtbl"), xb = wbEl(".wb-x"), notes = wbEl("#wbnotes"); if (!msg) return; const R = wbState === "ok" || (wbState === "busy" && wbR) ? wbR : null;
+    msg.innerHTML = wbState === "loading" ? `<div class="wb-wait"><span class="spin" aria-hidden="true"></span>Loading the form from the pricing server…</div>`
+      : wbState === "down" ? `<div class="empty"><h2>Not available yet</h2><p>${esc(wbErr)}</p><button type="button" class="btn" data-wb="reload">Try again</button></div>`
+      : wbState === "need" ? `<div class="wb-wait">Still needed: ${esc(wbErr)}.</div>`
+      : wbState === "err" ? `<div class="note wb-bad"><span>${esc(wbErr)}</span><button type="button" class="lnk" data-wb="retry">Try again</button></div>`
+      : wbState === "busy" && !R ? `<div class="wb-wait"><span class="spin" aria-hidden="true"></span>Checking…</div>` : "";
+    xb.hidden = !R; if (!R) { tbl.innerHTML = ""; notes.innerHTML = ""; return; }
+    const qs = R.qtys || [], rows = R.rows || [], px = wbPasted(), pr = rows.filter(r => r.paste), cmp = px.length > 0; let pi = 0, same = 0, seen = 0;
+    const range = pr.length ? pr[0].cell + ":" + pr[pr.length - 1].cell : ""; wbEl("#wbx").placeholder = range ? `Copy ${range} in the workbook and paste it here` : "Paste the workbook's values here, one per line";
+    const body = rows.map((r, n) => { let ex = "", df = "";
+      if (cmp && r.paste) { const p = px[pi++], our = r.values[wbQ]; if (p) { seen++; const ok = p.v === null ? our === null || our === undefined : our !== null && our !== undefined && Math.abs(our - p.v) <= p.tol; if (ok) same++;
+          ex = esc(p.raw || "blank"); df = ok ? `<span class="wb-ok" role="img" aria-label="Same">${nxIco("check", 1)}</span>` : `<span class="wb-off">${p.v === null || our === null || our === undefined ? "differs" : (our - p.v > 0 ? "+" : "−") + wbFmt(Math.abs(our - p.v), r.fmt === "pct" ? "pct" : r.fmt === "usd5" ? "usd5" : r.fmt)}</span>`; } }
+      return (n && !r.paste && rows[n - 1].paste ? `<tr class="tr wb-gap"><td class="td" colspan="${2 + qs.length + (cmp ? 2 : 0)}">More rows from the sheet</td></tr>` : "") +
+        `<tr class="tr${r.key ? " wb-key" : ""}"><td class="td wb-cell">${esc(r.cell || "")}</td><td class="td">${esc(r.label)}</td>${qs.map((q, i) => `<td class="td n${cmp && i === wbQ ? " wb-on" : ""}">${wbFmt(r.values[i], r.fmt)}</td>`).join("")}${cmp ? `<td class="td n wb-ex">${ex}</td><td class="td n">${df}</td>` : ""}</tr>`; }).join("");
+    tbl.innerHTML = `<div class="wb-rh"><h2 class="t-section">Result</h2><span class="spin" aria-hidden="true"${wbState === "busy" ? "" : " hidden"}></span></div><div class="wb-scroll"><table class="tb wb-tb"><thead class="thd"><tr class="tr"><th scope="col" class="th wb-cell">Cell</th><th scope="col" class="th">Row</th>${qs.map((q, i) => `<th scope="col" class="th n">${qs.length > 1 ? `<button type="button" class="wb-q" data-wbq="${i}" aria-pressed="${i === wbQ}" title="Compare this quantity with Excel">${Number(q).toLocaleString("en-US")}</button>` : Number(q).toLocaleString("en-US")}</th>`).join("")}${cmp ? `<th scope="col" class="th n">Excel</th><th scope="col" class="th n">Difference</th>` : ""}</tr></thead><tbody class="tbd">${body}</tbody></table></div>`;
+    wbEl("#wbsum").innerHTML = cmp ? `<span class="${same === seen ? "wb-ok" : "wb-off"}">${same === seen ? nxIco("check", 1) : ""}${same} of ${seen} ${seen === 1 ? "row matches" : "rows match"}${qs.length > 1 ? " at " + Number(qs[wbQ]).toLocaleString("en-US") : ""}${same === seen ? "" : ". " + (seen - same) + (seen - same === 1 ? " differs" : " differ")}.</span>` : "";
+    notes.innerHTML = (R.notes || []).map(n => `<li>${esc(n)}</li>`).join("");
+  }
+  function wbClick(e, hit) {
+    const reg = nxQ("#wbc"); if (!reg || reg.hidden || !reg.contains(e.target)) return false;
+    const a = hit("[data-wb]"); if (a) { const d = a.dataset.wb; if (d === "reload") wbLoad(); else if (d === "retry") wbRun(true); else if (d === "clear" && wbF) { wbDefaults(); wbX = ""; wbEl("#wbx").value = ""; wbQ = 0; wbSave(); wbForm(); wbRun(true); } return true; }
+    const y = hit("[data-wbyn]"); if (y) { const k = y.dataset.wbyn, v = !wbV[k]; wbV[k] = v; y.setAttribute("aria-checked", String(v)); y.nextElementSibling.textContent = v ? "Yes" : "No"; nxTap(); wbSave(); wbRun(true); return true; }
+    const q = hit("[data-wbq]"); if (q) { wbQ = +q.dataset.wbq; wbRes(); return true; }
+    return false;
+  }
+  function wbLeave() { clearTimeout(wbT); }
+  // WBC-END
   // HKAPP-END
   // HK-END
   // STUDIO-END
