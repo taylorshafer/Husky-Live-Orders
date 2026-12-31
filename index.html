@@ -913,6 +913,37 @@ html[data-ui="new"] body.tv .strip,html[data-ui="new"] body.tv #locStrip{margin-
 html[data-ui="new"].modal-open body{overflow:hidden}
 }
 /* NEWUI-END */
+/* TVDS-START: the plant TV board in Husky Design System v1.1. Dark, full screen, nothing to click. Urgency is said in words and color of the words only: no dots, pills, stripes or station badges. */
+@media screen{
+html:root body.tv{background:#1b1b1b;color:#f5f5f7;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums;--tvl:rgba(255,255,255,.09);--tvls:rgba(255,255,255,.17);--tv2:#aeaeb2;--tvlate:#ff8a80;--tvtoday:#f2bf60}
+html:root body.tv .strip,html:root body.tv #locStrip{gap:0;background:#232323;border:1px solid var(--tvls);border-radius:16px;overflow:hidden;margin-bottom:10px;box-shadow:none}
+html:root body.tv .strip .tile,html:root body.tv #locStrip .tile{border:0;border-radius:0;background:transparent;box-shadow:none;position:relative;font-family:inherit;color:#f5f5f7;min-width:0}
+html:root body.tv .strip .tile+.tile::before,html:root body.tv #locStrip .tile+.tile::before{content:"";position:absolute;left:0;top:0;bottom:0;width:1px;background:var(--tvls)}
+html:root body.tv .tile .lbl,html:root body.tv #locStrip .tile .lbl{font-family:inherit;font-weight:500;color:var(--tv2);text-transform:none;letter-spacing:0;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html:root body.tv .tile .lbl::before,html:root body.tv .tile .lbl::after{content:none!important;display:none!important}
+html:root body.tv .tile .big,html:root body.tv #locStrip .tile .big{font-family:inherit;font-weight:600;letter-spacing:-.03em;color:#f5f5f7}
+html:root body.tv .tile .sub,html:root body.tv #locStrip .tile .sub{font-family:inherit;font-weight:400;color:var(--tv2);white-space:nowrap;overflow:hidden;text-overflow:clip}
+html:root body.tv .tile.late.has .lbl,html:root body.tv .tile.late.has .big{color:var(--tvlate)} html:root body.tv .tile.today.has .lbl,html:root body.tv .tile.today.has .big{color:var(--tvtoday)}
+html:root body.tv .tile.sni.na .big{color:var(--tv2)}
+html:root body.tv .strip{display:flex;align-items:stretch} html:root body.tv .strip .tile{flex:3 1 0} html:root body.tv .strip .tile.sni.on{flex:4 1 0}
+html:root body.tv .strip .tile.sni .big{font-size:calc(44px*var(--tvt,1));line-height:calc(56px*var(--tvt,1))} html:root body.tv .strip .tile:not(.sni) .big{line-height:calc(56px*var(--tvt,1))}
+html:root body.tv #locStrip .tile .lbl{font-size:calc(17px*var(--tvt,1))}
+html:root body.tv .wrap{background:#232323;border:1px solid var(--tvls);border-radius:16px;overflow:hidden;box-shadow:none}
+html:root body.tv table{font-family:inherit;color:#f5f5f7;background:transparent;border-collapse:separate;border-spacing:0}
+html:root body.tv th{font-family:inherit;font-weight:600;color:var(--tv2);background:#2b2b2b;border:0;border-bottom:1px solid var(--tvls);text-transform:none;letter-spacing:0}
+html:root body.tv tr.job td{background:transparent;border:0;border-bottom:1px solid var(--tvl);color:#f5f5f7}
+html:root body.tv td.stripe,html:root body.tv th.stripe{display:none}
+html:root body.tv tr>td:nth-child(2),html:root body.tv tr>th:nth-child(2){padding-left:20px} html:root body.tv tr>td.r,html:root body.tv tr>th.r{padding-right:20px}
+html:root body.tv .job-num{font-family:inherit;color:#f5f5f7}
+html:root body.tv .loc{font-family:inherit;font-weight:500;color:#f5f5f7;background:none;border:0;border-radius:0;padding:0;text-transform:none;letter-spacing:0;font-size:inherit}
+html:root body.tv .pill{font-family:inherit;font-weight:500;color:var(--tv2);background:none!important;border:0;border-radius:0;padding:0;text-transform:none;letter-spacing:0;font-size:inherit;display:inline}
+html:root body.tv .pill::before,html:root body.tv .pill::after{content:none!important;display:none!important}
+html:root body.tv .pill.late{color:var(--tvlate);font-weight:600} html:root body.tv .pill.today{color:var(--tvtoday);font-weight:600}
+html:root body.tv .pin-tag{background:none;border:0;padding:0;margin-left:10px;color:var(--tv2);font-family:inherit;font-weight:400;text-transform:none;letter-spacing:0;font-size:.72em}
+html:root body.tv tr.total td{background:transparent;border:0;border-top:1px solid var(--tvls);color:#f5f5f7;font-family:inherit}
+html:root body.tv #grid2{border-left:1px solid var(--tvls)}
+}
+/* TVDS-END */
 /* STUDIO-START: a trial look that only switches on for one login (see stCheck in the script). Everyone else never gets data-skin, so none of this applies to them. */
 @media screen{
 html:root[data-ui="new"][data-skin="studio"]{
@@ -1633,6 +1664,8 @@ html:root[data-ui="new"][data-skin="studio"][data-hk] body:not(.tv) .q-page sele
   <button type="button" class="tile paper" data-jump="paper" title="Orders waiting on material (ON HOLD - NEED PAPER). Click to list them."><span class="lbl">On hold for paper</span><span class="big num" id="tPaperN">–</span><span class="sub num" id="tPaperD">&nbsp;</span></button>
   <button type="button" class="tile" data-jump="all"><span class="lbl">In production</span><span class="big num" id="tAllN">–</span><span class="sub num" id="tAllD">&nbsp;</span></button>
   <div class="tile sni" id="tSniTile"><span class="lbl">Shipped, not invoiced</span><span class="big num" id="tSniN">–</span><span class="sub num" id="tSniD">&nbsp;</span></div>
+  <div class="tile sni" id="tShmTile"><span class="lbl">Shipped MTD</span><span class="big num" id="tShmN">–</span><span class="sub num" id="tShmD">&nbsp;</span></div>
+  <div class="tile sni" id="tInmTile"><span class="lbl">Invoiced MTD</span><span class="big num" id="tInmN">–</span><span class="sub num" id="tInmD">&nbsp;</span></div>
   <button type="button" class="tile ready" data-jump="ready" title="Finished and waiting to go out. Click to open the Ready to ship view."><span class="lbl">Ready to ship</span><span class="big num" id="tReadyN">–</span><span class="sub num" id="tReadyD">&nbsp;</span></button>
   <button type="button" class="tile hold" data-jump="held" title="Entered but not released to production yet. Click to open the Held view."><span class="lbl">Order entry</span><span class="big num" id="tOeN">–</span><span class="sub num" id="tOeD">&nbsp;</span></button>
   <button type="button" class="tile hold" data-jump="held" title="On hold. Click to open the Held view."><span class="lbl">On hold</span><span class="big num" id="tHoldN">–</span><span class="sub num" id="tHoldD">&nbsp;</span></button>
@@ -3999,14 +4032,26 @@ td .nx-cap{display:inline}
 
   // ---------- render ----------
   const PAPER_LOC = "ON HOLD - NEED PAPER";
+  // Plain station names for the plant screens. The location itself is never changed, only how it reads.
+  const TV_SHIP = "SHIPPING", ST_NAMES = { "READY FOR PRESS": "Ready for press", "ON FA": "FA", "ON EPSON 1": "Epson", "ON EPSON": "Epson", "ON ROTOFLEX": "Rotoflex", "ON ABG": "ABG", "ON LASER": "Laser", "ON FOIL EMBOSS": "Foil and emboss", "ON SHEETER": "Sheeter", "ON KITTING": "Kitting", "ON SHRINKWRAP": "Shrinkwrap", "READY TO SHIP": "Ready to ship", "PARTIAL SHIPMENT": "Partial shipment", "PARTIALLY SHIPPED": "Partially shipped", "SHIPPED": "Shipped", "ORDER ENTRY": "Order entry", "ON HOLD": "On hold", "ON PRESS HOLD": "Press hold", "ON HOLD - PRESS PROOF": "Hold, press proof", "ON HOLD - NEED PAPER": "Hold, paper", "ON HOLD - NEED DIE": "Hold, die", "SHIPPING HOLD": "Shipping hold", [TV_SHIP]: "Shipping" };
+  const stationName = k => ST_NAMES[k] || (s => s ? s.charAt(0).toUpperCase() + s.slice(1).toLowerCase() : "No station")(String(k || "").replace(/^ON /i, "").replace(/\s*-\s*/g, ", "));
   // TV recap: dollars shipped and not invoiced yet. Asked for at most every ten minutes, and only while in TV mode.
-  let sni = null, sniAt = 0, sniBusy = false;
-  function paintSni() { const el = $("#tSniTile"); if (!el) return; const ok = !!sni && !cust; el.classList.toggle("on", ok); if (ok) { const n = +sni.n || 0; $("#tSniN").textContent = money0(+sni.total || 0); $("#tSniD").textContent = `${n} shipment${n === 1 ? "" : "s"}`; } }
+  // The three money tiles on the TV: a figure that could not be read says so. It is never shown as $0.
+  let sni = null, sniAt = 0, sniBusy = false, sniTried = false, mtd = null;
+  const mtdOk = () => !!mtd && mtd.month === todayISO().slice(0, 7) && mtd.shipped != null && mtd.invoiced != null; // a figure read last month is not this month's
+  function paintSni() { const el = $("#tSniTile"); if (!el) return; const show = !cust && (!!sni || sniTried), cnt = (n, w) => `${Number(n).toLocaleString("en-US")} ${w}${n === 1 ? "" : "s"}`;
+    const put = (id, on, big, sub) => { const t = $("#t" + id + "Tile"); if (!t) return; t.classList.toggle("on", show); t.classList.toggle("na", show && !on); if (show) { $("#t" + id + "N").textContent = on ? big : "–"; $("#t" + id + "D").textContent = on ? sub : "Not available"; } };
+    put("Sni", !!sni, sni ? money0(+sni.total || 0) : "", sni ? cnt(+sni.n || 0, "shipment") : "");
+    put("Shm", mtdOk(), mtdOk() ? money0(+mtd.shipped) : "", mtdOk() ? cnt(+mtd.shipped_n || 0, "shipment") : "");
+    put("Inm", mtdOk(), mtdOk() ? money0(+mtd.invoiced) : "", mtdOk() ? cnt(+mtd.invoiced_n || 0, "invoice") : ""); }
   async function loadSni() {
     if (!session || cust || sniBusy || Date.now() - sniAt < 600000) return; sniBusy = true; let got = null;
     try { const { data, error } = await sb.rpc("hotlist_shipped_not_invoiced"); got = !error && data && typeof data === "object" && data.total != null ? data : null; } catch (e) { got = null; }
     if (got) sni = got; // a failed read keeps the last figure on screen and tries again in a minute
-    sniAt = got ? Date.now() : Date.now() - 540000; sniBusy = false; paintSni(); if (document.body.classList.contains("tv")) requestAnimationFrame(fitTV);
+    // Month-to-date shipped and invoiced: two totals from the Sales report's own function. Nothing else comes back.
+    let m = null; try { const { data, error } = await sb.rpc("hotlist_tv_sales_recap"); m = !error && data && typeof data === "object" && data.month && data.shipped != null && data.invoiced != null ? data : null; } catch (e) { m = null; }
+    if (m) mtd = m; sniTried = true;
+    sniAt = got && m ? Date.now() : Date.now() - 540000; sniBusy = false; paintSni(); if (document.body.classList.contains("tv")) requestAnimationFrame(fitTV);
   }
   function renderTotals() {
     paintSni();
@@ -4031,16 +4076,18 @@ td .nx-cap{display:inline}
     $("#tOeN").textContent = oe; $("#tOeD").textContent = money(oeAmt);
     $("#tHoldN").textContent = hold; $("#tHoldD").textContent = money(heldAmt);
     // Per-location recap (TV): every open order that hasn't shipped, by where it sits; all holds roll into one tile
-    const by = new Map();
+    // On the TV every finished order waiting to leave is counted once under Shipping (ready to ship is not shipped: shipped orders are left out above and below).
+    const by = new Map(), tvb = document.body.classList.contains("tv");
     for (const j of jobs) {
       if (j.stage === "shipped") continue;
-      const key = j.stage === "production" || j.stage === "ready" || j.stage === "order_entry" ? j.location : "ON HOLD";
+      const key = tvb && j.stage === "ready" ? TV_SHIP : j.stage === "production" || j.stage === "ready" || j.stage === "order_entry" ? j.location : "ON HOLD";
       const e = by.get(key) || [0, 0]; e[0]++; e[1] += +j.amount || 0; by.set(key, e);
     }
-    const rank = k => { const i = LOC_ORDER.indexOf(k); return i < 0 ? 99 : i; };
+    if (tvb && !cust && !by.has(TV_SHIP)) by.set(TV_SHIP, [0, 0]); // Shipping always has its place on the plant TVs
+    const rank = k => { const i = LOC_ORDER.indexOf(k === TV_SHIP ? "READY TO SHIP" : k); return i < 0 ? 99 : i; };
     $("#locStrip").innerHTML = [...by.keys()].sort((a, b) => (rank(a) - rank(b)) || a.localeCompare(b)).map(k => {
       const [n, amt] = by.get(k), off = k === "ON HOLD" || k === "ORDER ENTRY";
-      const name = k === "ON HOLD" ? k : k.replace(/^ON /, "");
+      const name = tvb ? stationName(k) : k === "ON HOLD" ? k : k.replace(/^ON /, "");
       return `<div class="tile${off ? " off" : ""}"><span class="lbl">${esc(name)}</span><span class="big num">${n}</span><span class="sub num">${money0(amt)}</span></div>`;
     }).join("");
     for (const b of document.querySelectorAll(".tile[data-jump]")) {
@@ -4093,7 +4140,7 @@ td .nx-cap{display:inline}
     return `<tr class="job ${c.cls}${stageCls ? " " + stageCls : ""}${isOpen ? " open" : ""}" data-id="${esc(j.orderNum)}" tabindex="0" aria-expanded="${isOpen}">
       <td class="stripe"></td>
       <td><span class="job-num num">${esc(shortNum(j.orderNum))}<small>${esc(j.orderNum)}${j.isReceipt ? " · WEB" : ""}</small></span></td>
-      <td><span class="loc">${esc(j.location)}</span>${isPinned(j) ? `<span class="pin-tag" title="Put back on the hot list by hand">On list</span>` : ""}${SHOW_QTY_FLAG && j.details?.short && !NEWUI ? `<span class="pin-tag short" title="${qtyShort(j)}">Qty short</span>` : ""}</td>
+      <td><span class="loc">${esc(document.body.classList.contains("tv") ? stationName(j.location) : j.location)}</span>${isPinned(j) ? `<span class="pin-tag" title="Put back on the hot list by hand">On list</span>` : ""}${SHOW_QTY_FLAG && j.details?.short && !NEWUI ? `<span class="pin-tag short" title="${qtyShort(j)}">Qty short</span>` : ""}</td>
       <td><span class="pill ${pillCls(c)}">${esc(c.label)}</span></td>
       <td class="cust"><span class="ct">${esc(j.customer)}</span></td>
       <td class="c-po num">${esc(j.customerPO || "")}</td>
@@ -4135,6 +4182,7 @@ td .nx-cap{display:inline}
     // A sync (or anyone else's note) redraws the rows. Keep a half-typed note and the cursor where they were.
     const act = document.activeElement, keep = act && act.id && act.id.startsWith("note_") ? { id: act.id, s: act.selectionStart, e: act.selectionEnd } : null;
     const g2 = $("#grid2"), r2 = $("#rows2");
+    { const th = document.querySelector('#headRow th[data-sort="location"]'), w = tv ? "Station" : "Location"; if (th && th.firstChild && th.firstChild.nodeType === 3 && th.firstChild.nodeValue !== w) th.firstChild.nodeValue = w; }
     if (twoCol) { $("#headRow2").innerHTML = $("#headRow").innerHTML; r2.innerHTML = h; rowsEl.innerHTML = h2; g2.hidden = false; }
     else { rowsEl.innerHTML = h; r2.innerHTML = ""; g2.hidden = true; }
     renderModal(tv);
@@ -4780,6 +4828,7 @@ td .nx-cap{display:inline}
     const W = [[0, 300, 3], [0, 280, 3], [0, 260, 3], [0, 240, 3]]; // (notes are not shown on the TV), customer name width, (note lines): name width is given up in steps before the zoom is
     const setW = i => { sv("--tvnote", W[i][0] + "px"); sv("--tvct", W[i][1] + "px"); sv("--tvclamp", String(W[i][2])); };
     let z = 1; setZ(); sv("--tvpad", "6px"); sv("--tvt", "1"); setW(0); // start from the tight layout every pass
+    for (const e of document.querySelectorAll(".strip .tile [style], #locStrip [style]")) e.style.fontSize = "";
     // Height used = the board plus the same margin under it as above it (the margin scales with the zoom, so measure it rather than assume it)
     // Browsers disagree on what getBoundingClientRect reports inside a zoomed body: current ones give on-screen pixels, older
     // ones (some Fire TV Silk builds) give the size before zoom. A 100px probe tells us which this browser does, so the
@@ -4811,6 +4860,7 @@ td .nx-cap{display:inline}
     grow("--tvt", 1, 1.8, 0.05, "", tilesOK);
     grow("--tvpad", parseFloat(b.style.getPropertyValue("--tvpad")), 60, 1, "px");
     if (TV_ZOOM !== 1) { z *= TV_ZOOM; setZ(); }
+    for (const e of document.querySelectorAll(".strip .tile .big, .strip .tile .sub, #locStrip .big, #locStrip .sub")) { if (e.offsetParent === null) continue; for (let i = 0, px = parseFloat(getComputedStyle(e).fontSize); i < 14 && e.scrollWidth > e.clientWidth + 1; i++) { px *= 0.95; e.style.fontSize = px.toFixed(1) + "px"; } }
     if (TVQ.get("tvdebug") === "1") { // ?tvdebug=1 prints what the TV browser reports, to tune tvinset/tvzoom for an odd screen
       let d = document.getElementById("tvdbg"); if (!d) { d = document.createElement("div"); d.id = "tvdbg"; d.style.cssText = "position:fixed;left:8px;bottom:8px;z-index:99;background:#000;color:#0f0;font:14px/1.3 monospace;padding:6px 8px;zoom:1"; document.body.appendChild(d); }
       d.textContent = `fit: zoom ${z.toFixed(3)} · rect x${rectScale().toFixed(3)} · used ${Math.round(contentH())} of ${Math.round(have)} · awake: lock ${wakeLock && !wakeLock.released ? "YES" : "no"} · video ${keepVid && !keepVid.paused && !keepVid.ended ? (keepVid.muted ? "PLAYING (muted)" : "PLAYING with audio") : "not playing"} · inner ${window.innerWidth}x${window.innerHeight} · client ${de.clientWidth}x${de.clientHeight} · visual ${window.visualViewport ? Math.round(window.visualViewport.width) + "x" + Math.round(window.visualViewport.height) : "n/a"} · dpr ${window.devicePixelRatio} · scroll ${se.scrollWidth}x${se.scrollHeight} · zoom ${z.toFixed(3)} · ${navigator.userAgent.slice(0, 60)}`;
